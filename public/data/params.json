@@ -361,6 +361,127 @@
       "source": { "citation": "Project assumption; no administration overhead was found", "url": ".kiro/specs/data-pipeline/design.md" },
       "estimated": { "method": "Assumed 1. Data that would replace it: published administration cost of the commuter pass and rent subsidy programs." }
     },
+    "fare.busBaseFare": {
+      "kind": "scalar",
+      "value": 15,
+      "unit": "TWD per bus segment",
+      "status": "secondary",
+      "source": { "citation": "Taipei and New Taipei city bus fare: 15 TWD per segment, 2015-2025", "url": "https://www.dot.gov.taipei/" },
+      "estimated": { "method": "The segment fare; longer rides of two segments are not counted." }
+    },
+    "fare.busElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of bus rides per relative change of the fare",
+      "status": "gap",
+      "assumption": "Bus riders respond to fares like short MRT trips.",
+      "source": { "citation": "No bus fare elasticity for Taipei was found; the MRT value is used", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" },
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": { "citation": "project assumption", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" },
+        "highSource": { "citation": "project assumption", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" }
+      },
+      "estimated": { "method": "Assumed equal to fare.mrtElasticity. Data that would replace it: a bus fare elasticity for Taipei or New Taipei." }
+    },
+    "fare.busRidesPerQuarter.New Taipei": {
+      "kind": "scalar",
+      "value": 73000000,
+      "unit": "bus rides per quarter",
+      "status": "gap",
+      "assumption": "About 0.8 million city bus rides a day in New Taipei.",
+      "source": { "citation": "Project assumption, as for Taipei", "url": "data/research/more-policies-2026-11-25.md" },
+      "range": {
+        "low": 55000000,
+        "high": 90000000,
+        "lowSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+        "highSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" }
+      },
+      "estimated": { "method": "0.8 million a day x 91 days. Data that would replace it: the New Taipei bus ridership statistics." }
+    },
+    "fare.busRidesPerQuarter.Taipei": {
+      "kind": "scalar",
+      "value": 109000000,
+      "unit": "bus rides per quarter",
+      "status": "gap",
+      "assumption": "About 1.2 million city bus rides a day in Taipei.",
+      "source": { "citation": "Project assumption; the operators publish rides per route, not a city total in the files of this project", "url": "data/research/more-policies-2026-11-25.md" },
+      "range": {
+        "low": 90000000,
+        "high": 130000000,
+        "lowSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+        "highSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" }
+      },
+      "estimated": { "method": "1.2 million a day x 91 days. Data that would replace it: the Taipei Department of Transportation yearly bus ridership." }
+    },
+    "fare.mrtElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of MRT rides per relative change of the fare",
+      "status": "secondary",
+      "source": { "citation": "NYCU thesis, 捷運系統票價彈性之研究 (Taipei MRT): fare elasticity about -0.14 for 20 TWD trips, near 0 for 40 TWD and more", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" },
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": { "citation": "existing parameter commuterPass.elasticity (low end -0.5 to -0.2 range, central -0.3)", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" },
+        "highSource": { "citation": "NYCU thesis: elasticities near 0 for longer trips", "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269" }
+      },
+      "estimated": { "method": "Central value of the short trips; the range covers the longer trips and the commuter pass parameter." }
+    },
+    "fare.mrtMeanFare": {
+      "kind": "scalar",
+      "value": 26,
+      "unit": "TWD per MRT ride",
+      "status": "gap",
+      "assumption": "A single MRT ride costs 26 TWD on average (base fare 20 plus distance).",
+      "source": { "citation": "Project assumption from the TDX distance fares (20 to 65 TWD); the mean over rides was not computed", "url": "https://tdx.transportdata.tw/" },
+      "range": {
+        "low": 22,
+        "high": 30,
+        "lowSource": { "citation": "project assumption", "url": "https://tdx.transportdata.tw/" },
+        "highSource": { "citation": "project assumption", "url": "https://tdx.transportdata.tw/" }
+      },
+      "estimated": { "method": "Assumed 26. Data that would replace it: TRTC fare revenue divided by entries." }
+    },
+    "fare.mrtRideShare": {
+      "kind": "scalar",
+      "value": 0.5,
+      "unit": "share of commute rides by MRT (the rest by bus)",
+      "status": "gap",
+      "assumption": "Half of the public transport commute rides are MRT rides, half bus rides.",
+      "source": { "citation": "Project assumption; MRT entries are in the data, bus rides are not", "url": "data/research/more-policies-2026-11-25.md" },
+      "range": {
+        "low": 0.4,
+        "high": 0.7,
+        "lowSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+        "highSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" }
+      },
+      "estimated": { "method": "Assumed 0.5. Data that would replace it: MRT entries and bus rides of the same year per city." }
+    },
+    "fare.noPassShare": {
+      "kind": "scalar",
+      "value": 0.6,
+      "unit": "share of commuters without a monthly pass",
+      "status": "gap",
+      "assumption": "Six in ten public transport commuters pay single fares.",
+      "source": { "citation": "Project assumption; no survey of pass use by commuters was found", "url": "data/research/more-policies-2026-11-25.md" },
+      "range": {
+        "low": 0.4,
+        "high": 0.8,
+        "lowSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+        "highSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" }
+      },
+      "estimated": { "method": "Assumed 0.6. Data that would replace it: pass holders divided by public transport commuters." }
+    },
+    "fare.ridesPerMonth": {
+      "kind": "scalar",
+      "value": 44,
+      "unit": "single rides per commuter per month",
+      "status": "gap",
+      "assumption": "A commuter rides twice on each of 22 working days a month.",
+      "source": { "citation": "Project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+      "estimated": { "method": "2 x 22 = 44." }
+    },
     "ghost.commuteThreshold": {
       "kind": "scalar",
       "value": 60,
@@ -597,6 +718,40 @@
       "source": { "citation": "DGBAS 2020 Population and Housing Census, table 34 (home ownership of ordinary households), Taipei", "url": "https://ws.dgbas.gov.tw/001/Upload/463/relfile/11065/230887/s034.ods" },
       "status": "verified",
       "estimated": { "method": "Renting households (129267) ÷ ordinary households living in housing units (933940) of Taipei, 2020 census table 34 (November 2020). The renter rate is a single-year value (census of November 2020) and is used as a constant for all quarters." }
+    },
+    "limit.commuterPass.busFareChange.max": {
+      "kind": "scalar",
+      "value": 15,
+      "unit": "TWD per ride",
+      "status": "gap",
+      "assumption": "A fare rise of more than the segment fare is outside what the fare reviews of the period considered.",
+      "source": { "citation": "Project assumption, as for the MRT", "url": "data/research/more-policies-2026-11-25.md" },
+      "estimated": { "method": "Plus the segment fare." }
+    },
+    "limit.commuterPass.busFareChange.min": {
+      "kind": "scalar",
+      "value": -15,
+      "unit": "TWD per ride",
+      "status": "secondary",
+      "source": { "citation": "City bus fare of 15 TWD per segment, so a cut of more than 15 would make the fare negative", "url": "https://www.dot.gov.taipei/" },
+      "estimated": { "method": "Minus the segment fare." }
+    },
+    "limit.commuterPass.mrtFareChange.max": {
+      "kind": "scalar",
+      "value": 20,
+      "unit": "TWD per ride",
+      "status": "gap",
+      "assumption": "A fare rise of more than the base fare (doubling the shortest ride) is outside what the fare reviews of the period considered.",
+      "source": { "citation": "Project assumption; fares are set by the city fare review committee without a statutory cap", "url": "data/research/more-policies-2026-11-25.md" },
+      "estimated": { "method": "Plus the base fare. Data that would replace it: the largest fare change the review committees considered." }
+    },
+    "limit.commuterPass.mrtFareChange.min": {
+      "kind": "scalar",
+      "value": -20,
+      "unit": "TWD per ride",
+      "status": "secondary",
+      "source": { "citation": "TDX metro fares: the base fare is 20 TWD, so a cut of more than 20 would make the shortest ride negative", "url": "https://tdx.transportdata.tw/" },
+      "estimated": { "method": "Minus the base fare." }
     },
     "limit.holdingTax.highestRate.max.New Taipei.2015": {
       "kind": "scalar",

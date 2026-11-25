@@ -134,6 +134,8 @@ export const ZH: UiStrings = {
     heading: '政策',
     housing: '住宅',
     transit: '交通',
+    // more-policies, approved 2026-11-25.
+    care: '照顧',
     comingSoon: '即將推出',
     realValue: '真實值',
     realValueLabel: '{quarter} 的真實值',
@@ -178,6 +180,9 @@ export const ZH: UiStrings = {
       'rentSubsidy.households': '補貼戶數',
       'rentSubsidy.amount': '每戶每月補貼金額',
       'commuterPass.subsidy': '每張月票每月補貼',
+      // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
+      'commuterPass.mrtFareChange': '捷運單程票價增減',
+      'commuterPass.busFareChange': '公車單程票價增減',
       // housing-tools, approved 2026-11-25 (docs/design-proposal/housing-tools-proposal.html).
       'sublease.unitsMatched': '每季媒合戶數',
       'holdingTax.lowestRate': '最低級距稅率',
@@ -188,7 +193,7 @@ export const ZH: UiStrings = {
       sublease: '社會住宅包租代管',
       rentSubsidy: '租金補貼',
       holdingTax: '囤房稅（非自住住家稅率）',
-      commuterPass: '通勤月票補貼',
+      commuterPass: '大眾運輸票價',
     },
     fieldUnits: {
       units: '戶',
@@ -222,9 +227,10 @@ export const ZH: UiStrings = {
         benefits: ['受補貼的租屋家戶：經過此工具顯示的延遲後，房租負擔可能下降。'],
         costs: ['沒有受補貼的租屋者：經過此工具顯示的延遲後，部分補貼可能反映在更高的房租上。'],
       },
+      // more-policies section 2, approved 2026-11-25.
       commuterPass: {
-        benefits: ['持有月票的通勤者：經過此工具顯示的延遲後，通勤花費可能下降。'],
-        costs: ['市府預算：支出隨售出的月票數量增加，可能更早用完年度預算。'],
+        benefits: ['搭捷運、公車但沒買月票的人：每趟車資變少。', '通勤族：搭乘人數依票價彈性增加，部分人改搭大眾運輸。'],
+        costs: ['市政府預算：補貼業者少收的票價收入。', '尖峰時段的乘客：搭乘人數增加，車廂可能更擠。'],
       },
     },
   },
@@ -353,7 +359,7 @@ export const ZH: UiStrings = {
     short: {
       socialHousing: '社宅',
       rentSubsidy: '租補',
-      commuterPass: '月票',
+      commuterPass: '票價',
       // housing-tools, approved 2026-11-25.
       sublease: '包租',
       // housing-tools task 5, approved 2026-11-25.
@@ -406,6 +412,9 @@ export const ZH: UiStrings = {
     revenueLess: '稅收變化：明年預算少約 NT${amount}。',
     holdingTaxEffect:
       '空屋預估減少約 {low}% 到 {high}%（法國空屋稅的研究：減少 13%；台灣稅基不同，換算的假設寫在「細節與來源」），釋出的房子進入租屋市場。',
+    // more-policies, approved 2026-11-25.
+    fareFloor: '下限 {value}（基本票價）',
+    fareEffect: '單程票價少 {n} 元，搭乘人數約增加 {low}% 到 {high}%（臺北捷運的研究：票價彈性約 −0.05 到 −0.3）。沒買月票的通勤族每月約省 NT${saving}。',
     subleaseEffect:
       '多媒合的 {n} 戶，房租約為市價的 {low}% 到 {high}%（第 1 到 3 期是八成，第 4 期起是不超過估價的市價），平均每戶每月省約 NT${saving} 到 0。從媒合到入住的實際時間查不到，先假設 {lag} 季。',
     benefits: '誰受益',
@@ -578,6 +587,7 @@ export const ZH: UiStrings = {
     'share of the subsidy that reaches market rent': '補貼轉嫁到市場租金的比例',
     'percent change in ridership per percent change in fare': '票價每變動 1% 的運量變動（%）',
     'percent of assessed house value': '%（占房屋評定現值）',
+    'TWD per ride': '元／趟',
     'ratio to city median of district medians': '相對全市各區中位數的中位數之比',
     'share of the 41-district total': '占 41 區合計的比例',
     'share of registered move-outs': '登記遷出的比例',

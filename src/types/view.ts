@@ -176,6 +176,11 @@ export interface FieldView {
   readonly holdingTaxEffect?: { readonly revenueYear: number; readonly vacancyLow: number; readonly vacancyHigh: number };
   /** The lowest tier rate field: the highest tier rate it cannot exceed, WHEN that is below the statutory maximum. */
   readonly tierCap?: number | null;
+  /**
+   * Fare fields only (more-policies Requirement 3): for a fare cut shown in the field, the ridership rise in percent at
+   * the two ends of the elasticity range and the monthly saving of a commuter without a pass, TWD.
+   */
+  readonly fareEffect?: { readonly cut: number; readonly low: number; readonly high: number; readonly saving: number } | null;
   readonly subleaseEffect?: {
     readonly saving: number;
     readonly shareLow: number;
@@ -234,7 +239,7 @@ export interface CarriedProblemView {
 }
 
 export interface PolicyPanelView {
-  readonly domains: readonly { readonly domain: 'housing' | 'transit'; readonly tools: readonly ToolView[] }[];
+  readonly domains: readonly { readonly domain: 'housing' | 'transit' | 'care'; readonly tools: readonly ToolView[] }[];
   readonly budget: BudgetFiguresView | null;
   /** The same year by tool, for the Budget_Bar in the menu and the dialogs; null when the game is complete. */
   readonly budgetBar: BudgetBarView | null;

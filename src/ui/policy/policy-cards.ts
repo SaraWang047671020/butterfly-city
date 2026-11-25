@@ -91,8 +91,20 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
   root.setAttribute('aria-label', C.label);
   // The annual budget is shown by the Budget_Bar of the Turn_Bar (housing-tools Requirement 3.1), which is in view on
   // wide screens and at the top of this menu on narrow ones.
-  const cardsHost = el(doc, 'div', 'ui-policy-cards__list', root);
+  // more-policies (approved design, section 1): one group per domain, each with its heading.
+  const cardsHost = el(doc, 'div', 'ui-policy-cards__groups', root);
+  const groups = new Map<string, { readonly root: HTMLElement; readonly list: HTMLElement; readonly cards: Map<string, HTMLButtonElement> }>();
   const cardEls = new Map<string, HTMLButtonElement>();
+  const groupOf = (domain: string): { readonly root: HTMLElement; readonly list: HTMLElement; readonly cards: Map<string, HTMLButtonElement> } => {
+    let g = groups.get(domain);
+    if (g === undefined) {
+      const section = el(doc, 'section', 'ui-policy-cards__group', cardsHost);
+      el(doc, 'h3', 'ui-policy-cards__domain', section, (P as unknown as Readonly<Record<string, string>>)[domain] ?? domain);
+      g = { root: section, list: el(doc, 'div', 'ui-policy-cards__list', section), cards: new Map() };
+      groups.set(domain, g);
+    }
+    return g;
+  };
 
   // The cards live in the menu (☰); when it is closed, focus goes back to ☰ or Next quarter.
   const dialog = createDialogManager(doc, () => mainFocusTarget(doc), UI_STRINGS.dialogs.close);
@@ -234,9 +246,10 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     setText(parts.unit, unit);
     (parts.root.querySelector('label') as HTMLLabelElement).textContent = `${name} · ${areaName}`;
     const statutory = f.tool === 'holdingTax';
+    const fare = f.tool === 'commuterPass' && f.field !== 'subsidy';
     // Tax rates read with one decimal (1.5 %), as in the approved design; other fields as before.
     const amount = (x: number): string => (statutory ? formatNumber(x, 1) : formatAmount(x));
-    setText(parts.lower, fillTemplate(statutory ? D.statutoryLower : D.lowerEnd, { value: amount(f.limits.lower) }));
+    setText(parts.lower, fillTemplate(statutory ? D.statutoryLower : fare ? D.fareFloor : D.lowerEnd, { value: amount(f.limits.lower) }));
     const upperTpl =
       f.tierCap !== undefined && f.tierCap !== null ? D.tierOrder : statutory ? D.statutoryUpper : Number.isFinite(f.limits.upper) ? D.upperEnd : D.budgetEnd;
     setText(parts.upper, fillTemplate(upperTpl, { value: amount(f.sliderUpper) }));
@@ -266,7 +279,7 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     }
     // No effect line for a value that is rejected (it will not be applied).
     const draftRejected = f.draft !== null && !['ok', 'unchanged', 'pending-range'].includes(f.draft.check.status);
-    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f));
+    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f) ?? fareEffectText(f));
     setText(parts.effect, eff ?? '');
     parts.effect.hidden = eff === null;
     const msg = f.draft === null ? null : (overText(f, props.policy) ?? checkMessage(f.draft.check, name));
@@ -402,7 +415,7 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     update(props) {
       last = props;
       const tools = activeTools(props.policy);
-      reconcileKeyed(cardsHost, cardEls, tools.map((t) => t.id), (id) => {
+      const makeCard = (id: string): HTMLButtonElement => {
         const b = el(doc, 'button', 'ui-policy-card');
         b.type = 'button';
         const icon = el(doc, 'span', 'ui-policy-card__icon', b, ICONS[id] ?? '•');
@@ -414,7 +427,15 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
         el(doc, 'span', 'ui-policy-card__status', b);
         b.addEventListener('click', () => open(id, b));
         return b;
-      });
+      };
+      cardEls.clear();
+      for (const d of props.policy.domains) {
+        const ids = d.tools.filter((t) => t.kind === 'active').map((t) => t.id);
+        const g = groupOf(d.domain);
+        g.root.hidden = ids.length === 0;
+        reconcileKeyed(g.list, g.cards, ids, makeCard);
+        for (const [id, b] of g.cards) cardEls.set(id, b);
+      }
       for (const t of tools) {
         const b = cardEls.get(t.id);
         if (b === undefined) continue;
@@ -474,6 +495,18 @@ function subleaseEffectText(f: FieldView): string | null {
     high: formatAmount(Math.round(e.shareHigh * 100)),
     saving: formatAmount(Math.round(e.saving)),
     lag: formatAmount(e.lag),
+  });
+}
+
+/** The effect line of a fare field WHEN the fare shown is cut (approved design, section 2). */
+function fareEffectText(f: FieldView): string | null {
+  const e = f.fareEffect;
+  if (e === undefined || e === null) return null;
+  return fillTemplate(D.fareEffect, {
+    n: formatAmount(e.cut),
+    low: formatNumber(e.low, 1),
+    high: formatNumber(e.high, 1),
+    saving: formatAmount(Math.round(e.saving)),
   });
 }
 

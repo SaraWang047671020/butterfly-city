@@ -107,6 +107,7 @@ export function buildRealTrack(options: RealTrackOptions = {}): PolicyTimeline {
     const households: Record<AreaKey, number> = {};
     const amountField: Record<AreaKey, number> = {};
     const unitsMatched: Record<AreaKey, number> = {};
+    const zeroFare: Record<AreaKey, number> = { Taipei: 0, 'New Taipei': 0 };
     const lowestRate: Record<AreaKey, number> = {};
     const highestRate: Record<AreaKey, number> = {};
     for (const city of CITIES) {
@@ -120,7 +121,7 @@ export function buildRealTrack(options: RealTrackOptions = {}): PolicyTimeline {
     }
     const tools: Record<string, ToolSetting> = {
       socialHousing: { unitsStarted },
-      commuterPass: { subsidy, passesSold },
+      commuterPass: { subsidy, passesSold, mrtFareChange: zeroFare, busFareChange: zeroFare },
       rentSubsidy: { households, amount: amountField },
       sublease: { unitsMatched },
       holdingTax: { lowestRate, highestRate },

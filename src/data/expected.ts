@@ -54,6 +54,8 @@ export const TRACK_FIELDS: Readonly<Record<string, { readonly tool: string; read
   commuterPassesSold: { tool: 'commuterPass', field: 'passesSold' },
   rentSubsidyHouseholds: { tool: 'rentSubsidy', field: 'households' },
   rentSubsidyAmountPerHousehold: { tool: 'rentSubsidy', field: 'amount' },
+  mrtFareChange: { tool: 'commuterPass', field: 'mrtFareChange' },
+  busFareChange: { tool: 'commuterPass', field: 'busFareChange' },
   subleaseUnitsMatched: { tool: 'sublease', field: 'unitsMatched' },
   holdingTaxRateLowestTier: { tool: 'holdingTax', field: 'lowestRate' },
   holdingTaxRateHighestTier: { tool: 'holdingTax', field: 'highestRate' },

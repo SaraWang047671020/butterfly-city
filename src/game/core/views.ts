@@ -655,8 +655,33 @@ function fieldView(p: PanelCtx, rule: ToolRule, field: ToolField, area: AreaKey,
     applyEnabled: usable && draft !== null && draft.check.status === 'ok',
     setToRealEnabled: usable && real !== null && !followsRealTrack(s.diffs, target, p.planning),
     ...(rule.id === 'sublease' ? { subleaseEffect: subleaseEffect(p, city) } : {}),
+    ...(rule.id === 'commuterPass' && (field.id === 'mrtFareChange' || field.id === 'busFareChange')
+      ? { fareEffect: fareEffect(p, field.id, real?.value ?? 0, draft?.text ?? null, player) }
+      : {}),
     ...(rule.id === 'holdingTax' ? { holdingTaxEffect: holdingTaxEffect(p, field.id, area as CityName, draft?.text ?? null), tierCap } : {}),
   };
+}
+
+/**
+ * The effect line of a fare field (approved design, section 2) WHEN the value shown is below the real one: the rise
+ * of ridership at the two ends of the elasticity range and the monthly saving of a commuter without a pass.
+ */
+function fareEffect(p: PanelCtx, field: string, real: number, draftText: string | null, player: number | null): FieldView['fareEffect'] {
+  const params = p.c.session.params;
+  const drafted = draftText === null || draftText.trim() === '' ? NaN : Number(draftText);
+  const shown = Number.isFinite(drafted) ? drafted : player;
+  if (shown === null || !(shown < real)) return null;
+  const cut = real - shown;
+  const mrt = field === 'mrtFareChange';
+  const e = params[mrt ? 'fare.mrtElasticity' : 'fare.busElasticity'];
+  const range = e?.kind === 'scalar' ? (e.range ?? { low: e.value, high: e.value }) : { low: 0, high: 0 };
+  const fare = scalar(params, mrt ? 'fare.mrtMeanFare' : 'fare.busBaseFare');
+  const rise = (x: number): number => ((-x * cut) / fare) * 100;
+  const a = rise(range.low);
+  const b = rise(range.high);
+  const share = scalar(params, 'fare.mrtRideShare');
+  const saving = cut * scalar(params, 'fare.ridesPerMonth') * (mrt ? share : 1 - share);
+  return { cut, low: Math.min(a, b), high: Math.max(a, b), saving };
 }
 
 /**
@@ -815,7 +840,7 @@ function policyPanel(c: Ctx, ui: ControllerUiState): PolicyPanelView {
   const ledger = s.ledger ?? emptyLedger(planBudget(s.realTrack, s.params, tools, rctx));
   const p: PanelCtx = { c, ui, planning, complete, ledger, rctx, timeline: playerTimeline(s.realTrack, s.diffs) };
 
-  const domains = (['housing', 'transit'] as const).map((domain) => ({
+  const domains = (['housing', 'transit', 'care'] as const).map((domain) => ({
     domain,
     tools: POLICY_TOOL_IDS.filter((id) => TOOL_DOMAINS[id] === domain).map((id) => toolView(p, id)),
   }));

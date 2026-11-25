@@ -461,6 +461,211 @@
       },
       "assumption": "Fixture assumption."
     },
+    "fare.busBaseFare": {
+      "kind": "scalar",
+      "value": 15,
+      "unit": "TWD per bus segment",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "fare.busElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of bus rides per relative change of the fare",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "fare.busRidesPerQuarter.New Taipei": {
+      "kind": "scalar",
+      "value": 73000000,
+      "unit": "bus rides per quarter",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 55000000,
+        "high": 90000000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "fare.busRidesPerQuarter.Taipei": {
+      "kind": "scalar",
+      "value": 109000000,
+      "unit": "bus rides per quarter",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 90000000,
+        "high": 130000000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "fare.mrtElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of MRT rides per relative change of the fare",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "secondary",
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      },
+      "estimated": {
+        "method": "Fixture estimate."
+      }
+    },
+    "fare.mrtMeanFare": {
+      "kind": "scalar",
+      "value": 26,
+      "unit": "TWD per MRT ride",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 22,
+        "high": 30,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "fare.mrtRideShare": {
+      "kind": "scalar",
+      "value": 0.5,
+      "unit": "share",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "range": {
+        "low": 0.4,
+        "high": 0.7,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      },
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "fare.noPassShare": {
+      "kind": "scalar",
+      "value": 0.6,
+      "unit": "share of commuters without a monthly pass",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0.4,
+        "high": 0.8,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "fare.ridesPerMonth": {
+      "kind": "scalar",
+      "value": 44,
+      "unit": "rides",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
     "ghost.commuteThreshold": {
       "kind": "scalar",
       "value": 60,
@@ -820,6 +1025,54 @@
       "kind": "scalar",
       "value": 0.4,
       "unit": "share",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "limit.commuterPass.busFareChange.max": {
+      "kind": "scalar",
+      "value": 15,
+      "unit": "TWD per ride",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.commuterPass.busFareChange.min": {
+      "kind": "scalar",
+      "value": -15,
+      "unit": "TWD per ride",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "limit.commuterPass.mrtFareChange.max": {
+      "kind": "scalar",
+      "value": 20,
+      "unit": "TWD per ride",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.commuterPass.mrtFareChange.min": {
+      "kind": "scalar",
+      "value": -20,
+      "unit": "TWD per ride",
       "source": {
         "citation": "Test fixture",
         "url": "https://example.org/fixture"

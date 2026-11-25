@@ -10,8 +10,8 @@ Claude Code implements this spec (recorded in `KIRO-LOG.md`). Requirements and d
   - [x] 2.2 Real tracks of the new fields with sources (fare changes, childcare allowance and places, care places and top-up, renewal projects and bonus cap): `data/config/more-policies-track.csv` → 8 policy series
   - [x] 2.3 New parameters with sources or `gap` (unit costs, fees, elasticities, care-need share, dwellings per project, lags, the Living_Cost_Line) in `params-fixed.json` (written now; each joins `params.json` with its rule, as the Id_Set_Check allows only ids a rule reads); `holdingTax.rentFlexibility` renamed `housing.rentFlexibility`
   - [x] 2.4 Pipeline, validation, fixtures, `SOURCES.md`; full suite and backtest
-- [ ] 3. Design_Proposal of the screens and the new texts (Requirement 1.1, 1.3); `product.md` text (Requirement 1.2)
-- [ ] 4. Fare_Tool (Requirement 3)
+- [x] 3. Design_Proposal of the screens and the new texts (Requirement 1.1, 1.3); `product.md` text (Requirement 1.2): approved 2026-11-25, `product.md` updated
+- [x] 4. Fare_Tool (Requirement 3): `mrtFareChange`, `busFareChange` on the commuter pass rule (signed fields, own difference areas `<city>:mrt` and `<city>:bus`), revenue lost charged to the budget, MRT entries and commute cost effects; limits ± the base fares (the upper one a gap, instead of the proposal's “budget allows +∞”); menu grouped by domain; approved texts
 - [ ] 5. Childcare_Tool, Elder_Care_Tool and the Living_Cost indicator (Requirements 4, 5, 7.1)
 - [ ] 6. Renewal_Tool (Requirement 6)
 - [ ] 7. Ghosts with the Living_Cost_Line, life story (Requirements 7.2, 7.3, 8)

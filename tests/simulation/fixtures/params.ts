@@ -124,6 +124,17 @@ function buildEntries(): Record<string, ParameterEntry> {
   });
   p['sublease.costSchedule'] = schedule([0, 1, 2, 3], [0.25, 0.25, 0.25, 0.25]);
   p['holdingTax.lag'] = scalar(1, { unit: 'quarters' });
+  p['fare.mrtElasticity'] = scalar(-0.14, { unit: 'elasticity' });
+  p['fare.busElasticity'] = scalar(-0.14, { unit: 'elasticity' });
+  p['fare.mrtMeanFare'] = scalar(26, { unit: 'TWD per ride' });
+  p['fare.busBaseFare'] = scalar(15, { unit: 'TWD per ride' });
+  p['fare.noPassShare'] = scalar(0.6, { unit: 'share' });
+  p['fare.ridesPerMonth'] = scalar(44, { unit: 'rides' });
+  p['fare.mrtRideShare'] = scalar(0.5, { unit: 'share' });
+  p['limit.commuterPass.mrtFareChange.min'] = scalar(-20, { unit: 'TWD per ride' });
+  p['limit.commuterPass.mrtFareChange.max'] = scalar(20, { unit: 'TWD per ride' });
+  p['limit.commuterPass.busFareChange.min'] = scalar(-15, { unit: 'TWD per ride' });
+  p['limit.commuterPass.busFareChange.max'] = scalar(15, { unit: 'TWD per ride' });
   p['holdingTax.costSchedule'] = schedule([4], [1]);
   p['holdingTax.lowTierShare'] = scalar(0.5, { unit: 'share' });
   p['holdingTax.vacancyEffect'] = scalar(-0.13, { unit: 'relative change', status: 'secondary', range: [-0.2, -0.07], estimated: 'Vacancy tax study, fixture value.' });
@@ -132,6 +143,7 @@ function buildEntries(): Record<string, ParameterEntry> {
   p['holdingTax.passThrough'] = scalar(0.15, { unit: 'share', status: 'secondary', range: [0, 0.5], estimated: 'Incidence study, fixture value.' });
   for (const city of CITIES) {
     p[`holdingTax.homes.${city}`] = scalar(100_000, { unit: 'homes' });
+    p[`fare.busRidesPerQuarter.${city}`] = scalar(90_000_000, { unit: 'rides per quarter' });
     p[`holdingTax.assessedValue.${city}`] = scalar(800_000, { unit: 'TWD' });
   }
 

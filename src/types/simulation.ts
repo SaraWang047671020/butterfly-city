@@ -418,6 +418,8 @@ export interface ToolField {
   readonly id: string;
   readonly area: 'district' | 'city';
   readonly integer?: boolean;
+  /** more-policies: a change from the value in force (a fare change), so values below 0 are accepted. */
+  readonly signed?: boolean;
   readonly limitScope: 'quarter' | 'city-year';
 }
 

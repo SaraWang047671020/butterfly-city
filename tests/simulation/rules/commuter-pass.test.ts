@@ -58,6 +58,10 @@ describe('commuter pass rule', () => {
     expect(commuterPassRule.difference(setting(0), real, '2022Q4', ctx)).toEqual({
       Taipei: 0,
       'New Taipei': 0,
+      'Taipei:mrt': 0,
+      'Taipei:bus': 0,
+      'New Taipei:mrt': 0,
+      'New Taipei:bus': 0,
     });
     expect(commuterPassRule.charge(setting(0), real, '2022Q4', ctx)).toEqual({ real: 0, difference: 0 });
   });
@@ -74,5 +78,38 @@ describe('commuter pass rule', () => {
     const real = ctx.realTrack[32]?.tools['commuterPass'] ?? {};
     expect(commuterPassRule.checkSetting(setting(1280), real, '2023Q1', ctx)).toBeNull();
     expect(commuterPassRule.checkSetting(setting(1281), real, '2023Q1', ctx)).not.toBeNull();
+  });
+});
+
+// more-policies task 4: single-ride fares. Fixture: MRT elasticity -0.14, mean fare 26, bus base fare 15,
+// no-pass share 0.6, 44 rides a month, MRT ride share 0.5, 90,000,000 bus rides per city and quarter.
+describe('fare changes (more-policies Requirement 3)', () => {
+  const withFares = (mrt: number, bus: number): ToolSetting => ({
+    ...setting(0),
+    mrtFareChange: { Taipei: mrt, 'New Taipei': 0 },
+    busFareChange: { Taipei: bus, 'New Taipei': 0 },
+  });
+
+  it('puts the fare changes in their own areas of the difference, 0 when unchanged', () => {
+    const d = commuterPassRule.difference(withFares(-5, -3), withFares(0, 0), '2023Q1', context());
+    expect(d['Taipei:mrt']).toBe(-5);
+    expect(d['Taipei:bus']).toBe(-3);
+    expect(Object.is(d['New Taipei:mrt'], 0)).toBe(true);
+  });
+
+  it('raises MRT entries of single-fare riders and lowers the commute cost', () => {
+    const out = commuterPassRule.effects({ Taipei: 0, 'New Taipei': 0, 'Taipei:mrt': -5, 'Taipei:bus': 0 }, '2023Q1', context());
+    // 1,000,000 x 0.6 x -0.14 x (-5 / 26) = 16,153.85
+    expect(out.deltas['mrtEntries']?.[TAIPEI_DISTRICT]).toBeCloseTo(16_153.846153, 4);
+    // saving: -(0.5 x -5) x 44 x 0.6 = 66 TWD a month
+    expect(out.commuteCostDelta?.[TAIPEI_DISTRICT]).toBeCloseTo(66, 9);
+    expect(out.commuteCostDelta?.[NEW_TAIPEI_DISTRICT]).toBe(0);
+  });
+
+  it('charges the revenue lost on the bus rides after the change', () => {
+    // rides 90,000,000 x 0.6 x (1 + -0.14 x (-5 / 15)) = 56,520,000; cost 5 x 56,520,000 = 282,600,000
+    const c = commuterPassRule.charge(withFares(0, -5), withFares(0, 0), '2023Q1', context());
+    expect(c.difference).toBe(282_600_000);
+    expect(commuterPassRule.charge(withFares(0, 0), withFares(0, 0), '2023Q1', context()).difference).toBe(0);
   });
 });

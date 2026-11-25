@@ -39,7 +39,7 @@ Built for Kiroween 2026, Costume Contest track. Solo developer.
 - The player can adjust policies at any time. Every adjustment is recorded on a **policy timeline**.
 - Progress is saved in the browser so the player can continue the next day.
 
-## Policy tools (2 domains, 5 tools)
+## Policy tools (3 domains, 8 tools)
 
 | Domain | Tool |
 |---|---|
@@ -47,9 +47,12 @@ Built for Kiroween 2026, Costume Contest track. Solo developer.
 | Housing | Sublease and rental management program (包租代管) |
 | Housing | Rent subsidy |
 | Housing | Vacant / multiple-home holding tax |
-| Transit | Commuter pass subsidy |
+| Housing | Urban renewal |
+| Transport | Public transport fares (the commuter pass subsidy and the single-ride fares) |
+| Care | Childcare |
+| Care | Long-term care |
 
-The scope was narrowed from an earlier plan of 8 tools to keep the focus on housing affordability. MRT extension, TOD floor-area bonus, and parks, green space and street trees were removed. Real MRT openings, TOD rules and environmental data may still appear in the real baseline or as event cards, but the player cannot change them.
+The focus is the cost of living in the two cities: housing first, then transport and care (more-policies spec, approved by the user on 2026-11-25). MRT extension, TOD floor-area bonus, and parks, green space and street trees were removed. Real MRT openings, TOD rules and environmental data may still appear in the real baseline or as event cards, but the player cannot change them.
 
 Each tool has: a cost at realistic magnitude, a time lag, primary effects, an allowed adjustment range, and cited parameter sources (see `simulation.md`).
 
@@ -79,7 +82,7 @@ At the start, every tool is set to its **real historical value**. The player adj
   - Commuter in Tamsui
   - Small shop owner in Da'an
 - Character and citizen updates are generated from **fixed text templates**. Generated text may be added later under the rules of "Direction after phase 1" below; every number still comes from the Engine.
-- **A ghost is a person hidden by averages.** A resident becomes a ghost when rent burden or commute time crosses a cited threshold, or when they are forced to move out.
+- **A ghost is a person hidden by averages.** A resident becomes a ghost when rent burden or commute time crosses a cited threshold, when the household's cost of living (rent, childcare, elder care and transport) crosses a stated line, or when they are forced to move out. (Cost-of-living line approved by the user on 2026-11-25, more-policies spec.)
 - The number of ghosts in each district is determined by simulation output. One ghost represents a fixed number of residents (default 1,000). Each district has a display cap, and the exact total is always shown as a number. Never place a ghost for decoration. **Exception (night-ghosts spec, approved by the user on 2026-11-24): Mission_Ghosts are a game element added at night for a Mission not met; they look different, are counted separately, are named as a game element in the legend, and never change a simulation number.**
 
 ## Visual tone

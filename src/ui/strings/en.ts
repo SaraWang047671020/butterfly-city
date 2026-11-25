@@ -135,7 +135,9 @@ export const EN = {
   policy: {
     heading: 'Policies',
     housing: 'Housing',
-    transit: 'Transit',
+    // more-policies, approved 2026-11-25.
+    transit: 'Transport',
+    care: 'Care',
     comingSoon: 'Coming soon',
     realValue: 'real value',
     realValueLabel: 'Real value for {quarter}',
@@ -181,6 +183,9 @@ export const EN = {
       'rentSubsidy.households': 'Subsidised households',
       'rentSubsidy.amount': 'Subsidy per household per month',
       'commuterPass.subsidy': 'Subsidy per pass per month',
+      // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
+      'commuterPass.mrtFareChange': 'MRT single fare change',
+      'commuterPass.busFareChange': 'Bus single fare change',
       // housing-tools, approved 2026-11-25 (docs/design-proposal/housing-tools-proposal.html).
       'sublease.unitsMatched': 'Homes matched per quarter',
       'holdingTax.lowestRate': 'Lowest tier rate',
@@ -191,7 +196,7 @@ export const EN = {
       sublease: 'Sublease and rental management',
       rentSubsidy: 'Rent subsidy',
       holdingTax: 'Holding tax (rates for homes not lived in by the owner)',
-      commuterPass: 'Commuter pass subsidy',
+      commuterPass: 'Public transport fares',
     },
     fieldUnits: {
       units: 'units',
@@ -242,12 +247,15 @@ export const EN = {
           'Renters who are not subsidised: part of the subsidy can be passed into higher rents, after the lag shown for this tool.',
         ],
       },
+      // more-policies section 2, approved 2026-11-25.
       commuterPass: {
         benefits: [
-          'Commuters who hold a monthly pass: commuting cost can fall, after the lag shown for this tool.',
+          'Riders without a monthly pass: each ride costs less.',
+          'Commuters: ridership rises with the fare elasticity; some switch to public transport.',
         ],
         costs: [
-          'City budget: spending rises with the number of passes sold, which can use up the annual budget earlier.',
+          'City budget: it pays the operators the fare revenue they lose.',
+          'Peak-hour riders: more riders can mean fuller trains and buses.',
         ],
       },
     },
@@ -381,7 +389,7 @@ export const EN = {
     short: {
       socialHousing: 'Housing',
       rentSubsidy: 'Rent aid',
-      commuterPass: 'Pass',
+      commuterPass: 'Fares',
       // housing-tools, approved 2026-11-25.
       sublease: 'Sublease',
       // housing-tools task 5, approved 2026-11-25.
@@ -434,6 +442,9 @@ export const EN = {
     revenueLess: "Revenue: next year's budget about NT${amount} less.",
     holdingTaxEffect:
       "Vacant homes are expected to fall by about {low} % to {high} % (French vacancy tax study: −13 %; Taiwan's tax base differs, and the conversion is stated under Details and sources); released homes join the rental market.",
+    // more-policies, approved 2026-11-25.
+    fareFloor: 'lower limit {value} (the base fare)',
+    fareEffect: '{n} TWD less per ride raises ridership by about {low} % to {high} % (Taipei MRT studies: fare elasticity about −0.05 to −0.3). Commuters without a pass save about NT${saving} a month.',
     subleaseEffect:
       'The {n} extra homes rent at {low} % to {high} % of market rent (80 % in phases 1 to 3; from phase 4, at most the appraised market rent), saving about NT${saving} to 0 per household per month. No measured time from matching to move-in; {lag} quarter is assumed.',
     benefits: 'Who benefits',
@@ -614,6 +625,7 @@ export const EN = {
     'share of the subsidy that reaches market rent': 'share of the subsidy that reaches market rent',
     'percent change in ridership per percent change in fare': 'percent change in ridership per percent change in fare',
     'percent of assessed house value': 'percent of assessed house value',
+    'TWD per ride': 'TWD per ride',
     'ratio to city median of district medians': 'ratio to city median of district medians',
     'share of the 41-district total': 'share of the 41-district total',
     'share of registered move-outs': 'share of registered move-outs',

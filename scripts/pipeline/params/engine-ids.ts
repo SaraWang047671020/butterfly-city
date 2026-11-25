@@ -8,7 +8,14 @@ import { limitIds } from './limits.ts';
 
 /** Ids that the engine reads but no rule declares (the 41 `commute.jobShare.<code>` ids are added in `engineIdSet`). */
 /** The Documented_Limits by city and year (housing-tools), read optionally by `checkLimit`. */
-export const ENGINE_EXTRA_IDS: readonly string[] = limitIds();
+export const ENGINE_EXTRA_IDS: readonly string[] = [
+  ...limitIds(),
+  // more-policies: the fare limits (minus and plus the base fares).
+  'limit.commuterPass.mrtFareChange.min',
+  'limit.commuterPass.mrtFareChange.max',
+  'limit.commuterPass.busFareChange.min',
+  'limit.commuterPass.busFareChange.max',
+];
 
 /** The fixed Omitted_Optional_Ids; every `budget.ceiling.` id is also omitted, by prefix. */
 export const OMITTED_OPTIONAL_IDS: readonly string[] = [

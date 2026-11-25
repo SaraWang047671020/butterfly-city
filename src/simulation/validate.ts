@@ -385,6 +385,7 @@ export interface FieldSlot {
   readonly tool: ToolRule;
   readonly field: string;
   readonly integer: boolean;
+  readonly signed: boolean;
   readonly areas: readonly string[];
 }
 
@@ -402,12 +403,13 @@ function fieldSlots(
         tool,
         field: f.id,
         integer: f.integer === true,
+        signed: f.signed === true,
         areas: f.area === 'district' ? codes : CITY_ORDER,
       });
     }
     if (includeTrackOnly) {
       for (const field of tool.trackOnlyFields) {
-        out.push({ tool, field, integer: false, areas: tool.level === 'district' ? codes : CITY_ORDER });
+        out.push({ tool, field, integer: false, signed: false, areas: tool.level === 'district' ? codes : CITY_ORDER });
       }
     }
   }
@@ -548,7 +550,7 @@ export function checkTrackValues(
         if (typeof v !== 'number' || !Number.isFinite(v)) {
           return policyValueInvalid(...where, null, 'not a finite number');
         }
-        if (v < 0) return policyValueInvalid(...where, v, 'below 0');
+        if (v < 0 && !slot.signed) return policyValueInvalid(...where, v, 'below 0');
         if (slot.integer && !Number.isInteger(v)) {
           return policyValueInvalid(...where, v, 'not an integer');
         }

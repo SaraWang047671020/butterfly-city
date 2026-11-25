@@ -364,7 +364,7 @@ export function arbRealTrack(quarters: number, pass: PassSetup = DEFAULT_PASS_SE
           quarter: quarterAt(q),
           tools: {
             socialHousing: { unitsStarted },
-            commuterPass: { subsidy, passesSold },
+            commuterPass: { subsidy, passesSold, mrtFareChange: { Taipei: 0, 'New Taipei': 0 }, busFareChange: { Taipei: 0, 'New Taipei': 0 } },
             rentSubsidy: { households, amount },
             sublease: { unitsMatched },
             // Rates stay on the real track in every generated timeline (not in EDITABLE): lowest <= highest always.

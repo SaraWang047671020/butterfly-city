@@ -912,8 +912,8 @@ The MRT ridership indicator of a district with stations on these lines counts on
 - Estimated Track_Records: 4 of 88 (4.5%)
 - Methods:
   - `more-policies-table`
-    - Assumption: See the method description in section 5.
-    - Data that would replace the estimate: No replacement source has been identified.
+    - Assumption: Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.
+    - Data that would replace the estimate: Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).
 
 ### childcarePlaces
 
@@ -924,8 +924,8 @@ The MRT ridership indicator of a district with stations on these lines counts on
 - Estimated Track_Records: 75 of 88 (85.2%)
 - Methods:
   - `more-policies-table`
-    - Assumption: See the method description in section 5.
-    - Data that would replace the estimate: No replacement source has been identified.
+    - Assumption: Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.
+    - Data that would replace the estimate: Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).
 
 ### carePlaces
 
@@ -936,8 +936,8 @@ The MRT ridership indicator of a district with stations on these lines counts on
 - Estimated Track_Records: 56 of 88 (63.6%)
 - Methods:
   - `more-policies-table`
-    - Assumption: See the method description in section 5.
-    - Data that would replace the estimate: No replacement source has been identified.
+    - Assumption: Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.
+    - Data that would replace the estimate: Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).
 
 ### careCopayTopUp
 
@@ -948,8 +948,8 @@ The MRT ridership indicator of a district with stations on these lines counts on
 - Estimated Track_Records: 88 of 88 (100.0%)
 - Methods:
   - `more-policies-table`
-    - Assumption: See the method description in section 5.
-    - Data that would replace the estimate: No replacement source has been identified.
+    - Assumption: Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.
+    - Data that would replace the estimate: Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).
 
 ### renewalProjects
 
@@ -960,8 +960,8 @@ The MRT ridership indicator of a district with stations on these lines counts on
 - Estimated Track_Records: 88 of 88 (100.0%)
 - Methods:
   - `more-policies-table`
-    - Assumption: See the method description in section 5.
-    - Data that would replace the estimate: No replacement source has been identified.
+    - Assumption: Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.
+    - Data that would replace the estimate: Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).
 
 ### renewalBonusCap
 
@@ -1290,6 +1290,40 @@ This section covers the parameter entries of type 1 (values taken from published
 - Inputs and steps (method): Central value from Boston-area rental data. The range is an assumption; the dialog says the research disagrees.
 - Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
 
+#### `fare.mrtElasticity`
+
+- Value: -0.14 relative change of MRT rides per relative change of the fare. Status: secondary.
+- Study or page cited: NYCU thesis, 捷運系統票價彈性之研究 (Taipei MRT): fare elasticity about -0.14 for 20 TWD trips, near 0 for 40 TWD and more (https://ir.lib.nycu.edu.tw/handle/11536/65269).
+- Range: -0.3 to -0.05 relative change of MRT rides per relative change of the fare.
+  - Low end -0.3: existing parameter commuterPass.elasticity (low end -0.5 to -0.2 range, central -0.3) (https://ir.lib.nycu.edu.tw/handle/11536/65269).
+  - High end -0.05: NYCU thesis: elasticities near 0 for longer trips (https://ir.lib.nycu.edu.tw/handle/11536/65269).
+- Inputs and steps (method): Central value of the short trips; the range covers the longer trips and the commuter pass parameter.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
+#### `fare.busBaseFare`
+
+- Value: 15 TWD per bus segment. Status: secondary.
+- Study or page cited: Taipei and New Taipei city bus fare: 15 TWD per segment, 2015-2025 (https://www.dot.gov.taipei/).
+- Range: none.
+- Inputs and steps (method): The segment fare; longer rides of two segments are not counted.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
+#### `limit.commuterPass.mrtFareChange.min`
+
+- Value: -20 TWD per ride. Status: secondary.
+- Study or page cited: TDX metro fares: the base fare is 20 TWD, so a cut of more than 20 would make the shortest ride negative (https://tdx.transportdata.tw/).
+- Range: none.
+- Inputs and steps (method): Minus the base fare.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
+#### `limit.commuterPass.busFareChange.min`
+
+- Value: -15 TWD per ride. Status: secondary.
+- Study or page cited: City bus fare of 15 TWD per segment, so a cut of more than 15 would make the fare negative (https://www.dot.gov.taipei/).
+- Range: none.
+- Inputs and steps (method): Minus the segment fare.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
 ### Type 2 entries: computed from our own data
 
 #### `socialHousing.lag`
@@ -1512,7 +1546,7 @@ Regression: least squares with an intercept of the adult full fare (TWD) on the 
 
 ## 12. Parameter table
 
-The file public/data/params.json holds 243 parameter ids. Parameter_Source_Type 1 is a value from published research (147 ids), type 2 is a value computed from the open data of this pipeline (76 ids), and type 3 is a gap value (20 ids).
+The file public/data/params.json holds 256 parameter ids. Parameter_Source_Type 1 is a value from published research (151 ids), type 2 is a value computed from the open data of this pipeline (76 ids), and type 3 is a gap value (29 ids).
 
 ### All parameter ids
 
@@ -1562,6 +1596,15 @@ The file public/data/params.json holds 243 parameter ids. Parameter_Source_Type 
 | `commuterPass.elasticity` | 1 | percent change in ridership per percent change in fare | secondary | Simpson-Curtin rule (fare elasticity of transit ridership of about -0.3), as reported in Litman, Transit Price Elasticities and Cross-Elasticities (Victoria Transport Policy Institute), https://www.vtpi.org/tranelas.pdf |
 | `commuterPass.lag` | 3 | quarters | gap | Project assumption; fare elasticities in RESEARCH-NOTES 2e are short-run responses, .kiro/specs/data-pipeline/design.md |
 | `commuterPass.unitCost` | 3 | TWD of budget per TWD of subsidy | gap | Project assumption; no administration overhead was found, .kiro/specs/data-pipeline/design.md |
+| `fare.busBaseFare` | 1 | TWD per bus segment | secondary | Taipei and New Taipei city bus fare: 15 TWD per segment, 2015-2025, https://www.dot.gov.taipei/ |
+| `fare.busElasticity` | 3 | relative change of bus rides per relative change of the fare | gap | No bus fare elasticity for Taipei was found; the MRT value is used, https://ir.lib.nycu.edu.tw/handle/11536/65269 |
+| `fare.busRidesPerQuarter.New Taipei` | 3 | bus rides per quarter | gap | Project assumption, as for Taipei, data/research/more-policies-2026-11-25.md |
+| `fare.busRidesPerQuarter.Taipei` | 3 | bus rides per quarter | gap | Project assumption; the operators publish rides per route, not a city total in the files of this project, data/research/more-policies-2026-11-25.md |
+| `fare.mrtElasticity` | 1 | relative change of MRT rides per relative change of the fare | secondary | NYCU thesis, 捷運系統票價彈性之研究 (Taipei MRT): fare elasticity about -0.14 for 20 TWD trips, near 0 for 40 TWD and more, https://ir.lib.nycu.edu.tw/handle/11536/65269 |
+| `fare.mrtMeanFare` | 3 | TWD per MRT ride | gap | Project assumption from the TDX distance fares (20 to 65 TWD); the mean over rides was not computed, https://tdx.transportdata.tw/ |
+| `fare.mrtRideShare` | 3 | share of commute rides by MRT (the rest by bus) | gap | Project assumption; MRT entries are in the data, bus rides are not, data/research/more-policies-2026-11-25.md |
+| `fare.noPassShare` | 3 | share of commuters without a monthly pass | gap | Project assumption; no survey of pass use by commuters was found, data/research/more-policies-2026-11-25.md |
+| `fare.ridesPerMonth` | 3 | single rides per commuter per month | gap | Project assumption, data/research/more-policies-2026-11-25.md |
 | `ghost.commuteThreshold` | 1 | minutes one way | gap | Project rule, no study for the value of 60 minutes. The 45-minute low end is a TVBS report on a survey of tolerable one-way commute time (original study unknown), https://news.tvbs.com.tw/life/832402 |
 | `ghost.rentThreshold` | 1 | percent of income | verified | U.S. Department of Housing and Urban Development (HUD), definition of a severely cost-burdened household (rent above 50 percent of income), https://www.huduser.gov/portal/node/10587 |
 | `ghost.sensitivityCommute` | 2 | share of employed residents per minute of one-way commute time | secondary | DGBAS, 2020 Population and Housing Census, table 14 (employed residents by place of work), Taipei City and New Taipei City reports; Open Government Data License 1.0, https://data.gov.tw/dataset/10906 |
@@ -1586,6 +1629,10 @@ The file public/data/params.json holds 243 parameter ids. Parameter_Source_Type 
 | `housing.rentFlexibility` | 3 | relative rent change per relative change of the rental stock | gap | Project assumption; no estimate for Taipei or New Taipei was found, .kiro/specs/housing-tools/design.md |
 | `housing.renterRate.New Taipei` | 2 | share of households | verified | DGBAS 2020 Population and Housing Census, table 34 (home ownership of ordinary households), New Taipei, https://ws.dgbas.gov.tw/001/Upload/463/relfile/11065/230886/s034.ods |
 | `housing.renterRate.Taipei` | 2 | share of households | verified | DGBAS 2020 Population and Housing Census, table 34 (home ownership of ordinary households), Taipei, https://ws.dgbas.gov.tw/001/Upload/463/relfile/11065/230887/s034.ods |
+| `limit.commuterPass.busFareChange.max` | 3 | TWD per ride | gap | Project assumption, as for the MRT, data/research/more-policies-2026-11-25.md |
+| `limit.commuterPass.busFareChange.min` | 1 | TWD per ride | secondary | City bus fare of 15 TWD per segment, so a cut of more than 15 would make the fare negative, https://www.dot.gov.taipei/ |
+| `limit.commuterPass.mrtFareChange.max` | 3 | TWD per ride | gap | Project assumption; fares are set by the city fare review committee without a statutory cap, data/research/more-policies-2026-11-25.md |
+| `limit.commuterPass.mrtFareChange.min` | 1 | TWD per ride | secondary | TDX metro fares: the base fare is 20 TWD, so a cut of more than 20 would make the shortest ride negative, https://tdx.transportdata.tw/ |
 | `limit.holdingTax.highestRate.max.New Taipei.2015` | 1 | percent of assessed house value | verified | House Tax Act, 房屋稅條例 Art. 5 (amended 2014-06-04) from 2014-06-06: 1.5 % to 3.6 %, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
 | `limit.holdingTax.highestRate.max.New Taipei.2016` | 1 | percent of assessed house value | verified | House Tax Act, 房屋稅條例 Art. 5 (amended 2014-06-04) from 2014-06-06: 1.5 % to 3.6 %, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
 | `limit.holdingTax.highestRate.max.New Taipei.2017` | 1 | percent of assessed house value | verified | House Tax Act, 房屋稅條例 Art. 5 (amended 2014-06-04) from 2014-06-06: 1.5 % to 3.6 %, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
@@ -1785,6 +1832,13 @@ The values below are game defaults or approximations chosen where no suitable me
 | --- | --- | --- | --- |
 | `commuterPass.lag` | 0 quarters | The fare elasticities are short-run responses to a price change and are taken to act in the quarter of the change. | The assumption is: The fare elasticities are short-run responses to a price change and are taken to act in the quarter of the change.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `commuterPass.unitCost` | 1 TWD of budget per TWD of subsidy | One TWD of budget pays one TWD of subsidy, with no administration overhead. | The assumption is: One TWD of budget pays one TWD of subsidy, with no administration overhead.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.busElasticity` | -0.14 relative change of bus rides per relative change of the fare | Bus riders respond to fares like short MRT trips. | The assumption is: Bus riders respond to fares like short MRT trips.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.busRidesPerQuarter.New Taipei` | 73000000 bus rides per quarter | About 0.8 million city bus rides a day in New Taipei. | The assumption is: About 0.8 million city bus rides a day in New Taipei.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.busRidesPerQuarter.Taipei` | 109000000 bus rides per quarter | About 1.2 million city bus rides a day in Taipei. | The assumption is: About 1.2 million city bus rides a day in Taipei.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.mrtMeanFare` | 26 TWD per MRT ride | A single MRT ride costs 26 TWD on average (base fare 20 plus distance). | The assumption is: A single MRT ride costs 26 TWD on average (base fare 20 plus distance).. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.mrtRideShare` | 0.5 share of commute rides by MRT (the rest by bus) | Half of the public transport commute rides are MRT rides, half bus rides. | The assumption is: Half of the public transport commute rides are MRT rides, half bus rides.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.noPassShare` | 0.6 share of commuters without a monthly pass | Six in ten public transport commuters pay single fares. | The assumption is: Six in ten public transport commuters pay single fares.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `fare.ridesPerMonth` | 44 single rides per commuter per month | A commuter rides twice on each of 22 working days a month. | The assumption is: A commuter rides twice on each of 22 working days a month.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `ghost.commuteThreshold` | 60 minutes one way | project rule; no study found for 60 minutes | The assumption is: project rule; no study found for 60 minutes. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `ghost.shareBoth` | 0.004442 share of residents | Independence: a resident being rent burdened and a resident having a long commute are treated as independent events, so the joint share is the product of the two shares. No data on the joint distribution was found; it would replace this assumption. | The assumption is: Independence: a resident being rent burdened and a resident having a long commute are treated as independent events, so the joint share is the product of the two shares. No data on the joint distribution was found; it would replace this assumption.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `ghost.size` | 1000 persons per ghost | One ghost stands for 1,000 residents; the value is a display scale. | The assumption is: One ghost stands for 1,000 residents; the value is a display scale.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
@@ -1794,6 +1848,8 @@ The values below are game defaults or approximations chosen where no suitable me
 | `holdingTax.homes.New Taipei` | 157752 homes taxed as not lived in by the owner | New Taipei has the same share of homes not lived in by the owner among its taxed buildings as Taipei (8.78 % in 2023). | The assumption is: New Taipei has the same share of homes not lived in by the owner among its taxed buildings as Taipei (8.78 % in 2023).. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `holdingTax.lag` | 4 quarters | Owners respond to a new rate after the first yearly bill, about a year later. | The assumption is: Owners respond to a new rate after the first yearly bill, about a year later.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `housing.rentFlexibility` | 1 relative rent change per relative change of the rental stock | One percent more rental homes lowers rents by one percent. | The assumption is: One percent more rental homes lowers rents by one percent.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `limit.commuterPass.busFareChange.max` | 15 TWD per ride | A fare rise of more than the segment fare is outside what the fare reviews of the period considered. | The assumption is: A fare rise of more than the segment fare is outside what the fare reviews of the period considered.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `limit.commuterPass.mrtFareChange.max` | 20 TWD per ride | A fare rise of more than the base fare (doubling the shortest ride) is outside what the fare reviews of the period considered. | The assumption is: A fare rise of more than the base fare (doubling the shortest ride) is outside what the fare reviews of the period considered.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.exitShare` | 0.379541 share of registered move-outs | The share of residents who leave their district under rent pressure and also leave the two cities is assumed equal to the share of all registered move-outs that go outside the two cities. This is only an approximation: the files give the destination at the level of city or county and not district to district, they hold all moves and not only moves driven by rent burden, and the registered total includes cancelled registrations and "other" cases whose destination is unknown, which count as exits. Residents who leave because of rent may go to Taoyuan or Keelung more often or less often than other movers. A published measure of the destinations of rent-driven movers would replace it. This value is an assumption and not a research result. | The assumption is: The share of residents who leave their district under rent pressure and also leave the two cities is assumed equal to the share of all registered move-outs that go outside the two cities. This is only an approximation: the files give the destination at the level of city or county and not district to district, they hold all moves and not only moves driven by rent burden, and the registered total includes cancelled registrations and "other" cases whose destination is unknown, which count as exits. Residents who leave because of rent may go to Taoyuan or Keelung more often or less often than other movers. A published measure of the destinations of rent-driven movers would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.share` | 0.011891 share of residents per quarter | The share of residents who leave when the burden excess passes the threshold is assumed equal to the ordinary quarterly move-out rate. This is only an approximation: the registered rate measures all moves, made for any reason (work, family, housing), not moves caused by a rise in rent burden, and the baseline already contains this ordinary movement, so the simulated movement partly counts it again. No study of the share of residents who leave because of a rent-burden rise in Taipei or New Taipei was found. A published measure of rent-driven displacement for the two cities, for example from a household survey of reasons for moving, would replace it. This value is an assumption and not a research result. | The assumption is: The share of residents who leave when the burden excess passes the threshold is assumed equal to the ordinary quarterly move-out rate. This is only an approximation: the registered rate measures all moves, made for any reason (work, family, housing), not moves caused by a rise in rent burden, and the baseline already contains this ordinary movement, so the simulated movement partly counts it again. No study of the share of residents who leave because of a rent-burden rise in Taipei or New Taipei was found. A published measure of rent-driven displacement for the two cities, for example from a household survey of reasons for moving, would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.threshold` | 0.5 percentage points of rent burden | A rent-burden rise is assumed to move people only when it exceeds the ordinary year-to-year variation of the burden across districts. This is only an approximation: the spread of the baseline measures how much burden varied in the past for any reason, including income estimates that are interpolated, and not the rise at which households decide to move. No study of the rent-burden rise that triggers a move in Taipei or New Taipei was found. A household survey or panel study of rent burden before and after moves in the two cities would replace it. This value is an assumption and not a research result. | The assumption is: A rent-burden rise is assumed to move people only when it exceeds the ordinary year-to-year variation of the burden across districts. This is only an approximation: the spread of the baseline measures how much burden varied in the past for any reason, including income estimates that are interpolated, and not the rise at which households decide to move. No study of the rent-burden rise that triggers a move in Taipei or New Taipei was found. A household survey or panel study of rent burden before and after moves in the two cities would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
