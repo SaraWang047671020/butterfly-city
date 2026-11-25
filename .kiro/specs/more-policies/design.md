@@ -1,6 +1,6 @@
 # Design Document
 
-Draft by Claude Code, 2026-11-25, for the user's approval. Research: `data/research/more-policies-2026-11-25.md`.
+Approved by the user on 2026-11-25 (「設計核准，開始做資料」). Research: `data/research/more-policies-2026-11-25.md`.
 
 ## Overview
 

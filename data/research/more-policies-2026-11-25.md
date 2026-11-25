@@ -73,3 +73,27 @@ No official affordability line for the sum of rent, childcare, care and transpor
 - UR Foundation, 淺談都市更新申請審議時程: https://www.ur.org.tw/mynews/view/345
 - NLMA urban renewal statistics: https://www.nlma.gov.tw/uploads/files/0a9cc112bdeb2ba9861f4f930c0ccbeb.pdf
 - NYCU, 捷運系統票價彈性之研究: https://ir.lib.nycu.edu.tw/handle/11536/65269
+
+## Data step (2026-11-25, task 2.1 to 2.2)
+
+### Age profile per district
+
+- **Residents by age band, 2019–2025**: MOI ODRP052 (現住人口按性別、年齡、婚姻狀況, by village), fetched for Taipei and New Taipei with `scripts/download-age.ts` and summed to districts in `data/derived/age-by-district.csv` (raw pages not kept: about 200 pages of 2,000 rows per year). The series starts in ROC 108 (2019); 2015–2018 will be estimated. Residents aged 65+ in the two cities: 15.9 % (2019) → 21.5 % (2025). Totals match the two cities' populations (6.54 million in 2024).
+- **Children under 2**: the births of the year and the year before per district, from files already in the pipeline: New Taipei `data/raw/population/ntpc-124872.csv` (戶籍動態, column 出生人數, 1998–2025) and Taipei `data/raw/population/taipei-a05002802-*.csv` (出生人數 by district). Assumption: children born in the district stay there for two years (no deaths or moves).
+
+### Childcare places, Taipei (official)
+
+`data/raw/care/taipei-childcare-centres.csv` (data.taipei, 臺北市托嬰中心服務概況, Social Welfare Department): enrolment in public centres (公辦民營托嬰中心) and community public homes (社區公共托育家園) by year: 2015: 655 + 0; 2016: 655 + 0; 2017: 869 + 214; 2018: 1,425 + 612; 2019: 1,506 + 648; 2020: 1,546 + 648; 2021: 1,655 + 672; 2022: 1,712 + 684; 2023: 1,796 + 688; 2024: 1,836 + 724; 2025: 1,996 + 748 (private centres in the same file: 2,721 → 7,045).
+
+### Long-term care users by city (official)
+
+`data/raw/care/mohw-ltc-18.pdf` (MOHW long-term care statistics, table 18, 各縣市各項服務使用人數, 2026-07-23): users of the year by city; total (長照給付支付服務人數), home care (BA 居家服務), day care (BB 日間照顧):
+
+| Year | Taipei total | Taipei home | Taipei day | New Taipei total | New Taipei home | New Taipei day |
+|---|---|---|---|---|---|---|
+| 2022 | 38,759 | 19,002 | 2,015 | 57,661 | 35,446 | 2,907 |
+| 2023 | 44,853 | 22,091 | 2,673 | 68,758 | 41,856 | 3,979 |
+| 2024 | 51,057 | 24,756 | 3,281 | 77,977 | 47,064 | 4,882 |
+| 2025 | 57,132 | 26,364 | 3,900 | 88,503 | 53,552 | 6,272 |
+
+Years read from the layout text (the raw text order is shifted). 2017–2021 by city are not in the table; national totals: 106,000 (2017), 180,000 (2018), 357,000 (2020). Earlier city values will be estimated from the national growth (gap).

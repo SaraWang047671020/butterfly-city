@@ -1,0 +1,18 @@
+# Implementation Plan: more-policies
+
+Claude Code implements this spec (recorded in `KIRO-LOG.md`). Requirements and design approved 2026-11-25. Commit after the full suite, the backtest and the browser check of the task.
+
+## Tasks
+
+- [x] 1. Approvals: requirements, design
+- [ ] 2. Data (Requirement 2)
+  - [ ] 2.1 Age profile per district: children under 2 from the births of the year and the year before (Taipei and New Taipei district files, 2014–2025); residents aged 65+ from MOI ODRP052 (2019–2025, `scripts/download-age.ts` → `data/derived/age-by-district.csv`), 2015–2018 estimated
+  - [ ] 2.2 Real tracks of the new fields with sources (fare changes, childcare allowance and places, care places and top-up, renewal projects and bonus cap) in `data/config/` tables and the policy track
+  - [ ] 2.3 New parameters with sources or `gap` (unit costs, fees, elasticities, care-need share, dwellings per project, lags, the Living_Cost_Line) in `params-fixed.json`
+  - [ ] 2.4 Pipeline, validation, fixtures, `SOURCES.md`; full suite and backtest
+- [ ] 3. Design_Proposal of the screens and the new texts (Requirement 1.1, 1.3); `product.md` text (Requirement 1.2)
+- [ ] 4. Fare_Tool (Requirement 3)
+- [ ] 5. Childcare_Tool, Elder_Care_Tool and the Living_Cost indicator (Requirements 4, 5, 7.1)
+- [ ] 6. Renewal_Tool (Requirement 6)
+- [ ] 7. Ghosts with the Living_Cost_Line, life story (Requirements 7.2, 7.3, 8)
+- [ ] 8. Finish: neutrality review, browser checks, docs

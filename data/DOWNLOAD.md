@@ -205,3 +205,10 @@ Date retrieved: 2026-11-17 (ODRP019 and the boundary zip).
 - ODRP019 households and population by household type and sex, ROC year 114 (MOI Department of Household Registration): https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP019/114 with `?PAGE=1..4`. 4 pages, 7,752 rows (2,000 + 2,000 + 2,000 + 1,752), saved as `data/raw/villages/moi-odrp019-114-page{1..4}.json`. There is no district total row.
 - Village boundaries (TWD97 longitude and latitude), ROC 114 edition, data.gov.tw dataset 130549 "村里界歷史圖資(TWD97經緯度)" (National Land Surveying and Mapping Center): https://www.land.moi.gov.tw/chhtml/DownloadGovDoc?gsno=PY9YAR&gdid=533, saved as `data/raw/villages/village-boundaries-114.zip` (22.2 MB, read in place, not extracted). Nested structure: the outer zip holds one inner zip (`202609301104109864.zip`); the inner zip holds the folder `村里界歷史圖資_114/` with `VILLAGE_NLSC_11401031.shp/.dbf/.shx/.prj/.cpg/.qmd` (UTF-8 per its `.cpg`) and the unused `Village_Sanhe.*`. The layer is matched by the `VILLAGE_NLSC_` prefix. Entry names are Chinese; names without the zip UTF-8 flag are decoded as Big5. DBF fields used: `VILLCODE`, `COUNTYNAME`, `TOWNNAME`, `VILLNAME`.
 - License: as stated, else `not stated`.
+
+## more-policies (2026-11-25)
+
+- **Age bands per district, 2019–2025**: `node scripts/download-age.ts 108 114` fetches MOI ODRP052 (https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP052/{ROC year}?COUNTY=…&page=n; the county name percent-encoded twice) for Taipei (61 pages a year) and New Taipei (138 pages) and writes the district sums to `data/derived/age-by-district.csv`. Only the sums are kept. Retrieved 2026-11-25.
+- **Taipei childcare centres**: `data/raw/care/taipei-childcare-centres.csv` from https://data.taipei/api/dataset/3b5e6458-bef8-4ab2-92dd-a619edbe676e/resource/e9fa3a56-f2e1-49f9-a311-3a2dd0ea7740/download (臺北市托嬰中心服務概況). Retrieved 2026-11-25.
+- **Long-term care users by city**: `data/raw/care/mohw-ltc-18.pdf` from https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html (MOHW table 18, 2026-07-23). Retrieved 2026-11-25.
+
