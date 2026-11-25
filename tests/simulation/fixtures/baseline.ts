@@ -29,6 +29,7 @@ export interface BaselineOptions {
   readonly rent?: (index: number, q: number) => number | null;
   readonly mrtEntries?: (index: number, q: number) => number | null;
   readonly socialHousingStock?: (index: number, q: number) => number | null;
+  readonly lowUseHousingCount?: (index: number, q: number) => number | null;
 }
 
 /** Quarters 2015Q1 onward, `count` of them (1 to 44). */
@@ -45,8 +46,9 @@ export function buildBaseline(options: BaselineOptions = {}): EngineBaseline {
     rent: (i: number, q: number) => 600 + i * 2 + q * 1.5,
     mrtEntries: (i: number, q: number) => (i % 5 === 0 ? 0 : 1_000_000 + i * 10_000 + q * 5_000),
     socialHousingStock: (i: number, q: number) => 500 + i * 3 + q,
+    lowUseHousingCount: () => 5_000,
   };
-  const ids = ['population', 'householdIncome', 'rent', 'mrtEntries', 'socialHousingStock'] as const;
+  const ids = ['population', 'householdIncome', 'rent', 'mrtEntries', 'socialHousingStock', 'lowUseHousingCount'] as const;
   const indicators: Record<string, Record<DistrictCode, readonly (number | null)[]>> = {};
   for (const id of ids) {
     const fn = options[id] ?? defaults[id];

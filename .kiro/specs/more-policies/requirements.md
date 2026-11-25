@@ -1,6 +1,6 @@
 # Requirements Document
 
-Draft by Claude Code, 2026-11-25, for the user's approval.
+Approved by the user on 2026-11-25 (「核准，開始查資料寫設計」).
 
 ## Introduction
 

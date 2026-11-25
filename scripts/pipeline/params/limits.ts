@@ -10,7 +10,6 @@
  *
  * - `limit.holdingTax.<lowestRate|highestRate>.<min|max>.<city>.<year>`: the statutory range of the House Tax Act
  *   in force in the year (type 1, from `data/config/holding-tax-rates.csv`); 2024, with two ranges, takes both.
- * - `holdingTax.lowUseHomes.<city>.<year>`: low-use homes (type 1, from `data/config/low-use-housing.json`).
  *
  * Every real value lies within its limit (checked here, so the real track stays feasible).
  */
@@ -31,8 +30,6 @@ export const AMOUNT_MAX = 'limit.rentSubsidy.amount.max';
 export const HOUSEHOLDS_MAX = 'limit.rentSubsidy.households.max';
 export const RATE_FIELDS = ['lowestRate', 'highestRate'] as const;
 const RATES_FILE = 'data/config/holding-tax-rates.csv';
-const LOW_USE_FILE = 'data/config/low-use-housing.json';
-const LOW_USE = 'holdingTax.lowUseHomes';
 
 /** Every limit id this module builds; the engine reads them optionally (`checkLimit`). */
 export function limitIds(): string[] {
@@ -50,7 +47,7 @@ export function limitIds(): string[] {
 export function limitSourceType(id: string): 1 | 2 | null {
   if (id.startsWith(`${HOUSEHOLDS_MAX}.`)) return 2;
   if (id.startsWith(`${SOCIAL_HOUSING_MAX}.`) || id.startsWith(`${AMOUNT_MAX}.`)) return 1;
-  if (id.startsWith('limit.holdingTax.') || id.startsWith(`${LOW_USE}.`)) return 1;
+  if (id.startsWith('limit.holdingTax.')) return 1;
   return null;
 }
 
@@ -208,27 +205,6 @@ export function limitParams(
           if (v < min || v > max) problems.push(`${city} ${year}: real ${field} ${v} outside ${min} to ${max}`);
         }
       }
-    }
-  }
-  const lowUse = JSON.parse(readCommitted(LOW_USE_FILE)) as {
-    readonly source: { readonly citation: string; readonly url: string };
-    readonly byCity: Readonly<Record<string, Readonly<Record<string, number>>>>;
-  };
-  for (const city of CITY_NAMES) {
-    for (const year of YEARS) {
-      const v = lowUse.byCity[city]?.[String(year)];
-      if (v === undefined || !(v >= 0)) {
-        problems.push(`${city} ${year}: no low-use homes`);
-        continue;
-      }
-      type1[`${LOW_USE}.${city}.${year}`] = {
-        kind: 'scalar',
-        value: v,
-        unit: 'homes',
-        status: 'secondary',
-        source: lowUse.source,
-        estimated: { method: year < 2020 ? 'Yearly figure (Nov-Dec electricity).' : 'Second half of the year (下半年).' },
-      };
     }
   }
   if (problems.length > 0) throw new PipelineError('Documented_Limits below real values or missing', problems);

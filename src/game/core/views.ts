@@ -69,7 +69,7 @@ import { run } from '../../simulation/engine.ts';
 import { roundHalfUp } from '../../simulation/numeric.ts';
 import { scalar } from '../../simulation/params.ts';
 import { citySaving, SUBLEASE_RENT_SHARE_ID } from '../../simulation/rules/sublease.ts';
-import { HT_FRENCH_SHARE_ID, HT_LOW_TIER_SHARE_ID, htLowUseId, revenueChange, vacancyChange } from '../../simulation/rules/holding-tax.ts';
+import { cityLowUseHomes, HT_FRENCH_SHARE_ID, HT_LOW_TIER_SHARE_ID, revenueChange, vacancyChange } from '../../simulation/rules/holding-tax.ts';
 import { quarterAt, quarterIndex, quarterYear } from '../../simulation/quarter.ts';
 import { affordableValue, refOf } from './checks.ts';
 import { constructionEntries } from './construction.ts';
@@ -680,7 +680,7 @@ function holdingTaxEffect(p: PanelCtx, field: string, city: CityName, draftText:
   if (low === null || high === null || rl === null || rh === null) return { revenueYear: 0, vacancyLow: 0, vacancyHigh: 0 };
   const w = scalar(s.params, HT_LOW_TIER_SHARE_ID);
   const dr = w * (low - rl) + (1 - w) * (high - rh);
-  const lowUse = scalar(s.params, htLowUseId(city, Math.min(2025, Math.max(2015, quarterYear(q)))));
+  const lowUse = cityLowUseHomes(p.rctx, city, q);
   const share = s.params[HT_FRENCH_SHARE_ID];
   const range = share?.kind === 'scalar' ? (share.range ?? { low: share.value, high: share.value }) : { low: 1, high: 1 };
   // The larger French share gives the smaller fall, so the high end of the range gives the low end of the fall.

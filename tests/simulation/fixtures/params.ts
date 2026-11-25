@@ -133,7 +133,6 @@ function buildEntries(): Record<string, ParameterEntry> {
   for (const city of CITIES) {
     p[`holdingTax.homes.${city}`] = scalar(100_000, { unit: 'homes' });
     p[`holdingTax.assessedValue.${city}`] = scalar(800_000, { unit: 'TWD' });
-    for (let year = 2015; year <= 2025; year++) p[`holdingTax.lowUseHomes.${city}.${year}`] = scalar(60_000, { unit: 'homes' });
   }
 
   for (const city of CITIES) {

@@ -7,8 +7,9 @@
 // - Vacancy: the low-use homes of the city change by `vacancyEffect × shock` of their level (Segú 2020: −13 % for
 //   the French vacancy tax), where shock = (Δr / 100 × assessed value per home) ÷ (annual market rent of a home ×
 //   `frenchTaxShareOfRent`), i.e. the Taiwanese tax change as a fraction of the French tax, both measured against
-//   the rent of a home. Released homes join the rental stock (allocated to districts by renter households) and lower
-//   the rent by `rentFlexibility × released ÷ renter households` of its level.
+//   the rent of a home of the district. The low-use homes of each district come from the Baseline (MOI E1040, the
+//   latest half-year value). Released homes join the district's rental stock and lower its rent by
+//   `rentFlexibility × released ÷ renter households` of its level.
 // - Pass-through: landlords pass `passThrough` of the tax change of a rented home on to its rent.
 // - Revenue: N × assessed value × Δr per year, as a negative charge moved to the next year by the cost schedule
 //   (the revenue above real history is added to the next year's Annual_Budget; a lower rate lowers it).
@@ -27,7 +28,7 @@ import type {
   ToolRule,
   ToolSetting,
 } from '../../types/simulation.ts';
-import { CITY_ORDER, FIRST_QUARTER, LAST_QUARTER, MAX_LAG } from '../constants.ts';
+import { CITY_ORDER, MAX_LAG } from '../constants.ts';
 import { districtFacts, type DistrictFacts } from '../derived.ts';
 import { derivedInputInvalid, policyValueInvalid, trackMissing } from '../errors.ts';
 import { roundHalfUp } from '../numeric.ts';
@@ -45,10 +46,6 @@ export const HT_RENT_FLEX_ID = 'holdingTax.rentFlexibility';
 export const HT_PASS_THROUGH_ID = 'holdingTax.passThrough';
 export const htHomesId = (city: CityName): string => `holdingTax.homes.${city}`;
 export const htValueId = (city: CityName): string => `holdingTax.assessedValue.${city}`;
-export const htLowUseId = (city: CityName, year: number): string => `holdingTax.lowUseHomes.${city}.${year}`;
-
-const FIRST_YEAR = Number(FIRST_QUARTER.slice(0, 4));
-const LAST_YEAR = Number(LAST_QUARTER.slice(0, 4));
 
 const FIELDS: readonly ToolField[] = [
   { id: LOWEST, area: 'city', limitScope: 'quarter' },
@@ -96,34 +93,58 @@ function marketRent(ctx: RuleContext, code: DistrictCode, idx: number): number {
   return typeof v === 'number' ? v : Number.NaN;
 }
 
-function lowUseHomes(ctx: RuleContext, city: CityName, quarter: QuarterKey): number {
-  const year = Math.min(LAST_YEAR, Math.max(FIRST_YEAR, Number(quarter.slice(0, 4))));
-  return scalar(ctx.params, htLowUseId(city, year));
+/** Low-use homes of a district in the quarter (Baseline `lowUseHousingCount`, the latest half-year value). */
+function lowUseHomes(ctx: RuleContext, code: DistrictCode, idx: number): number {
+  const v = ctx.baseline.indicators['lowUseHousingCount']?.[code]?.[idx];
+  return typeof v === 'number' ? v : Number.NaN;
 }
 
 /**
- * The change of the low-use homes of a city for an effective rate change `dr` (percentage points) in `quarter`,
- * at the French tax share `frenchShare` (the Scenario value unless given). Negative WHEN vacancy falls; never below
- * minus the low-use homes. NaN without data.
+ * The change of the low-use homes of each district of a city for an effective rate change `dr` (percentage points)
+ * in `quarter`, at the French tax share `frenchShare` (the Scenario value unless given). Negative WHEN vacancy
+ * falls; never below minus the district's low-use homes. The shock is measured against the district's own rent.
  */
-export function vacancyChange(ctx: RuleContext, city: CityName, quarter: QuarterKey, dr: number, frenchShare?: number): number {
-  if (dr === 0) return 0;
+export function vacancyChanges(
+  ctx: RuleContext,
+  city: CityName,
+  quarter: QuarterKey,
+  dr: number,
+  frenchShare?: number,
+): Readonly<Record<DistrictCode, number>> | null {
   const idx = quarterIdx(ctx, quarter);
   const found = cityFacts(ctx, city, idx, quarter);
-  if ('error' in found) return Number.NaN;
+  if ('error' in found) return null;
+  const out: Record<DistrictCode, number> = {};
   const dwelling = scalar(ctx.params, 'housing.dwellingSize');
-  let renters = 0;
-  let rentSum = 0;
-  for (const f of found.facts) {
-    renters += f.renterHouseholds;
-    rentSum += f.renterHouseholds * marketRent(ctx, f.code, idx) * dwelling * 12;
-  }
-  if (!(renters > 0)) return Number.NaN;
-  const annualRent = rentSum / renters;
   const share = frenchShare ?? scalar(ctx.params, HT_FRENCH_SHARE_ID);
-  const shock = ((dr / 100) * scalar(ctx.params, htValueId(city))) / (annualRent * share);
-  const relative = Math.max(-1, scalar(ctx.params, HT_VACANCY_EFFECT_ID) * shock);
-  return plain(lowUseHomes(ctx, city, quarter) * relative);
+  const value = scalar(ctx.params, htValueId(city));
+  const effect = scalar(ctx.params, HT_VACANCY_EFFECT_ID);
+  for (const f of found.facts) {
+    if (dr === 0) {
+      out[f.code] = 0;
+      continue;
+    }
+    const annualRent = marketRent(ctx, f.code, idx) * dwelling * 12;
+    const shock = ((dr / 100) * value) / (annualRent * share);
+    out[f.code] = plain(lowUseHomes(ctx, f.code, idx) * Math.max(-1, effect * shock));
+  }
+  return out;
+}
+
+/** The change of the low-use homes of a city (sum of its districts); NaN without data. */
+export function vacancyChange(ctx: RuleContext, city: CityName, quarter: QuarterKey, dr: number, frenchShare?: number): number {
+  if (dr === 0) return 0;
+  const by = vacancyChanges(ctx, city, quarter, dr, frenchShare);
+  if (by === null) return Number.NaN;
+  return plain(Object.values(by).reduce((a, b) => a + b, 0));
+}
+
+/** Low-use homes of a city in the quarter (sum of its districts). */
+export function cityLowUseHomes(ctx: RuleContext, city: CityName, quarter: QuarterKey): number {
+  const idx = quarterIdx(ctx, quarter);
+  let sum = 0;
+  for (const d of ctx.baseline.districts) if (d.city === city) sum += lowUseHomes(ctx, d.code, idx);
+  return sum;
 }
 
 /** Revenue change of a city in TWD per year for an effective rate change `dr` (percentage points). */
@@ -140,6 +161,7 @@ function links(ctx: RuleContext, indicator: 'rent' | 'rentBurden'): CauseLinks {
     ids.add(expandId('housing.householdSize.<city>', { city }));
   }
   const sources = new Set<string>(ctx.baseline.indicatorSources['rent'] ?? []);
+  for (const src of ctx.baseline.indicatorSources['lowUseHousingCount'] ?? []) sources.add(src);
   if (indicator === 'rentBurden') for (const s of ctx.baseline.indicatorSources['householdIncome'] ?? []) sources.add(s);
   return { parameterIds: [...ids].sort(), sourceIds: [...sources].sort() };
 }
@@ -158,7 +180,6 @@ function specs(): readonly ParameterSpec[] {
   for (const city of CITY_ORDER) {
     list.push({ id: htHomesId(city), role: 'derivation', check: { kind: 'positive' } });
     list.push({ id: htValueId(city), role: 'derivation', check: { kind: 'positive' } });
-    for (let y = FIRST_YEAR; y <= LAST_YEAR; y += 1) list.push({ id: htLowUseId(city, y), role: 'derivation', check: { kind: 'non-negative' } });
     list.push({ id: expandId('housing.householdSize.<city>', { city }), role: 'derivation', check: { kind: 'positive' } });
     list.push({ id: expandId('housing.renterRate.<city>', { city }), role: 'derivation', check: { kind: 'share' } });
   }
@@ -217,7 +238,7 @@ function effects(active: Readonly<Record<AreaKey, number>>, t: QuarterKey, ctx: 
     }
     let renters = 0;
     for (const f of found.facts) renters += f.renterHouseholds;
-    const released = dr === 0 ? 0 : -vacancyChange(ctx, city, t, dr);
+    const changes = dr === 0 ? null : vacancyChanges(ctx, city, t, dr);
     // TWD per m² per month added to the rent of a rented home by the tax passed on.
     const passed = dr === 0 ? 0 : (pass * scalar(ctx.params, htValueId(city)) * (dr / 100)) / 12 / dwelling;
     for (const f of found.facts) {
@@ -227,7 +248,8 @@ function effects(active: Readonly<Record<AreaKey, number>>, t: QuarterKey, ctx: 
         groups[f.code] = [{ source: 'spillover', persons: 0, burdenChangePp: 0, personPp: 0, links: burdenLinks }];
         continue;
       }
-      const releasedHere = (released * f.renterHouseholds) / renters;
+      // The homes released in the district join its rental market.
+      const releasedHere = -(changes?.[f.code] ?? Number.NaN);
       const dRent = plain(-flex * (releasedHere / f.renterHouseholds) * marketRent(ctx, f.code, idx) + passed);
       rent[f.code] = dRent;
       const dBurden = plain(f.k * dRent);

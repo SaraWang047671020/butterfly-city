@@ -63,17 +63,29 @@ export function passPriceId(city: string, quarter: string): string {
   return `commuterPass.price.${city}.${quarter}`;
 }
 
+/** Carries the latest value forward and the first value back; all null stays all null. */
+function fillPeriodic(values: readonly (number | null)[]): (number | null)[] {
+  const first = values.find((v) => v !== null) ?? null;
+  let last: number | null = first;
+  return values.map((v) => {
+    if (v !== null) last = v;
+    return last;
+  });
+}
+
 function buildBaseline(history: HistoryFile, cityByCode: ReadonlyMap<DistrictCode, CityName>): EngineBaseline {
   const codes = [...cityByCode.keys()].sort();
   const indicators: Record<string, Record<DistrictCode, readonly (number | null)[]>> = {};
   const indicatorSources: Record<string, readonly string[]> = {};
   for (const ind of history.indicators) {
     if (ind.level !== 'district') continue;
-    // Periodic low-use indicators carry null (no data) values; they are not baseline indicators for the Engine.
-    if (ind.periodic === true) continue;
+    // Periodic low-use indicators carry null (no data) between their half-year values. The Engine reads them filled:
+    // each quarter takes the latest published value, and quarters before the first value take the first one
+    // (housing-tools: the holding tax rule reads the low-use homes of each district).
     const byDistrict: Record<DistrictCode, readonly (number | null)[]> = {};
     for (const code of codes) {
-      byDistrict[code] = (ind.series[code] ?? []).map((r) => r.value);
+      const raw = (ind.series[code] ?? []).map((r) => r.value);
+      byDistrict[code] = ind.periodic === true ? fillPeriodic(raw) : raw;
     }
     indicators[ind.id] = byDistrict;
     indicatorSources[ind.id] = [...ind.sources];

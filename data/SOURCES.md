@@ -1308,7 +1308,7 @@ Regression: least squares with an intercept of the adult full fare (TWD) on the 
 
 ## 12. Parameter table
 
-The file public/data/params.json holds 265 parameter ids. Parameter_Source_Type 1 is a value from published research (169 ids), type 2 is a value computed from the open data of this pipeline (76 ids), and type 3 is a gap value (20 ids).
+The file public/data/params.json holds 243 parameter ids. Parameter_Source_Type 1 is a value from published research (147 ids), type 2 is a value computed from the open data of this pipeline (76 ids), and type 3 is a gap value (20 ids).
 
 ### All parameter ids
 
@@ -1374,28 +1374,6 @@ The file public/data/params.json holds 265 parameter ids. Parameter_Source_Type 
 | `holdingTax.homes.Taipei` | 1 | homes taxed as not lived in by the owner | secondary | Taipei City Revenue Service, 臺北市房屋稅查定 (table 20903-02-05), 2023 (民國112年): homes not lived in by the owner (非自住用) 93,263 taxed, assessed value 77,342,296,400 TWD, tax 2,164,201,049 TWD, https://www-ws.gov.taipei/001/Upload/336/relfile/16016/102791/767cb5fc-9c78-4bd8-a345-4d53af4259ab.pdf |
 | `holdingTax.lag` | 3 | quarters | gap | House tax is billed once a year (May); no measured time of the response of vacancy was found, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
 | `holdingTax.lowTierShare` | 1 | share of the homes taxed at the lowest tier | secondary | Taipei City Revenue Service, 臺北市房屋稅查定 (table 20903-02-05), 2023 (民國112年): homes not lived in by the owner (非自住用) 93,263 taxed, assessed value 77,342,296,400 TWD, tax 2,164,201,049 TWD, https://www-ws.gov.taipei/001/Upload/336/relfile/16016/102791/767cb5fc-9c78-4bd8-a345-4d53af4259ab.pdf |
-| `holdingTax.lowUseHomes.New Taipei.2015` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2016` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2017` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2018` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2019` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2020` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2021` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2022` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2023` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2024` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.New Taipei.2025` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2015` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2016` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2017` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2018` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2019` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2020` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2021` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2022` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2023` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2024` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
-| `holdingTax.lowUseHomes.Taipei.2025` | 1 | homes | secondary | MOI real estate information platform, 低度使用(用電)住宅 statistics (E1040), city counts, current method, https://pip.moi.gov.tw/Publicize/Info/E1040 |
 | `holdingTax.passThrough` | 1 | share of a tax change passed on to rent | secondary | Carroll, R. and Yinger, J. (1994), Is the property tax a benefit tax? The case of rental housing, National Tax Journal 47(2): a 1 dollar tax increase raises rents by about 0.15 dollar (as summarized in Yinger, notes on the incidence of the property tax), https://joyinger.expressions.syr.edu/pai735ecn635-notes-on-the-incidence-of-the-property-tax/ |
 | `holdingTax.rentFlexibility` | 3 | relative rent change per relative change of the rental stock | gap | Project assumption; no estimate for Taipei or New Taipei was found, .kiro/specs/housing-tools/design.md |
 | `holdingTax.vacancyEffect` | 1 | relative change of vacant homes for the French vacancy tax | secondary | Segú, M. (2020), The impact of taxing vacancy on housing markets: Evidence from France, Journal of Public Economics 185, 104079: the tax reduced vacancy by 13 % (1997 to 2001), https://ideas.repec.org/a/eee/pubeco/v185y2020ics0047272719301409.html |
