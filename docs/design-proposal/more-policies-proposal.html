@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>More Policies Proposal</title>
+<style>
+  :root {
+    --bg: #0a1020; --panel: #111a2e; --raised: #1a2540; --line: #7183a8; --line-subtle: #2c3a5c;
+    --text: #eaf0fb; --text2: #b4c0d9; --muted: #98a6c4; --accent: #55c1ff; --accent-ink: #06121f;
+    --focus: #ffd23f; --ok: #62e0a0; --warn: #ffb454; --risk-text: #ffa3aa; --risk-bg: #3b0f1a; --risk-line: #ff7b86;
+    --seg-sh: #3a70ba; --seg-rs: #2a98b0; --seg-cp: #4dbb8c; --seg-sl: #b5d866; --seg-ht: #f1d35a; --seg-rn: #8f7bd6; --seg-cc: #e38fb4; --seg-ec: #e0925a;
+    --glass: rgba(17, 26, 46, 0.95);
+    --font: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html[data-lang="zh"] .en, html[data-lang="en"] .zh { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 6px; border-top: 1px solid var(--line-subtle); padding-top: 24px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: var(--accent); }
+  p, li { color: var(--text2); }
+  .lead { font-size: 17px; color: var(--text); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--raised); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 12px 0; color: var(--text); }
+  .note.warn { border-left-color: var(--warn); }
+  code { font-size: 13px; color: var(--text); background: var(--raised); padding: 1px 5px; border-radius: 4px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line-subtle); flex-wrap: wrap; }
+  .toolbar button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* frames */
+  .fit { position: relative; width: 100%; max-width: 1088px; aspect-ratio: 1280 / 800; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 10px; }
+  .screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; background: #0a1020 url("life-story/city-1280.png") center / cover no-repeat; font-size: 14px; }
+  .phone { position: relative; width: 360px; height: 740px; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 18px; background: #0a1020 url("life-story/city-360.png") center / cover no-repeat; font-size: 14px; flex: 0 0 auto; }
+  .dim::before { content: ""; position: absolute; inset: 0; background: rgba(5, 8, 18, 0.62); }
+  .cap { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+  /* game blocks */
+  .block { position: absolute; background: var(--panel); border: 1px solid rgba(113, 131, 168, .45); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .turn { left: 320px; top: 12px; width: 640px; padding: 10px 14px 12px; }
+  .turn .q { display: flex; align-items: center; gap: 12px; }
+  .turn .qt { font-size: 19px; font-weight: 700; }
+  .turn .tn { font-size: 13px; color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 15px var(--font); white-space: nowrap; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .menu-btn { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; }
+  .chip-left { position: absolute; left: 12px; top: 12px; width: 300px; height: 52px; padding: 6px 12px; font-size: 13px; }
+
+  /* Budget_Bar */
+  .bb { margin-top: 10px; }
+  .bb-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13px; }
+  .bb-head .left { font-weight: 700; color: var(--text); font-size: 14px; }
+  .bb-head .total { color: var(--muted); }
+  .bar { display: flex; height: 18px; border-radius: 6px; overflow: hidden; margin: 6px 0 6px; border: 1px solid var(--line-subtle); background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(113,131,168,.18) 6px 8px); }
+  .seg { height: 100%; position: relative; border-right: 2px solid var(--bg); font-size: 11px; font-weight: 700; color: #06121f; display: flex; align-items: center; padding-left: 6px; white-space: nowrap; overflow: hidden; }
+  .seg.committed { background-image: repeating-linear-gradient(90deg, rgba(6,18,31,.28) 0 3px, transparent 3px 7px); }
+  .seg.sh { background-color: var(--seg-sh); color: #eaf0fb; } .seg.rs { background-color: var(--seg-rs); } .seg.cp { background-color: var(--seg-cp); } .seg.sl { background-color: var(--seg-sl); } .seg.rn { background-color: var(--seg-rn); } .seg.cc { background-color: var(--seg-cc); } .seg.ec { background-color: var(--seg-ec); }
+  .seg.draft { background-color: var(--accent); outline: 2px dashed var(--focus); outline-offset: -2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 12px; color: var(--text2); margin: 0; padding: 0; list-style: none; }
+  .legend li { display: inline-flex; gap: 5px; align-items: center; color: var(--text2); }
+  .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .legend b { color: var(--text); font-weight: 600; }
+
+  /* narrow */
+  .ph-top { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; align-items: center; }
+  .ph-chip { flex: 1; padding: 6px 10px; font-size: 12px; position: static; }
+  .money { position: static; padding: 0 10px; height: 44px; display: flex; align-items: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .ph-menu { position: static; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; }
+  .sheet { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; background: var(--glass); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 16px; overflow: hidden; }
+  .sheet h4 { margin: 0 0 4px; font-size: 14px; color: var(--muted); letter-spacing: .06em; }
+  .card { border: 1px solid var(--line-subtle); background: rgba(26,37,64,.7); border-radius: 12px; padding: 10px 12px; margin-top: 10px; display: flex; gap: 10px; align-items: center; }
+  .card .ic { width: 32px; height: 32px; border-radius: 8px; background: var(--raised); display: grid; place-items: center; }
+  .card .nm { font-weight: 700; font-size: 14px; }
+  .card .st { font-size: 12px; color: var(--muted); }
+  .new { font-size: 11px; font-weight: 700; color: var(--accent-ink); background: var(--ok); border-radius: 999px; padding: 0 8px; margin-left: 6px; }
+
+  /* dialogs */
+  .dlg { position: absolute; background: var(--glass); border: 1px solid rgba(113, 131, 168, 0.45); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; }
+  .dlg .hd { padding: 18px 22px 6px; position: relative; }
+  .dlg .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .dlg .title { font-size: 24px; font-weight: 700; margin: 2px 0 0; line-height: 1.25; }
+  .dlg .x { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); }
+  .dlg .bd { padding: 6px 22px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  .dlg .ft { margin-top: auto; padding: 12px 22px; border-top: 1px solid var(--line-subtle); display: flex; justify-content: flex-end; gap: 10px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .who > div { background: var(--raised); border-radius: 10px; padding: 8px 12px; font-size: 13px; color: var(--text2); }
+  .who h5 { margin: 0 0 2px; font-size: 11px; letter-spacing: .08em; }
+  .who .b h5 { color: var(--ok); } .who .c h5 { color: var(--warn); }
+  .who ul { margin: 0; padding-left: 16px; } .who li { color: var(--text2); }
+  .field { border: 1px solid var(--line-subtle); border-left: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; background: rgba(26,37,64,.6); }
+  .field .lb { font-weight: 700; font-size: 15px; }
+  .slider { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  .track { flex: 1; height: 6px; border-radius: 3px; background: var(--line-subtle); position: relative; }
+  .track .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 3px; }
+  .track .knob { position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); }
+  .track .realmark { position: absolute; top: -5px; width: 2px; height: 16px; background: var(--text); }
+  .input { width: 120px; height: 42px; border-radius: 8px; border: 1px solid var(--line); background: #060b16; color: var(--text); text-align: right; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 16px; }
+  .input.focus { outline: 3px solid var(--focus); outline-offset: 1px; }
+  .unit { font-size: 13px; color: var(--text2); }
+  .ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .cost { margin-top: 8px; font-size: 14px; color: var(--text); background: rgba(85,193,255,.08); border: 1px solid rgba(85,193,255,.35); border-radius: 8px; padding: 8px 10px; }
+  .cost.over { background: var(--risk-bg); border-color: var(--risk-line); color: var(--risk-text); }
+  .cost .mini { margin-top: 6px; }
+  .cost ul { margin: 4px 0 0; padding-left: 18px; } .cost li { color: inherit; }
+  .acts { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .effect { font-size: 13px; color: var(--text2); background: var(--raised); border-radius: 8px; padding: 8px 12px; }
+  .effect b { color: var(--text); }
+  .src { font-size: 12px; color: var(--muted); }
+  table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line-subtle); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text2); }
+  table.t th { color: var(--text); }
+  table.t td:first-child { white-space: nowrap; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="toolbar" role="toolbar" aria-label="Language">
+    <button type="button" data-set="zh" aria-pressed="true">繁體中文</button>
+    <button type="button" data-set="en" aria-pressed="false">English</button>
+    <span class="muted">設計稿：more-policies Requirement 1.1 · 2026-11-25</span>
+  </div>
+
+  <h1 class="zh">票價、托育、長照、都更與生活開銷：設計稿</h1>
+  <h1 class="en">Fares, childcare, long-term care, urban renewal and the cost of living: design proposal</h1>
+  <p class="lead zh">四個政策加進遊戲後，選單分成「住宅、交通、照顧」三類；每個政策視窗沿用已核准的版面（誰受益／誰負擔、拉桿、花費說明、效果說明）。城市報告加一個「生活開銷負擔」指標，幽靈也多一條生活開銷線。</p>
+  <p class="lead en">With four more policies, the menu groups the tools in three domains: housing, transport and care. Each dialog keeps the approved layout (who benefits / who bears the cost, slider, cost line, effect line). The City report gains a cost-of-living indicator, and the ghosts gain a cost-of-living line.</p>
+  <p class="note"><span class="zh">畫面上的效果數字是示意，做完規則後會換成真的計算結果。真實值與上下限來自已整理的資料（<code>data/config/more-policies-track.csv</code>）。</span><span class="en">Effect figures are illustrative until the rules exist. Real values and limits come from the data already prepared (<code>data/config/more-policies-track.csv</code>).</span></p>
+
+  <!-- 1 -->
+  <h2><span class="zh">1. 選單：三類政策</span><span class="en">1. Menu: three domains</span></h2>
+  <p class="zh">政策卡依類別分組，每組有小標題。新政策有「新」標籤。預算條的圖例多三項（都更、托育、長照）；票價沿用原本月票的顏色。</p>
+  <p class="en">Policy cards are grouped under a heading per domain. New tools carry the New badge. The Budget_Bar legend gains three items (renewal, childcare, care); fares keep the commuter pass colour.</p>
+  <div class="row">
+    <div class="phone dim">
+      <div class="ph-top"><div class="block ph-chip">Kai · 13.5% · 52′</div><div class="block money"><span class="zh">剩 0</span><span class="en">0 left</span></div><div class="block ph-menu">×</div></div>
+      <div class="sheet" style="overflow:auto;padding-bottom:40px">
+        <div class="bb" style="margin:0 0 8px">
+          <div class="bb-head"><span class="left"><span class="zh">2022 年預算剩 NT$0</span><span class="en">2022 budget: NT$0 left</span></span></div>
+          <div class="bar"><div class="seg sh" style="width:40%"></div><div class="seg sl" style="width:6%"></div><div class="seg rs" style="width:9%"></div><div class="seg rn" style="width:5%"></div><div class="seg cp" style="width:6%"></div><div class="seg cc" style="width:16%"></div><div class="seg ec" style="width:18%"></div></div>
+        </div>
+        <h4><span class="zh">住宅</span><span class="en">HOUSING</span></h4>
+        <div class="card"><span class="ic">⌂</span><div><div class="nm"><span class="zh">興建社會住宅</span><span class="en">Social housing construction</span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <div class="card"><span class="ic">⇄</span><div><div class="nm"><span class="zh">社會住宅包租代管</span><span class="en">Sublease and rental management</span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <div class="card"><span class="ic">$</span><div><div class="nm"><span class="zh">租金補貼</span><span class="en">Rent subsidy</span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <div class="card"><span class="ic">%</span><div><div class="nm"><span class="zh">囤房稅（非自住住家稅率）</span><span class="en">Holding tax</span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <div class="card"><span class="ic">▦</span><div><div class="nm"><span class="zh">都市更新</span><span class="en">Urban renewal</span><span class="new"><span class="zh">新</span><span class="en">New</span></span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <h4 style="margin-top:12px"><span class="zh">交通</span><span class="en">TRANSPORT</span></h4>
+        <div class="card"><span class="ic">⇆</span><div><div class="nm"><span class="zh">大眾運輸票價</span><span class="en">Public transport fares</span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <h4 style="margin-top:12px"><span class="zh">照顧</span><span class="en">CARE</span></h4>
+        <div class="card"><span class="ic">◍</span><div><div class="nm"><span class="zh">托育</span><span class="en">Childcare</span><span class="new"><span class="zh">新</span><span class="en">New</span></span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+        <div class="card"><span class="ic">✚</span><div><div class="nm"><span class="zh">長期照顧</span><span class="en">Long-term care</span><span class="new"><span class="zh">新</span><span class="en">New</span></span></div><div class="st"><span class="zh">照真實歷史</span><span class="en">Real track</span></div></div></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:280px">
+      <h3><span class="zh">預算條圖例（新增三項）</span><span class="en">Budget_Bar legend (three new items)</span></h3>
+      <ul class="legend" style="flex-direction:column">
+        <li><span class="sw" style="background:var(--seg-rn)"></span><span class="zh">都市更新 <b>0.40 億</b></span><span class="en">Urban renewal <b>NT$40M</b></span></li>
+        <li><span class="sw" style="background:var(--seg-cc)"></span><span class="zh">托育 <b>12.6 億</b></span><span class="en">Childcare <b>NT$1,260M</b></span></li>
+        <li><span class="sw" style="background:var(--seg-ec)"></span><span class="zh">長期照顧 <b>14.1 億</b></span><span class="en">Long-term care <b>NT$1,410M</b></span></li>
+      </ul>
+      <p class="cap"><span class="zh">手機版：卡片在選單裡依類別排列；電腦版的選單側欄同樣分組。卡片短名稱：都更、票價、托育、長照。</span><span class="en">Narrow: the cards sit in the menu by domain; the wide side panel uses the same groups. Short card names: Renewal, Fares, Childcare, Care.</span></p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <h2><span class="zh">2. 大眾運輸票價</span><span class="en">2. Public transport fares</span></h2>
+  <p class="zh">原本的「通勤月票補貼」改名並多兩個欄位：捷運、公車的單程票價增減（每個城市一組）。舊存檔照樣能讀。</p>
+  <p class="en">The commuter pass subsidy is renamed and gains two fields: the change of the MRT and bus single fares (one pair per city). Old saves load unchanged.</p>
+  <div class="fit"><div class="screen dim" data-scale>
+    <div class="dlg" style="left:180px; top:30px; width:920px; height:740px">
+      <div class="hd"><div class="eyebrow"><span class="zh">從 2022 Q2 起生效</span><span class="en">Changes apply from 2022 Q2</span></div><div class="title"><span class="zh">大眾運輸票價</span><span class="en">Public transport fares</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="who">
+          <div class="b"><h5><span class="zh">誰受益</span><span class="en">WHO BENEFITS</span></h5><ul>
+            <li><span class="zh">搭捷運、公車但沒買月票的人：每趟車資變少。</span><span class="en">Riders without a monthly pass: each ride costs less.</span></li>
+            <li><span class="zh">通勤族：搭乘人數依票價彈性增加，部分人改搭大眾運輸。</span><span class="en">Commuters: ridership rises with the fare elasticity; some switch to public transport.</span></li></ul></div>
+          <div class="c"><h5><span class="zh">誰負擔</span><span class="en">WHO BEARS THE COST</span></h5><ul>
+            <li><span class="zh">市政府預算：補貼業者少收的票價收入。</span><span class="en">City budget: it pays the operators the fare revenue they lose.</span></li>
+            <li><span class="zh">尖峰時段的乘客：搭乘人數增加，車廂可能更擠。</span><span class="en">Peak-hour riders: more riders can mean fuller trains and buses.</span></li></ul></div>
+        </div>
+        <div class="field">
+          <div class="lb"><span class="zh">捷運單程票價增減 · 臺北市</span><span class="en">MRT single fare change · Taipei</span></div>
+          <div class="slider"><div class="track"><div class="fill" style="width:40%"></div><div class="realmark" style="left:50%"></div><div class="knob" style="left:40%"></div></div><div class="input focus">−5</div><span class="unit"><span class="zh">元／趟</span><span class="en">TWD per ride</span></span></div>
+          <div class="ends"><span><span class="zh">下限 −20（基本票價）</span><span class="en">lower limit −20 (the base fare)</span></span><span><span class="zh">真實值 0</span><span class="en">real 0</span></span><span><span class="zh">預算最多 +∞</span><span class="en">budget allows +∞</span></span></div>
+          <div class="cost"><span class="zh">這次調整今年要花 <b>NT$612,000,000</b>，今年還缺 <b>NT$612,000,000</b>。今年其他政策的花費：……</span><span class="en">This change costs <b>NT$612,000,000</b> this year; <b>NT$612,000,000</b> missing. Other tools this year: …</span></div>
+          <div class="effect" style="margin-top:8px"><span class="zh">單程票價少 5 元，搭乘人數約增加 <b>1% 到 6%</b>（臺北捷運的研究：票價彈性約 −0.05 到 −0.3）。沒買月票的通勤族每月約省 <b>NT$220</b>。</span><span class="en">5 TWD less per ride raises ridership by about <b>1 % to 6 %</b> (Taipei MRT studies: fare elasticity about −0.05 to −0.3). Commuters without a pass save about <b>NT$220</b> a month.</span></div>
+        </div>
+        <div class="src"><span class="zh">月票補貼、公車票價增減的欄位排在下面。來源：運輸資料流通服務平臺 票價；陽明交大 捷運票價彈性研究。</span><span class="en">The pass subsidy and bus fare fields follow below. Sources: TDX fares; NYCU studies of MRT fare elasticity.</span></div>
+      </div>
+      <div class="ft"><span class="btn primary"><span class="zh">完成</span><span class="en">Done</span></span></div>
+    </div>
+  </div></div>
+
+  <!-- 3 -->
+  <h2><span class="zh">3. 托育</span><span class="en">3. Childcare</span></h2>
+  <p class="zh">兩個欄位：未滿 2 歲的育兒津貼、公共托育名額。效果說明直接寫出「只改變開銷」，因為對就業或生育的影響沒有可靠研究。</p>
+  <p class="en">Two fields: the allowance for children under 2 and the public childcare places. The effect line says the tool changes costs only, because no reliable study of effects on employment or births was found.</p>
+  <div class="row">
+    <div class="fit" style="flex:1 1 640px"><div class="screen dim" data-scale>
+      <div class="dlg" style="left:180px; top:30px; width:920px; height:740px">
+        <div class="hd"><div class="eyebrow"><span class="zh">從 2022 Q2 起生效</span><span class="en">Changes apply from 2022 Q2</span></div><div class="title"><span class="zh">托育</span><span class="en">Childcare</span></div><div class="x">×</div></div>
+        <div class="bd">
+          <div class="who">
+            <div class="b"><h5><span class="zh">誰受益</span><span class="en">WHO BENEFITS</span></h5><ul>
+              <li><span class="zh">家有未滿 2 歲幼兒的家庭：每月托育開銷變少。</span><span class="en">Households with a child under 2: lower childcare costs each month.</span></li>
+              <li><span class="zh">抽到公共托育的家庭：省下私立和公共托育的價差。</span><span class="en">Households that get a public place: they save the gap between private and public fees.</span></li></ul></div>
+            <div class="c"><h5><span class="zh">誰負擔</span><span class="en">WHO BEARS THE COST</span></h5><ul>
+              <li><span class="zh">市政府預算：津貼，以及每個公共托育名額的營運成本。</span><span class="en">City budget: the allowance and the running cost of each public place.</span></li>
+              <li><span class="zh">沒抽到名額的家庭：仍付私立托育的價格，在候補名單上等待。</span><span class="en">Households without a place: they still pay private fees while on the waiting list.</span></li></ul></div>
+          </div>
+          <div class="field">
+            <div class="lb"><span class="zh">公共托育名額 · 臺北市</span><span class="en">Public childcare places · Taipei</span></div>
+            <div class="slider"><div class="track"><div class="fill" style="width:60%"></div><div class="realmark" style="left:45%"></div><div class="knob" style="left:60%"></div></div><div class="input focus">3,200</div><span class="unit"><span class="zh">個</span><span class="en">places</span></span></div>
+            <div class="ends"><span><span class="zh">下限 0</span><span class="en">lower limit 0</span></span><span><span class="zh">真實值 2,396</span><span class="en">real 2,396</span></span><span><span class="zh">預算最多 2,396</span><span class="en">budget allows 2,396</span></span></div>
+            <div class="cost over"><span class="zh">今年的錢不夠：還缺 <b>NT$72,360,000</b>。今年其他政策的花費：……。可以先調低其他政策，或改成較小的數值。</span><span class="en">Not enough money this year: <b>NT$72,360,000</b> missing. Other tools this year: … Lower another tool first, or choose a smaller value.</span></div>
+            <div class="effect" style="margin-top:8px"><span class="zh">多 804 個名額：有幼兒的家庭每月托育開銷平均少約 <b>NT$1,400</b>。這個政策只改變開銷；對就業或生育的影響找不到可靠研究，所以沒有計算。</span><span class="en">804 more places: households with a young child spend about <b>NT$1,400</b> less a month on childcare on average. The tool changes costs only; no reliable study of effects on employment or births was found, so none is computed.</span></div>
+          </div>
+          <div class="src"><span class="zh">育兒津貼欄位排在下面。來源：衛福部 育兒津貼與托育補助；臺北市托嬰中心服務概況；新北市公共托育計畫。</span><span class="en">The allowance field follows below. Sources: MOHW childcare allowance and subsidy; Taipei infant care centres; New Taipei public childcare plan.</span></div>
+        </div>
+        <div class="ft"><span class="btn primary"><span class="zh">完成</span><span class="en">Done</span></span></div>
+      </div>
+    </div></div>
+    <div>
+      <div class="phone dim">
+        <div class="dlg" style="left:0; top:0; right:0; bottom:0; border-radius:0">
+          <div class="hd"><div class="eyebrow"><span class="zh">從 2022 Q2 起生效</span><span class="en">From 2022 Q2</span></div><div class="title" style="font-size:20px;padding-right:44px"><span class="zh">托育</span><span class="en">Childcare</span></div><div class="x">×</div></div>
+          <div class="bd">
+            <div class="field">
+              <div class="lb"><span class="zh">育兒津貼（未滿 2 歲） · 新北市</span><span class="en">Allowance (under 2) · New Taipei</span></div>
+              <div class="slider"><div class="input focus" style="flex:1">6,000</div><span class="unit"><span class="zh">元／人／月</span><span class="en">TWD / child / month</span></span></div>
+              <div class="track" style="margin:14px 4px 4px"><div class="fill" style="width:55%"></div><div class="realmark" style="left:45%"></div><div class="knob" style="left:55%"></div></div>
+              <div class="ends"><span>0</span><span><span class="zh">真實值 5,000</span><span class="en">real 5,000</span></span><span><span class="zh">預算最多 6,400</span><span class="en">budget allows 6,400</span></span></div>
+              <div class="cost"><span class="zh">這次調整今年要花 <b>NT$231,000,000</b>，今年還剩 <b>NT$12,000,000</b>。</span><span class="en">This change costs <b>NT$231,000,000</b> this year; <b>NT$12,000,000</b> stays.</span></div>
+              <div class="acts"><span class="btn small"><span class="zh">設成真實值</span><span class="en">Set to real</span></span><span class="btn small primary"><span class="zh">套用</span><span class="en">Apply</span></span></div>
+            </div>
+          </div>
+          <div class="ft"><span class="btn primary"><span class="zh">完成</span><span class="en">Done</span></span></div>
+        </div>
+      </div>
+      <p class="cap"><span class="zh">手機版：與已核准的版面相同。</span><span class="en">Narrow: the approved layout.</span></p>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <h2><span class="zh">4. 長期照顧</span><span class="en">4. Long-term care</span></h2>
+  <div class="fit"><div class="screen dim" data-scale>
+    <div class="dlg" style="left:180px; top:40px; width:920px; height:700px">
+      <div class="hd"><div class="eyebrow"><span class="zh">從 2022 Q2 起生效</span><span class="en">Changes apply from 2022 Q2</span></div><div class="title"><span class="zh">長期照顧</span><span class="en">Long-term care</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="who">
+          <div class="b"><h5><span class="zh">誰受益</span><span class="en">WHO BENEFITS</span></h5><ul>
+            <li><span class="zh">家中有長輩需要照顧的家庭：照顧開銷變少。</span><span class="en">Households with an older member who needs care: lower care costs.</span></li>
+            <li><span class="zh">照顧長輩的家人：可能少花一些時間照顧（研究不多，用範圍表示）。</span><span class="en">Family carers: they may spend less time caring (few studies, shown as a range).</span></li></ul></div>
+          <div class="c"><h5><span class="zh">誰負擔</span><span class="en">WHO BEARS THE COST</span></h5><ul>
+            <li><span class="zh">市政府預算：每位使用者每月的照顧給付。</span><span class="en">City budget: the monthly care payment for each user.</span></li>
+            <li><span class="zh">照顧服務人力：服務人數增加，需要更多照顧服務員。</span><span class="en">Care workforce: more users need more care workers.</span></li></ul></div>
+        </div>
+        <div class="field">
+          <div class="lb"><span class="zh">長照服務人數（居家與日照） · 臺北市</span><span class="en">Care users (home and day care) · Taipei</span></div>
+          <div class="slider"><div class="track"><div class="fill" style="width:55%"></div><div class="realmark" style="left:48%"></div><div class="knob" style="left:55%"></div></div><div class="input focus">24,000</div><span class="unit"><span class="zh">人</span><span class="en">users</span></span></div>
+          <div class="ends"><span><span class="zh">下限 0</span><span class="en">lower limit 0</span></span><span><span class="zh">真實值 21,017</span><span class="en">real 21,017</span></span><span><span class="zh">上限 98,700（需要照顧的人數）</span><span class="en">upper limit 98,700 (residents who need care)</span></span></div>
+          <div class="cost"><span class="zh">這次調整今年要花 <b>NT$322,000,000</b>，今年還剩 <b>NT$4,000,000</b>。</span><span class="en">This change costs <b>NT$322,000,000</b> this year; <b>NT$4,000,000</b> stays.</span></div>
+          <div class="effect" style="margin-top:8px"><span class="zh">需要照顧的家庭中，約 <b>24%</b> 拿得到長照服務；拿到的家庭每月照顧開銷平均少約 <b>NT$15,000</b>。</span><span class="en">About <b>24 %</b> of households that need care get a service; those that do spend about <b>NT$15,000</b> less a month on care on average.</span></div>
+        </div>
+        <div class="src"><span class="zh">市府加碼負擔比例的欄位排在下面。來源：衛福部 長照統計表 18；長照給付及支付基準。</span><span class="en">The city copayment share follows below. Sources: MOHW long-term care table 18; payment rules.</span></div>
+      </div>
+      <div class="ft"><span class="btn primary"><span class="zh">完成</span><span class="en">Done</span></span></div>
+    </div>
+  </div></div>
+
+  <!-- 5 -->
+  <h2><span class="zh">5. 都市更新</span><span class="en">5. Urban renewal</span></h2>
+  <p class="zh">效果要約 4 年半才出現，很多在 2025 年後；視窗寫出遊戲結束時還有多少戶沒完工。屋主、房客、鄰居和市府預算的得失寫得一樣詳細。</p>
+  <p class="en">Effects take about four and a half years, many after 2025; the dialog states the dwellings still under construction at the end of the game. Owners, tenants, neighbours and the city budget are described with the same detail.</p>
+  <div class="fit"><div class="screen dim" data-scale>
+    <div class="dlg" style="left:180px; top:30px; width:920px; height:740px">
+      <div class="hd"><div class="eyebrow"><span class="zh">從 2022 Q2 起生效</span><span class="en">Changes apply from 2022 Q2</span></div><div class="title"><span class="zh">都市更新</span><span class="en">Urban renewal</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="who">
+          <div class="b"><h5><span class="zh">誰受益</span><span class="en">WHO BENEFITS</span></h5><ul>
+            <li><span class="zh">參與都更的屋主：房子改建，容積獎勵可能讓分回的面積變大。</span><span class="en">Owners in a project: a rebuilt home; the floor-area bonus can enlarge what they get back.</span></li>
+            <li><span class="zh">租屋家庭：完工後住宅變多，房租可能下降，約 4 年半後。</span><span class="en">Renter households: more homes after completion can lower rent, about four and a half years later.</span></li></ul></div>
+          <div class="c"><h5><span class="zh">誰負擔</span><span class="en">WHO BEARS THE COST</span></h5><ul>
+            <li><span class="zh">租在舊建物的房客：施工期間要搬走，附近的房租可能上升。</span><span class="en">Tenants of the old buildings: they must move during construction, and nearby rents can rise.</span></li>
+            <li><span class="zh">鄰居與市府預算：建物變高、密度增加；市府負擔每案的都更補助。</span><span class="en">Neighbours and the city budget: taller, denser buildings; the city pays a subsidy per project.</span></li></ul></div>
+        </div>
+        <div class="field">
+          <div class="lb"><span class="zh">每季核定都更案 · 臺北市</span><span class="en">Renewal projects approved per quarter · Taipei</span></div>
+          <div class="slider"><div class="track"><div class="fill" style="width:50%"></div><div class="realmark" style="left:35%"></div><div class="knob" style="left:50%"></div></div><div class="input focus">20</div><span class="unit"><span class="zh">案／季</span><span class="en">projects per quarter</span></span></div>
+          <div class="ends"><span><span class="zh">下限 0</span><span class="en">lower limit 0</span></span><span><span class="zh">真實值 13</span><span class="en">real 13</span></span><span><span class="zh">預算最多 41</span><span class="en">budget allows 41</span></span></div>
+          <div class="cost"><span class="zh">這次調整今年要花 <b>NT$35,000,000</b>，今年還剩 <b>NT$5,000,000</b>。</span><span class="en">This change costs <b>NT$35,000,000</b> this year; <b>NT$5,000,000</b> stays.</span></div>
+          <div class="effect" style="margin-top:8px"><span class="zh">多核定的 7 案約有 <b>1,575</b> 戶新住宅，預計 <b>2026 Q4</b> 完工；施工期間約 <b>1,055</b> 戶要先搬走。2025 年底時還有 <b>1,575</b> 戶沒完工，遊戲裡看不到它們完工後的效果。</span><span class="en">The 7 extra projects add about <b>1,575</b> new dwellings, completed around <b>2026 Q4</b>; about <b>1,055</b> households move out during construction. At the end of 2025, <b>1,575</b> dwellings are not finished, so the game cannot show their effect after completion.</span></div>
+        </div>
+        <div class="src"><span class="zh">容積獎勵上限的欄位排在下面（法定上限：基準容積的 1.5 倍）。來源：內政統計通報；都市更新條例第 65 條；都市更新研究發展基金會。</span><span class="en">The bonus cap field follows below (statutory cap: 1.5 times the base floor area). Sources: MOI statistics bulletin; Urban Renewal Act art. 65; Urban Renewal Foundation.</span></div>
+      </div>
+      <div class="ft"><span class="btn primary"><span class="zh">完成</span><span class="en">Done</span></span></div>
+    </div>
+  </div></div>
+
+  <!-- 6 -->
+  <h2><span class="zh">6. 城市報告：生活開銷負擔</span><span class="en">6. City report: cost-of-living burden</span></h2>
+  <p class="zh">地圖指標多一個「生活開銷負擔」。圖例下方寫出生活開銷線和它的來源；幽靈的說明加上第三條線。</p>
+  <p class="en">The map gains a cost-of-living indicator. Under the legend, the cost-of-living line and its source; the ghost note names the third line.</p>
+  <div class="fit"><div class="screen" data-scale>
+    <div class="block" style="right:16px; top:70px; width:420px; padding:16px">
+      <div style="font-weight:700;font-size:16px"><span class="zh">生活開銷負擔</span><span class="en">Cost-of-living burden</span></div>
+      <p style="margin:4px 0 8px;font-size:13px"><span class="zh">房租、托育、長照、交通合計占家庭收入的比例，各區平均。</span><span class="en">Rent, childcare, long-term care and transport as a share of household income, district mean.</span></p>
+      <div style="height:12px;border-radius:6px;background:linear-gradient(90deg,#16324f,#2a98b0,#f1d35a,#ff7b86)"></div>
+      <div class="ends" style="font-size:12px"><span>20%</span><span>35%</span><span>50%</span></div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--text)"><span class="zh">生活開銷線 45%（範圍 40% 到 50%）：台灣沒有官方的界線。這條線是房租線 30% 加上中央托育政策「每個孩子的托育費控制在可支配所得 10% 到 15%」的上限，是遊戲的假設。</span><span class="en">Cost-of-living line 45 % (range 40 % to 50 %): Taiwan has no official line. It is the rent line of 30 % plus the upper end of the central childcare aim (10 % to 15 % of disposable income per child), an assumption of the game.</span></p>
+      <p style="margin:8px 0 0;font-size:13px"><span class="zh">幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 1,000 人；同一個人不會算兩次。</span><span class="en">Ghosts: residents above the rent, commute or cost-of-living line, about 1,000 per ghost; nobody is counted twice.</span></p>
+    </div>
+  </div></div>
+
+  <!-- 7 -->
+  <h2><span class="zh">7. 新文字一覽</span><span class="en">7. New texts</span></h2>
+  <table class="t">
+    <thead><tr><th>key</th><th>繁體中文</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td>domain.housing / transport / care</td><td>住宅／交通／照顧</td><td>Housing / Transport / Care</td></tr>
+      <tr><td>tool.commuterPass</td><td>大眾運輸票價</td><td>Public transport fares</td></tr>
+      <tr><td>tool.urbanRenewal / childcare / elderCare</td><td>都市更新／托育／長期照顧</td><td>Urban renewal / Childcare / Long-term care</td></tr>
+      <tr><td>short</td><td>都更／票價／托育／長照</td><td>Renewal / Fares / Childcare / Care</td></tr>
+      <tr><td>field.mrtFareChange / busFareChange</td><td>捷運單程票價增減／公車單程票價增減</td><td>MRT single fare change / Bus single fare change</td></tr>
+      <tr><td>field.allowance / places (childcare)</td><td>育兒津貼（未滿 2 歲）／公共托育名額</td><td>Allowance (children under 2) / Public childcare places</td></tr>
+      <tr><td>field.places / copayTopUp (care)</td><td>長照服務人數（居家與日照）／市府加碼負擔比例</td><td>Care users (home and day care) / City share of the copayment</td></tr>
+      <tr><td>field.projectsApproved / bonusCap</td><td>每季核定都更案／容積獎勵上限</td><td>Renewal projects approved per quarter / Floor-area bonus cap</td></tr>
+      <tr><td>units</td><td>元／趟、元／人／月、個、人、百分點、案／季、%（占基準容積）</td><td>TWD per ride, TWD per child per month, places, users, percentage points, projects per quarter, % of the base floor area</td></tr>
+      <tr><td>limit.fareFloor</td><td>下限 {value}（基本票價）</td><td>lower limit {value} (the base fare)</td></tr>
+      <tr><td>limit.careNeed</td><td>上限 {value}（需要照顧的人數）</td><td>upper limit {value} (residents who need care)</td></tr>
+      <tr><td>effect.fare</td><td>單程票價少 {n} 元，搭乘人數約增加 {low}% 到 {high}%（臺北捷運的研究：票價彈性約 −0.05 到 −0.3）。沒買月票的通勤族每月約省 NT${saving}。</td><td>{n} TWD less per ride raises ridership by about {low} % to {high} % (Taipei MRT studies: fare elasticity about −0.05 to −0.3). Commuters without a pass save about NT${saving} a month.</td></tr>
+      <tr><td>effect.childcare</td><td>多 {n} 個名額：有幼兒的家庭每月托育開銷平均少約 NT${saving}。這個政策只改變開銷；對就業或生育的影響找不到可靠研究，所以沒有計算。</td><td>{n} more places: households with a young child spend about NT${saving} less a month on childcare on average. The tool changes costs only; no reliable study of effects on employment or births was found, so none is computed.</td></tr>
+      <tr><td>effect.care</td><td>需要照顧的家庭中，約 {share}% 拿得到長照服務；拿到的家庭每月照顧開銷平均少約 NT${saving}。</td><td>About {share} % of households that need care get a service; those that do spend about NT${saving} less a month on care on average.</td></tr>
+      <tr><td>effect.renewal</td><td>多核定的 {n} 案約有 {dwellings} 戶新住宅，預計 {quarter} 完工；施工期間約 {old} 戶要先搬走。2025 年底時還有 {pending} 戶沒完工，遊戲裡看不到它們完工後的效果。</td><td>The {n} extra projects add about {dwellings} new dwellings, completed around {quarter}; about {old} households move out during construction. At the end of 2025, {pending} dwellings are not finished, so the game cannot show their effect after completion.</td></tr>
+      <tr><td>indicator.livingCost</td><td>生活開銷負擔：房租、托育、長照、交通合計占家庭收入的比例，各區平均。</td><td>Cost-of-living burden: rent, childcare, long-term care and transport as a share of household income, district mean.</td></tr>
+      <tr><td>line.livingCost</td><td>（見第 6 節）</td><td>(see section 6)</td></tr>
+      <tr><td>ghost.legend</td><td>幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 {n} 人；同一個人不會算兩次。</td><td>Ghosts: residents above the rent, commute or cost-of-living line, about {n} per ghost; nobody is counted twice.</td></tr>
+    </tbody>
+  </table>
+  <p class="muted zh">四個政策的「誰受益／誰負擔」以第 2 到 5 節畫面上的文字為草稿。</p>
+  <p class="muted en">The who-benefits and who-bears texts of the four tools are the drafts shown in sections 2 to 5.</p>
+
+  <!-- 8 -->
+  <h2><span class="zh">8. product.md 的修改（Requirement 1.2）</span><span class="en">8. The change of product.md (Requirement 1.2)</span></h2>
+  <p class="zh">核准後才會改；英文是 product.md 的正式文字。</p>
+  <p class="en">Applied only after approval; product.md is written in English.</p>
+  <div class="note"><b>Ghost rule</b><br>A resident becomes a ghost when rent burden or commute time crosses a cited threshold, when the household's cost of living (rent, childcare, elder care and transport) crosses a stated line, or when they are forced to move out.</div>
+  <div class="note"><b>Policy tools (3 domains, 8 tools)</b><br>Housing: social housing construction, sublease and rental management, rent subsidy, holding tax, urban renewal. Transport: public transport fares. Care: childcare, long-term care.<br>“The scope was narrowed … to keep the focus on housing affordability” becomes: “The focus is the cost of living in the two cities: housing first, then transport and care.”</div>
+  <p class="zh">中文說明：幽靈規則加上「家庭的生活開銷（房租、托育、長照、交通）超過一條寫明的界線」；政策表改成 3 類 8 個；焦點從「居住負擔」改成「雙北的生活開銷：先是居住，再來是交通和照顧」。</p>
+</main>
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.lang = b.dataset.set;
+    root.lang = b.dataset.set === 'zh' ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  const fit = () => document.querySelectorAll('[data-scale]').forEach((s) => { s.style.transform = `scale(${s.parentElement.clientWidth / 1280})`; });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
