@@ -39,6 +39,24 @@ export const INDICATOR_SPECS: readonly IndicatorSpec[] = [
     sources: ['population/moi-32973', 'population/ris-odrp014'],
   },
   {
+    id: 'childrenUnder2',
+    level: 'district',
+    unit: 'persons',
+    kind: 'count',
+    decimals: 0,
+    description: 'Registered residents aged 0 or 1 at the end of the quarter (more-policies: childcare).',
+    sources: ['population/moi-32973', 'population/ris-odrp014'],
+  },
+  {
+    id: 'residents65Plus',
+    level: 'district',
+    unit: 'persons',
+    kind: 'count',
+    decimals: 0,
+    description: 'Registered residents aged 65 and over at the end of the quarter (more-policies: elder care).',
+    sources: ['population/moi-32973', 'population/ris-odrp014'],
+  },
+  {
     id: 'moveIn',
     level: 'district',
     unit: 'persons per quarter',
@@ -271,4 +289,13 @@ export const POLICY_SERIES_SPECS: readonly PolicySeriesSpec[] = [
     description: 'Commuter passes sold in the quarter; 0 before the first pass product.',
     sources: ['policy/taipei-dot-2019', 'population/ris-odrp014'],
   },
+  // more-policies (2026-11-25): from data/config/more-policies-track.csv.
+  { id: 'mrtFareChange', tool: 'commuterPass', level: 'city', unit: 'TWD per ride', kind: 'non-negative', decimals: 0, description: 'Change of the MRT single-ride fare from the fare tables in force (0 on the real track).', sources: ['fares/tdx-metro-od-fare'] },
+  { id: 'busFareChange', tool: 'commuterPass', level: 'city', unit: 'TWD per ride', kind: 'non-negative', decimals: 0, description: 'Change of the city bus fare per segment from the fare in force (0 on the real track).', sources: ['fares/city-bus-fares'] },
+  { id: 'childcareAllowance', tool: 'childcare', level: 'city', unit: 'TWD per child per month', kind: 'non-negative', decimals: 0, description: 'Monthly allowance for a child under 2 (first child; central allowance).', sources: ['care/mohw-childcare-allowance'] },
+  { id: 'childcarePlaces', tool: 'childcare', level: 'city', unit: 'places', kind: 'count', decimals: 0, description: 'Children in public childcare centres and community public homes.', sources: ['care/taipei-childcare-centres', 'care/ntpc-public-childcare'] },
+  { id: 'carePlaces', tool: 'elderCare', level: 'city', unit: 'users', kind: 'count', decimals: 0, description: 'Long-term care users of home care and day care in the year.', sources: ['care/mohw-ltc-18', 'care/mohw-ltc-national'] },
+  { id: 'careCopayTopUp', tool: 'elderCare', level: 'city', unit: 'percentage points of the care cost', kind: 'non-negative', decimals: 1, description: 'Share of the care cost the city pays above the central copayment rule (0: none found).', sources: ['care/mohw-ltc-18'] },
+  { id: 'renewalProjects', tool: 'urbanRenewal', level: 'city', unit: 'projects per quarter', kind: 'count', decimals: 0, description: 'Urban renewal projects approved in the quarter (the year count split over its quarters).', sources: ['renewal/moi-bulletin-112-22', 'renewal/nlma-statistics'] },
+  { id: 'renewalBonusCap', tool: 'urbanRenewal', level: 'city', unit: 'percent of the base floor area', kind: 'non-negative', decimals: 0, description: 'Largest floor-area bonus of an urban renewal project.', sources: ['renewal/urban-renewal-act'] },
 ];

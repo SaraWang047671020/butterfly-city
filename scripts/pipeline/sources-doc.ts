@@ -156,6 +156,11 @@ export const KNOWN_GAPS: readonly DataGap[] = [
 
 /** The assumption of each policy estimation method and the data that would replace it (Requirement 12.16). */
 export const POLICY_METHOD_NOTES: Readonly<Record<string, { readonly assumption: string; readonly replacement: string }>> = {
+  'more-policies-table': {
+    assumption:
+      'Places between published years change linearly; New Taipei childcare places before 2019 and long-term care users before 2022 are extrapolated or scaled from national totals; years without a published urban renewal count are derived from cumulative counts.',
+    replacement: 'Published yearly places, users and approvals per city (New Taipei public childcare, MOHW users by city 2017 to 2021, New Taipei urban renewal approvals).',
+  },
   'rent-amount-annual-average': {
     assumption:
       'The 2023 subsidy total divided by the 2023 household-months gives the monthly amount per subsidized household for each quarter of 2023.',

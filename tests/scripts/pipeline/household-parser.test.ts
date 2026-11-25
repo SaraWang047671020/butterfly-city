@@ -22,10 +22,10 @@ describe('parsePopulationCsv (ODRP005 layout)', () => {
 
   it('keeps Taipei and New Taipei rows, maps names to codes and skips other counties', () => {
     expect(parsePopulationCsv(csv, 'pop.csv')).toEqual([
-      { month: '10412', districtCode: '65000010', village: '留侯里', peopleTotal: 1649 },
-      { month: '10412', districtCode: '65000010', village: '流芳里', peopleTotal: 1564 },
-      { month: '10412', districtCode: '63000010', village: '莊敬里', peopleTotal: 300 },
-      { month: '10412', districtCode: '63000030', village: '車層里', peopleTotal: 7 },
+      { month: '10412', districtCode: '65000010', village: '留侯里', peopleTotal: 1649, under2: null, age65Plus: null },
+      { month: '10412', districtCode: '65000010', village: '流芳里', peopleTotal: 1564, under2: null, age65Plus: null },
+      { month: '10412', districtCode: '63000010', village: '莊敬里', peopleTotal: 300, under2: null, age65Plus: null },
+      { month: '10412', districtCode: '63000030', village: '車層里', peopleTotal: 7, under2: null, age65Plus: null },
     ]);
   });
 
@@ -73,8 +73,8 @@ describe('parsePopulationJson (ris.gov.tw layout with district_code)', () => {
       { statistic_yyymm: '10801', district_code: '68000010001', site_id: '桃園市桃園區', village: '某里', people_total: '5' },
     ]);
     expect(parsePopulationJson(json, 'pop.json')).toEqual([
-      { month: '10801', districtCode: '63000010', village: '莊敬里', peopleTotal: 100 },
-      { month: '10801', districtCode: '65000290', village: '烏來里', peopleTotal: 2000 },
+      { month: '10801', districtCode: '63000010', village: '莊敬里', peopleTotal: 100, under2: null, age65Plus: null },
+      { month: '10801', districtCode: '65000290', village: '烏來里', peopleTotal: 2000, under2: null, age65Plus: null },
     ]);
   });
 
@@ -98,9 +98,26 @@ describe('parsePopulationJson (ris.gov.tw layout with district_code)', () => {
       },
     ]);
     expect(parsePopulationJson(json, 'ODRP014-10703-臺北市.json')).toEqual([
-      { month: '10703', districtCode: '63000010', village: '莊敬里', peopleTotal: 5531 },
-      { month: '10703', districtCode: '65000010', village: '留侯里', peopleTotal: 1649 },
+      { month: '10703', districtCode: '63000010', village: '莊敬里', peopleTotal: 5531, under2: null, age65Plus: null },
+      { month: '10703', districtCode: '65000010', village: '留侯里', peopleTotal: 1649, under2: null, age65Plus: null },
     ]);
+  });
+
+  it('sums the ages 0 and 1 and the ages 65 and over WHEN every single-age column is present (more-policies)', () => {
+    const rec: Record<string, string> = {
+      statistic_yyymm: '11312', district_code: '63000010002', site_id: '臺北市松山區', village: '莊敬里', household_no: '1', people_total: '0',
+    };
+    let total = 0;
+    for (let a = 0; a <= 100; a += 1) {
+      const n = a === 100 ? '100up' : String(a).padStart(3, '0');
+      rec[`people_age_${n}_m`] = '1';
+      rec[`people_age_${n}_f`] = '2';
+      total += 3;
+    }
+    rec['people_total'] = String(total);
+    const [row] = parsePopulationJson(JSON.stringify([rec]), 'age.json');
+    // ages 0 and 1: 2 x 3 = 6; ages 65 to 99 and 100+: 36 x 3 = 108
+    expect(row).toMatchObject({ under2: 6, age65Plus: 108 });
   });
 
   it('rejects the births/deaths layout of ODRP010/ODRP060, which has no people_total', () => {

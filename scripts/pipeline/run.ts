@@ -64,6 +64,9 @@ export interface BuildState {
   districtsFile?: DistrictsFile;
   /** Set by the population step (task 5.2). */
   population?: DistrictSeries;
+  /** more-policies: age bands of the population step. */
+  childrenUnder2?: DistrictSeries;
+  residents65Plus?: DistrictSeries;
   /** Set by the migration step (task 5.2). */
   moveIn?: DistrictSeries;
   moveOut?: DistrictSeries;

@@ -22,6 +22,8 @@ const row = (month: string, districtCode: string, village: string, peopleTotal: 
   districtCode,
   village,
   peopleTotal,
+  under2: null,
+  age65Plus: null,
 });
 
 describe('population month to file table', () => {

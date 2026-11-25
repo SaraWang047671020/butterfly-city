@@ -114,7 +114,7 @@ describe('validate and write', () => {
     expect(logger.lines).toContain('socialHousingUnitsStarted: 1804 values, 0 estimated');
     expect(logger.lines).toContain('commuterPassesSold: 88 values, 0 estimated');
     expect(logger.lines.slice(-2)).toEqual(['note A', 'note B']);
-    expect(logger.lines.length).toBe(3 + 10 + 3 + 2);
+    expect(logger.lines.length).toBe(3 + 18 + 3 + 2);
     expect(written(fake, 'commute-matrix.json')).toBe(serializeJson(validCommuteFile()));
     expect(written(fake, 'districts.json')).toBe(serializeJson(districts));
     expect(written(fake, 'history.json')).toBe(serializeJson(history));

@@ -28,6 +28,14 @@ export interface PolicyTrackSeries {
   readonly commuterPassPrice: CityTrack;
   readonly commuterPassSubsidy: CityTrack;
   readonly commuterPassesSold: CityTrack;
+  readonly mrtFareChange: CityTrack;
+  readonly busFareChange: CityTrack;
+  readonly childcareAllowance: CityTrack;
+  readonly childcarePlaces: CityTrack;
+  readonly carePlaces: CityTrack;
+  readonly careCopayTopUp: CityTrack;
+  readonly renewalProjects: CityTrack;
+  readonly renewalBonusCap: CityTrack;
 }
 
 export function observed(value: number, source: string): TrackRecord {

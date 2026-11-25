@@ -28,6 +28,14 @@ export const POLICY_SERIES_IDS: readonly string[] = [
   'commuterPassPrice',
   'commuterPassSubsidy',
   'commuterPassesSold',
+  'mrtFareChange',
+  'busFareChange',
+  'childcareAllowance',
+  'childcarePlaces',
+  'carePlaces',
+  'careCopayTopUp',
+  'renewalProjects',
+  'renewalBonusCap',
 ];
 
 export const HISTORY_INDICATOR_IDS: readonly string[] = ['population', 'rent', 'priceToIncomeRatio'];
@@ -227,6 +235,14 @@ export function validPolicyTrackFile(): Json {
       citySeries('commuterPassPrice', 'commuterPass', 'non-negative', 0, () => 1280),
       citySeries('commuterPassSubsidy', 'commuterPass', 'non-negative', 0, () => 0),
       citySeries('commuterPassesSold', 'commuterPass', 'count', 0, (c, q) => 20000 + c + q),
+      citySeries('mrtFareChange', 'commuterPass', 'non-negative', 0, () => 0),
+      citySeries('busFareChange', 'commuterPass', 'non-negative', 0, () => 0),
+      citySeries('childcareAllowance', 'childcare', 'non-negative', 0, () => 2500),
+      citySeries('childcarePlaces', 'childcare', 'count', 0, (c, q) => 1000 + c + q),
+      citySeries('carePlaces', 'elderCare', 'count', 0, (c, q) => 10000 + c + q),
+      citySeries('careCopayTopUp', 'elderCare', 'non-negative', 1, () => 0),
+      citySeries('renewalProjects', 'urbanRenewal', 'count', 0, (c) => 5 + c),
+      citySeries('renewalBonusCap', 'urbanRenewal', 'non-negative', 0, () => 50),
     ],
     ...sharedSourcesAndMethods(),
   };

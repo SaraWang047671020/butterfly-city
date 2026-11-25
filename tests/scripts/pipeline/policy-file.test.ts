@@ -29,6 +29,14 @@ function fixture(value = 1.23456): PolicyTrackSeries {
     commuterPassPrice: city('policy/trtc-products'),
     commuterPassSubsidy: city('policy/trtc-products'),
     commuterPassesSold: city('policy/taipei-dot-2019'),
+    mrtFareChange: city('fares/tdx-metro-od-fare'),
+    busFareChange: city('fares/city-bus-fares'),
+    childcareAllowance: city('care/mohw-childcare-allowance'),
+    childcarePlaces: city('care/taipei-childcare-centres'),
+    carePlaces: city('care/mohw-ltc-18'),
+    careCopayTopUp: city('care/mohw-ltc-18'),
+    renewalProjects: city('renewal/moi-bulletin-112-22'),
+    renewalBonusCap: city('renewal/urban-renewal-act'),
   };
 }
 
@@ -113,7 +121,7 @@ describe('policyFileStep', () => {
     const state = createState();
     state.policyTrack = fixture();
     policyFileStep().run(ctx, state);
-    expect(state.policyTrackFile?.policySeries).toHaveLength(10);
+    expect(state.policyTrackFile?.policySeries).toHaveLength(18);
   });
 
   it('throws a DataError without the policy track', () => {

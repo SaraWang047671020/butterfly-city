@@ -529,21 +529,6 @@
       },
       "estimated": { "method": "Central value from Boston-area rental data. The range is an assumption; the dialog says the research disagrees." }
     },
-    "holdingTax.rentFlexibility": {
-      "kind": "scalar",
-      "value": 1,
-      "unit": "relative rent change per relative change of the rental stock",
-      "status": "gap",
-      "assumption": "One percent more rental homes lowers rents by one percent.",
-      "source": { "citation": "Project assumption; no estimate for Taipei or New Taipei was found", "url": ".kiro/specs/housing-tools/design.md" },
-      "range": {
-        "low": 0.5,
-        "high": 2,
-        "lowSource": { "citation": "project assumption", "url": ".kiro/specs/housing-tools/design.md" },
-        "highSource": { "citation": "project assumption", "url": ".kiro/specs/housing-tools/design.md" }
-      },
-      "estimated": { "method": "Assumed 1 with a range of 0.5 to 2. Data that would replace it: a price elasticity of rental demand for the two cities." }
-    },
     "holdingTax.vacancyEffect": {
       "kind": "scalar",
       "value": -0.13,
@@ -581,6 +566,21 @@
       "source": { "citation": "MOI Department of Household Registration, ODRP014 households and population by village, December 2020", "url": "https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014" },
       "status": "verified",
       "estimated": { "method": "Σ people_total (2602418) ÷ Σ household_no (1061000) over the village rows of Taipei in the ODRP014 file of 2020-12. Constant for all quarters." }
+    },
+    "housing.rentFlexibility": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "relative rent change per relative change of the rental stock",
+      "status": "gap",
+      "assumption": "One percent more rental homes lowers rents by one percent.",
+      "source": { "citation": "Project assumption; no estimate for Taipei or New Taipei was found", "url": ".kiro/specs/housing-tools/design.md" },
+      "range": {
+        "low": 0.5,
+        "high": 2,
+        "lowSource": { "citation": "project assumption", "url": ".kiro/specs/housing-tools/design.md" },
+        "highSource": { "citation": "project assumption", "url": ".kiro/specs/housing-tools/design.md" }
+      },
+      "estimated": { "method": "Assumed 1 with a range of 0.5 to 2. Data that would replace it: a price elasticity of rental demand for the two cities." }
     },
     "housing.renterRate.New Taipei": {
       "kind": "scalar",

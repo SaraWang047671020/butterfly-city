@@ -15,6 +15,8 @@ Initial data and events come from real open data. Policy outcomes are simulated,
   - districts.json centroid: 5 decimals
   - districts.json geometry: 5 decimals
   - history.json population: 0 decimals
+  - history.json childrenUnder2: 0 decimals
+  - history.json residents65Plus: 0 decimals
   - history.json moveIn: 0 decimals
   - history.json moveOut: 0 decimals
   - history.json relativeMedianIncome: 4 decimals
@@ -39,6 +41,14 @@ Initial data and events come from real open data. Policy outcomes are simulated,
   - policy-track.json commuterPassPrice: 0 decimals
   - policy-track.json commuterPassSubsidy: 0 decimals
   - policy-track.json commuterPassesSold: 0 decimals
+  - policy-track.json mrtFareChange: 0 decimals
+  - policy-track.json busFareChange: 0 decimals
+  - policy-track.json childcareAllowance: 0 decimals
+  - policy-track.json childcarePlaces: 0 decimals
+  - policy-track.json carePlaces: 0 decimals
+  - policy-track.json careCopayTopUp: 1 decimals
+  - policy-track.json renewalProjects: 0 decimals
+  - policy-track.json renewalBonusCap: 0 decimals
 - All files use LF line endings and end with exactly one LF. They have no byte order mark.
 - A crash while the files are being committed can leave a mix of new and old files. The next run deletes stale temporary files first, and because the outputs are deterministic, a re-run converges.
 
@@ -61,6 +71,10 @@ Initial data and events come from real open data. Policy outcomes are simulated,
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | population | persons | 0 | `population/moi-32973` | MOI Department of Household Registration | 村里戶數、單一年齡人口 (Households and population by single year of age, by village) | https://data.gov.tw/dataset/32973 | 2015–2017 | OGDL v1.0 |
 | population | persons | 0 | `population/ris-odrp014` | MOI Department of Household Registration | ODRP014 open API (Households and population by single year of age, by village (with district code), open API ODRP014) | https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 | 2018–2025 | OGDL v1.0 |
+| childrenUnder2 | persons | 0 | `population/moi-32973` | MOI Department of Household Registration | 村里戶數、單一年齡人口 (Households and population by single year of age, by village) | https://data.gov.tw/dataset/32973 | 2015–2017 | OGDL v1.0 |
+| childrenUnder2 | persons | 0 | `population/ris-odrp014` | MOI Department of Household Registration | ODRP014 open API (Households and population by single year of age, by village (with district code), open API ODRP014) | https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 | 2018–2025 | OGDL v1.0 |
+| residents65Plus | persons | 0 | `population/moi-32973` | MOI Department of Household Registration | 村里戶數、單一年齡人口 (Households and population by single year of age, by village) | https://data.gov.tw/dataset/32973 | 2015–2017 | OGDL v1.0 |
+| residents65Plus | persons | 0 | `population/ris-odrp014` | MOI Department of Household Registration | ODRP014 open API (Households and population by single year of age, by village (with district code), open API ODRP014) | https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 | 2018–2025 | OGDL v1.0 |
 | moveIn | persons per quarter | 0 | `population/moi-32975` | MOI Department of Household Registration | 遷入遷出統計表 (Move-in and move-out statistics) | https://data.gov.tw/dataset/32975 | 2015–2017 | OGDL v1.0 |
 | moveIn | persons per quarter | 0 | `population/ris-odrp011` | MOI Department of Household Registration | ODRP011 open API (Move-in and move-out by village, open API ODRP011) | https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP011 | 2018–2025 | OGDL v1.0 |
 | moveIn | persons per quarter | 0 | `population/moi-77144` | MOI Department of Household Registration | 77144 CSV (2024-08) (Move-in and move-out CSV for 2024-08, which the open API does not return) | https://data.gov.tw/dataset/77144 | 2024–2024 | OGDL v1.0 |
@@ -111,6 +125,17 @@ Initial data and events come from real open data. Policy outcomes are simulated,
 | commuterPassSubsidy | TWD per 30-day pass | 0 | `policy/trtc-products` | Taipei Rapid Transit Corporation | Commuter pass products and prices | https://www.metro.taipei/cp.aspx?n=B27E7BC8CBBCDA61 | 2018–2025 | not stated |
 | commuterPassesSold | passes per quarter | 0 | `policy/taipei-dot-2019` | Taipei City Department of Transportation (reported by Newtalk) | Commuter pass cumulative sales to 2019-10 (news report of 2019-11-27) | https://newtalk.tw/news/view/2019-11-27/332324 | 2018–2019 | not stated |
 | commuterPassesSold | passes per quarter | 0 | `population/ris-odrp014` | MOI Department of Household Registration | ODRP014 open API (Households and population by single year of age, by village (with district code), open API ODRP014) | https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 | 2018–2025 | OGDL v1.0 |
+| mrtFareChange | TWD per ride | 0 | `fares/tdx-metro-od-fare` | MOTC Transport Data eXchange (TDX) | 捷運起訖站間票價 (Metro fares between stations (TRTC, New Taipei Metro)) | https://tdx.transportdata.tw/ | 2015–2025 | OGDL v1.0 |
+| busFareChange | TWD per ride | 0 | `fares/city-bus-fares` | Taipei City and New Taipei City Departments of Transportation | 公車票價 (一段票 15 元) (City bus fare of 15 TWD per segment, unchanged 2015-2025) | https://www.dot.gov.taipei/ | 2015–2025 | not stated |
+| childcareAllowance | TWD per child per month | 0 | `care/mohw-childcare-allowance` | Ministry of Health and Welfare | 育兒津貼及托育補助調整 (2021-08, 2022-08, 2023-01) (Childcare allowance and childcare subsidy for children under 2, press releases) | https://mohw.gov.tw/cp-4343-58068-1.html | 2015–2025 | not stated |
+| childcarePlaces | places | 0 | `care/taipei-childcare-centres` | Taipei City Department of Social Welfare | 臺北市托嬰中心服務概況 (Taipei infant care centres: public centres and community public homes, enrolment by year) | https://data.taipei/dataset/detail?id=3b5e6458-bef8-4ab2-92dd-a619edbe676e | 2015–2025 | OGDL v1.0 |
+| childcarePlaces | places | 0 | `care/ntpc-public-childcare` | New Taipei City Social Welfare Department | 新北市公共托育合作聯盟暨準公共化實施計畫 (2020); 公托啟用新聞稿 (2025-12) (New Taipei public childcare places: 3,812 (2019-12), 6,455 (2025-12)) | https://www.sw.ntpc.gov.tw/userfiles/1102400/files/109年新北市公共托育合作聯盟暨準公共化實施計畫.pdf | 2019–2025 | not stated |
+| carePlaces | users | 0 | `care/mohw-ltc-18` | Ministry of Health and Welfare | 長照統計表 18 各縣市各項服務使用人數 (A-G碼) (Long-term care users by city and service (table 18), 2022-2025) | https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html | 2022–2025 | not stated |
+| carePlaces | users | 0 | `care/mohw-ltc-national` | Ministry of Health and Welfare | 長照2.0 執行現況 (立法院專案報告) 與新聞稿 (National long-term care users: 106,000 (2017), 180,000 (2018), 357,000 (2020)) | https://www.mohw.gov.tw/dl-64981-86dfd40d-7294-40d6-b914-52ac5483b43d.html | 2017–2021 | not stated |
+| careCopayTopUp | percentage points of the care cost | 1 | `care/mohw-ltc-18` | Ministry of Health and Welfare | 長照統計表 18 各縣市各項服務使用人數 (A-G碼) (Long-term care users by city and service (table 18), 2022-2025) | https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html | 2022–2025 | not stated |
+| renewalProjects | projects per quarter | 0 | `renewal/moi-bulletin-112-22` | Ministry of the Interior, Department of Statistics | 內政統計通報 112年第22週 (都市更新) (Approved urban renewal projects by city and year (statistics bulletin 2023 week 22)) | https://ws.moi.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNzU4Mi80Y2Q0ZjFlNi1mZDk1LTQwMWYtYjk1Mi1lYTFhODllMjUwYmQucGRm&n=MTEy5bm056ysMjLpgLHlhafmlL/ntbHoqIjpgJrloLFf6YO95biC5pu05pawLnBkZg%3D%3D | 2015–2025 | not stated |
+| renewalProjects | projects per quarter | 0 | `renewal/nlma-statistics` | National Land Management Agency | 都市更新事業計畫核定統計 (Approved urban renewal projects, cumulative by city (end of 2022: New Taipei 185; end of 2024: 234)) | https://www.nlma.gov.tw/uploads/files/0a9cc112bdeb2ba9861f4f930c0ccbeb.pdf | 2022–2024 | not stated |
+| renewalBonusCap | percent of the base floor area | 0 | `renewal/urban-renewal-act` | Ministry of the Interior | 都市更新條例 第65條 (Urban Renewal Act, art. 65: floor-area bonus up to 1.5 times the base floor area) | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226 | 2015–2025 | not stated |
 
 ## 4. Sources
 
@@ -120,6 +145,62 @@ Initial data and events come from real open data. Policy outcomes are simulated,
 - Dataset: 鄉鎮市區界線(TWD97經緯度) (Township and district boundaries (TWD97 longitude/latitude))
 - URL: https://data.gov.tw/dataset/7441
 - Years covered: 2025–2025
+- License: OGDL v1.0
+
+### care/mohw-childcare-allowance
+
+- Agency: Ministry of Health and Welfare
+- Dataset: 育兒津貼及托育補助調整 (2021-08, 2022-08, 2023-01) (Childcare allowance and childcare subsidy for children under 2, press releases)
+- URL: https://mohw.gov.tw/cp-4343-58068-1.html
+- Years covered: 2015–2025
+- License: not stated
+
+### care/mohw-ltc-18
+
+- Agency: Ministry of Health and Welfare
+- Dataset: 長照統計表 18 各縣市各項服務使用人數 (A-G碼) (Long-term care users by city and service (table 18), 2022-2025)
+- URL: https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html
+- Years covered: 2022–2025
+- License: not stated
+
+### care/mohw-ltc-national
+
+- Agency: Ministry of Health and Welfare
+- Dataset: 長照2.0 執行現況 (立法院專案報告) 與新聞稿 (National long-term care users: 106,000 (2017), 180,000 (2018), 357,000 (2020))
+- URL: https://www.mohw.gov.tw/dl-64981-86dfd40d-7294-40d6-b914-52ac5483b43d.html
+- Years covered: 2017–2021
+- License: not stated
+
+### care/ntpc-public-childcare
+
+- Agency: New Taipei City Social Welfare Department
+- Dataset: 新北市公共托育合作聯盟暨準公共化實施計畫 (2020); 公托啟用新聞稿 (2025-12) (New Taipei public childcare places: 3,812 (2019-12), 6,455 (2025-12))
+- URL: https://www.sw.ntpc.gov.tw/userfiles/1102400/files/109年新北市公共托育合作聯盟暨準公共化實施計畫.pdf
+- Years covered: 2019–2025
+- License: not stated
+
+### care/taipei-childcare-centres
+
+- Agency: Taipei City Department of Social Welfare
+- Dataset: 臺北市托嬰中心服務概況 (Taipei infant care centres: public centres and community public homes, enrolment by year)
+- URL: https://data.taipei/dataset/detail?id=3b5e6458-bef8-4ab2-92dd-a619edbe676e
+- Years covered: 2015–2025
+- License: OGDL v1.0
+
+### fares/city-bus-fares
+
+- Agency: Taipei City and New Taipei City Departments of Transportation
+- Dataset: 公車票價 (一段票 15 元) (City bus fare of 15 TWD per segment, unchanged 2015-2025)
+- URL: https://www.dot.gov.taipei/
+- Years covered: 2015–2025
+- License: not stated
+
+### fares/tdx-metro-od-fare
+
+- Agency: MOTC Transport Data eXchange (TDX)
+- Dataset: 捷運起訖站間票價 (Metro fares between stations (TRTC, New Taipei Metro))
+- URL: https://tdx.transportdata.tw/
+- Years covered: 2015–2025
 - License: OGDL v1.0
 
 ### housing/moi-low-use
@@ -322,6 +403,30 @@ Initial data and events come from real open data. Policy outcomes are simulated,
 - Years covered: 2015–2015
 - License: OGDL v1.0
 
+### renewal/moi-bulletin-112-22
+
+- Agency: Ministry of the Interior, Department of Statistics
+- Dataset: 內政統計通報 112年第22週 (都市更新) (Approved urban renewal projects by city and year (statistics bulletin 2023 week 22))
+- URL: https://ws.moi.gov.tw/Download.ashx?u=LzAwMS9VcGxvYWQvNDAwL3JlbGZpbGUvMC8xNzU4Mi80Y2Q0ZjFlNi1mZDk1LTQwMWYtYjk1Mi1lYTFhODllMjUwYmQucGRm&n=MTEy5bm056ysMjLpgLHlhafmlL/ntbHoqIjpgJrloLFf6YO95biC5pu05pawLnBkZg%3D%3D
+- Years covered: 2015–2025
+- License: not stated
+
+### renewal/nlma-statistics
+
+- Agency: National Land Management Agency
+- Dataset: 都市更新事業計畫核定統計 (Approved urban renewal projects, cumulative by city (end of 2022: New Taipei 185; end of 2024: 234))
+- URL: https://www.nlma.gov.tw/uploads/files/0a9cc112bdeb2ba9861f4f930c0ccbeb.pdf
+- Years covered: 2022–2024
+- License: not stated
+
+### renewal/urban-renewal-act
+
+- Agency: Ministry of the Interior
+- Dataset: 都市更新條例 第65條 (Urban Renewal Act, art. 65: floor-area bonus up to 1.5 times the base floor area)
+- URL: https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226
+- Years covered: 2015–2025
+- License: not stated
+
 ### rent/moi-rent-stats
 
 - Agency: MOI (Real Estate Information Platform)
@@ -491,6 +596,21 @@ Initial data and events come from real open data. Policy outcomes are simulated,
   2. Split them over the four quarters using the seasonal shares of later years.
 - Applies to: `moveIn`, `moveOut`
 - Quarters: 2015Q1–2015Q4
+- Sets `estimated: true`: yes
+
+### more-policies-table
+
+- Title: Real tracks of the more-policies fields from a table of dated points
+- Kind: estimation
+- Inputs: `care/mohw-childcare-allowance`, `care/taipei-childcare-centres`, `care/ntpc-public-childcare`, `care/mohw-ltc-18`, `care/mohw-ltc-national`, `renewal/moi-bulletin-112-22`, `renewal/nlma-statistics`
+- Steps:
+  1. Each series is a list of dated points in data/config/more-policies-track.csv with its source.
+  2. A rule in force (fares, allowance, copayment top-up, bonus cap) holds until the next point; a quarter with a change in its second or third month takes the day-weighted mean.
+  3. Places are joined linearly between points; before the first and after the last point they take the nearest point.
+  4. Long-term care users of 2017 to 2021 are the 2022 users of the city times the national users of the year divided by the national users of 2022; 2015 and 2016 take 2017.
+  5. Urban renewal approvals of a year are split over its four quarters; years without a published count are derived from the cumulative counts.
+- Applies to: `childcareAllowance`, `childcarePlaces`, `carePlaces`, `careCopayTopUp`, `renewalProjects`
+- Quarters: 2015Q1–2025Q4
 - Sets `estimated: true`: yes
 
 ### mrt-seasonal-split
@@ -766,6 +886,90 @@ The MRT ridership indicator of a district with stations on these lines counts on
   - `commuter-passes-estimate`
     - Assumption: Source: Newtalk, 2019-11-27, quoting the Taipei City Department of Transportation, which said that more than 5.15 million commuter passes had been sold by the end of October 2019. This is a lower bound. It is spread by daily rate over the 564 days from 2018-04-16 to 2019-10-31, over the days with a pass price above 0, and split between Taipei and New Taipei by each city's share of the combined resident population. The daily rate is then held constant, so quarters after 2019-10-31, including the 2023 TPASS change, are not observed. Confidence is low. A quarter without a pass price has 0 passes.
     - Data that would replace the estimate: Monthly or annual commuter pass sales by city, published by the transport agencies.
+
+### mrtFareChange
+
+- Policy tool: commuterPass
+- Level: city
+- Unit: TWD per ride
+- Sources: `fares/tdx-metro-od-fare`
+- Estimated Track_Records: 0 of 88 (0.0%)
+
+### busFareChange
+
+- Policy tool: commuterPass
+- Level: city
+- Unit: TWD per ride
+- Sources: `fares/city-bus-fares`
+- Estimated Track_Records: 0 of 88 (0.0%)
+
+### childcareAllowance
+
+- Policy tool: childcare
+- Level: city
+- Unit: TWD per child per month
+- Sources: `care/mohw-childcare-allowance`
+- Estimated Track_Records: 4 of 88 (4.5%)
+- Methods:
+  - `more-policies-table`
+    - Assumption: See the method description in section 5.
+    - Data that would replace the estimate: No replacement source has been identified.
+
+### childcarePlaces
+
+- Policy tool: childcare
+- Level: city
+- Unit: places
+- Sources: `care/taipei-childcare-centres`, `care/ntpc-public-childcare`
+- Estimated Track_Records: 75 of 88 (85.2%)
+- Methods:
+  - `more-policies-table`
+    - Assumption: See the method description in section 5.
+    - Data that would replace the estimate: No replacement source has been identified.
+
+### carePlaces
+
+- Policy tool: elderCare
+- Level: city
+- Unit: users
+- Sources: `care/mohw-ltc-18`, `care/mohw-ltc-national`
+- Estimated Track_Records: 56 of 88 (63.6%)
+- Methods:
+  - `more-policies-table`
+    - Assumption: See the method description in section 5.
+    - Data that would replace the estimate: No replacement source has been identified.
+
+### careCopayTopUp
+
+- Policy tool: elderCare
+- Level: city
+- Unit: percentage points of the care cost
+- Sources: `care/mohw-ltc-18`
+- Estimated Track_Records: 88 of 88 (100.0%)
+- Methods:
+  - `more-policies-table`
+    - Assumption: See the method description in section 5.
+    - Data that would replace the estimate: No replacement source has been identified.
+
+### renewalProjects
+
+- Policy tool: urbanRenewal
+- Level: city
+- Unit: projects per quarter
+- Sources: `renewal/moi-bulletin-112-22`, `renewal/nlma-statistics`
+- Estimated Track_Records: 88 of 88 (100.0%)
+- Methods:
+  - `more-policies-table`
+    - Assumption: See the method description in section 5.
+    - Data that would replace the estimate: No replacement source has been identified.
+
+### renewalBonusCap
+
+- Policy tool: urbanRenewal
+- Level: city
+- Unit: percent of the base floor area
+- Sources: `renewal/urban-renewal-act`
+- Estimated Track_Records: 0 of 88 (0.0%)
 
 ### Committed table: holding tax rates
 
@@ -1375,11 +1579,11 @@ The file public/data/params.json holds 243 parameter ids. Parameter_Source_Type 
 | `holdingTax.lag` | 3 | quarters | gap | House tax is billed once a year (May); no measured time of the response of vacancy was found, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
 | `holdingTax.lowTierShare` | 1 | share of the homes taxed at the lowest tier | secondary | Taipei City Revenue Service, 臺北市房屋稅查定 (table 20903-02-05), 2023 (民國112年): homes not lived in by the owner (非自住用) 93,263 taxed, assessed value 77,342,296,400 TWD, tax 2,164,201,049 TWD, https://www-ws.gov.taipei/001/Upload/336/relfile/16016/102791/767cb5fc-9c78-4bd8-a345-4d53af4259ab.pdf |
 | `holdingTax.passThrough` | 1 | share of a tax change passed on to rent | secondary | Carroll, R. and Yinger, J. (1994), Is the property tax a benefit tax? The case of rental housing, National Tax Journal 47(2): a 1 dollar tax increase raises rents by about 0.15 dollar (as summarized in Yinger, notes on the incidence of the property tax), https://joyinger.expressions.syr.edu/pai735ecn635-notes-on-the-incidence-of-the-property-tax/ |
-| `holdingTax.rentFlexibility` | 3 | relative rent change per relative change of the rental stock | gap | Project assumption; no estimate for Taipei or New Taipei was found, .kiro/specs/housing-tools/design.md |
 | `holdingTax.vacancyEffect` | 1 | relative change of vacant homes for the French vacancy tax | secondary | Segú, M. (2020), The impact of taxing vacancy on housing markets: Evidence from France, Journal of Public Economics 185, 104079: the tax reduced vacancy by 13 % (1997 to 2001), https://ideas.repec.org/a/eee/pubeco/v185y2020ics0047272719301409.html |
 | `housing.dwellingSize` | 2 | m² per rented dwelling | verified | MOI Department of Land Administration, real-price registration rental records (data.gov.tw 25118), https://data.gov.tw/dataset/25118 |
 | `housing.householdSize.New Taipei` | 2 | persons per household | verified | MOI Department of Household Registration, ODRP014 households and population by village, December 2020, https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 |
 | `housing.householdSize.Taipei` | 2 | persons per household | verified | MOI Department of Household Registration, ODRP014 households and population by village, December 2020, https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014 |
+| `housing.rentFlexibility` | 3 | relative rent change per relative change of the rental stock | gap | Project assumption; no estimate for Taipei or New Taipei was found, .kiro/specs/housing-tools/design.md |
 | `housing.renterRate.New Taipei` | 2 | share of households | verified | DGBAS 2020 Population and Housing Census, table 34 (home ownership of ordinary households), New Taipei, https://ws.dgbas.gov.tw/001/Upload/463/relfile/11065/230886/s034.ods |
 | `housing.renterRate.Taipei` | 2 | share of households | verified | DGBAS 2020 Population and Housing Census, table 34 (home ownership of ordinary households), Taipei, https://ws.dgbas.gov.tw/001/Upload/463/relfile/11065/230887/s034.ods |
 | `limit.holdingTax.highestRate.max.New Taipei.2015` | 1 | percent of assessed house value | verified | House Tax Act, 房屋稅條例 Art. 5 (amended 2014-06-04) from 2014-06-06: 1.5 % to 3.6 %, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=G0340102 |
@@ -1589,7 +1793,7 @@ The values below are game defaults or approximations chosen where no suitable me
 | `holdingTax.frenchTaxShareOfRent` | 0.06 French vacancy tax as a share of annual market rent | The French tax (10 % to 15 % of the cadastral rental value in its first years) is about 6 % of the annual market rent, taking the cadastral rental value as about half of the market rent. | The assumption is: The French tax (10 % to 15 % of the cadastral rental value in its first years) is about 6 % of the annual market rent, taking the cadastral rental value as about half of the market rent.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `holdingTax.homes.New Taipei` | 157752 homes taxed as not lived in by the owner | New Taipei has the same share of homes not lived in by the owner among its taxed buildings as Taipei (8.78 % in 2023). | The assumption is: New Taipei has the same share of homes not lived in by the owner among its taxed buildings as Taipei (8.78 % in 2023).. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `holdingTax.lag` | 4 quarters | Owners respond to a new rate after the first yearly bill, about a year later. | The assumption is: Owners respond to a new rate after the first yearly bill, about a year later.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
-| `holdingTax.rentFlexibility` | 1 relative rent change per relative change of the rental stock | One percent more rental homes lowers rents by one percent. | The assumption is: One percent more rental homes lowers rents by one percent.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `housing.rentFlexibility` | 1 relative rent change per relative change of the rental stock | One percent more rental homes lowers rents by one percent. | The assumption is: One percent more rental homes lowers rents by one percent.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.exitShare` | 0.379541 share of registered move-outs | The share of residents who leave their district under rent pressure and also leave the two cities is assumed equal to the share of all registered move-outs that go outside the two cities. This is only an approximation: the files give the destination at the level of city or county and not district to district, they hold all moves and not only moves driven by rent burden, and the registered total includes cancelled registrations and "other" cases whose destination is unknown, which count as exits. Residents who leave because of rent may go to Taoyuan or Keelung more often or less often than other movers. A published measure of the destinations of rent-driven movers would replace it. This value is an assumption and not a research result. | The assumption is: The share of residents who leave their district under rent pressure and also leave the two cities is assumed equal to the share of all registered move-outs that go outside the two cities. This is only an approximation: the files give the destination at the level of city or county and not district to district, they hold all moves and not only moves driven by rent burden, and the registered total includes cancelled registrations and "other" cases whose destination is unknown, which count as exits. Residents who leave because of rent may go to Taoyuan or Keelung more often or less often than other movers. A published measure of the destinations of rent-driven movers would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.share` | 0.011891 share of residents per quarter | The share of residents who leave when the burden excess passes the threshold is assumed equal to the ordinary quarterly move-out rate. This is only an approximation: the registered rate measures all moves, made for any reason (work, family, housing), not moves caused by a rise in rent burden, and the baseline already contains this ordinary movement, so the simulated movement partly counts it again. No study of the share of residents who leave because of a rent-burden rise in Taipei or New Taipei was found. A published measure of rent-driven displacement for the two cities, for example from a household survey of reasons for moving, would replace it. This value is an assumption and not a research result. | The assumption is: The share of residents who leave when the burden excess passes the threshold is assumed equal to the ordinary quarterly move-out rate. This is only an approximation: the registered rate measures all moves, made for any reason (work, family, housing), not moves caused by a rise in rent burden, and the baseline already contains this ordinary movement, so the simulated movement partly counts it again. No study of the share of residents who leave because of a rent-burden rise in Taipei or New Taipei was found. A published measure of rent-driven displacement for the two cities, for example from a household survey of reasons for moving, would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.threshold` | 0.5 percentage points of rent burden | A rent-burden rise is assumed to move people only when it exceeds the ordinary year-to-year variation of the burden across districts. This is only an approximation: the spread of the baseline measures how much burden varied in the past for any reason, including income estimates that are interpolated, and not the rise at which households decide to move. No study of the rent-burden rise that triggers a move in Taipei or New Taipei was found. A household survey or panel study of rent burden before and after moves in the two cities would replace it. This value is an assumption and not a research result. | The assumption is: A rent-burden rise is assumed to move people only when it exceeds the ordinary year-to-year variation of the burden across districts. This is only an approximation: the spread of the baseline measures how much burden varied in the past for any reason, including income estimates that are interpolated, and not the rise at which households decide to move. No study of the rent-burden rise that triggers a move in Taipei or New Taipei was found. A household survey or panel study of rent burden before and after moves in the two cities would replace it. This value is an assumption and not a research result.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |

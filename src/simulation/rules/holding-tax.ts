@@ -42,7 +42,7 @@ export const HT_SCHEDULE_ID = 'holdingTax.costSchedule';
 export const HT_LOW_TIER_SHARE_ID = 'holdingTax.lowTierShare';
 export const HT_VACANCY_EFFECT_ID = 'holdingTax.vacancyEffect';
 export const HT_FRENCH_SHARE_ID = 'holdingTax.frenchTaxShareOfRent';
-export const HT_RENT_FLEX_ID = 'holdingTax.rentFlexibility';
+export const HT_RENT_FLEX_ID = 'housing.rentFlexibility';
 export const HT_PASS_THROUGH_ID = 'holdingTax.passThrough';
 export const htHomesId = (city: CityName): string => `holdingTax.homes.${city}`;
 export const htValueId = (city: CityName): string => `holdingTax.assessedValue.${city}`;

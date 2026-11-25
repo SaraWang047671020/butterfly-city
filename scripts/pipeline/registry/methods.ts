@@ -271,6 +271,22 @@ const SERIES_METHODS: readonly MethodEntry[] = [
     quarters: ALL_QUARTERS,
     setsEstimated: true,
   },
+  {
+    id: 'more-policies-table',
+    kind: 'estimation',
+    title: 'Real tracks of the more-policies fields from a table of dated points',
+    inputs: ['care/mohw-childcare-allowance', 'care/taipei-childcare-centres', 'care/ntpc-public-childcare', 'care/mohw-ltc-18', 'care/mohw-ltc-national', 'renewal/moi-bulletin-112-22', 'renewal/nlma-statistics'],
+    steps: [
+      'Each series is a list of dated points in data/config/more-policies-track.csv with its source.',
+      'A rule in force (fares, allowance, copayment top-up, bonus cap) holds until the next point; a quarter with a change in its second or third month takes the day-weighted mean.',
+      'Places are joined linearly between points; before the first and after the last point they take the nearest point.',
+      'Long-term care users of 2017 to 2021 are the 2022 users of the city times the national users of the year divided by the national users of 2022; 2015 and 2016 take 2017.',
+      'Urban renewal approvals of a year are split over its four quarters; years without a published count are derived from the cumulative counts.',
+    ],
+    appliesTo: ['childcareAllowance', 'childcarePlaces', 'carePlaces', 'careCopayTopUp', 'renewalProjects'],
+    quarters: ALL_QUARTERS,
+    setsEstimated: true,
+  },
 ];
 
 /** All methods in fixed order. Later tasks append entries to the end of their group above. */

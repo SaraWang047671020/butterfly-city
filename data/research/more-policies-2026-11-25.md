@@ -78,6 +78,7 @@ No official affordability line for the sum of rent, childcare, care and transpor
 
 ### Age profile per district
 
+- **Superseded (same day)**: the population files already in the pipeline (dataset 32973 and ODRP014) hold single years of age per village for every quarter 2015–2025, so the age bands are built from them (history indicators `childrenUnder2` and `residents65Plus`, no estimate). The ODRP052 download described next and the births approximation were dropped.
 - **Residents by age band, 2019–2025**: MOI ODRP052 (現住人口按性別、年齡、婚姻狀況, by village), fetched for Taipei and New Taipei with `scripts/download-age.ts` and summed to districts in `data/derived/age-by-district.csv` (raw pages not kept: about 200 pages of 2,000 rows per year). The series starts in ROC 108 (2019); 2015–2018 will be estimated. Residents aged 65+ in the two cities: 15.9 % (2019) → 21.5 % (2025). Totals match the two cities' populations (6.54 million in 2024).
 - **Children under 2**: the births of the year and the year before per district, from files already in the pipeline: New Taipei `data/raw/population/ntpc-124872.csv` (戶籍動態, column 出生人數, 1998–2025) and Taipei `data/raw/population/taipei-a05002802-*.csv` (出生人數 by district). Assumption: children born in the district stay there for two years (no deaths or moves).
 

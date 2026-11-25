@@ -146,6 +146,8 @@ function historyFile(): Json {
   };
   const specs: Spec[] = [
     { id: 'population', level: 'district', unit: 'persons', kind: 'count', decimals: 0, make: (i, q) => plain(fromBase('population', i, q)) },
+    { id: 'childrenUnder2', level: 'district', unit: 'persons', kind: 'count', decimals: 0, make: (i, q) => plain(2000 + i * 10 - q * 20) },
+    { id: 'residents65Plus', level: 'district', unit: 'persons', kind: 'count', decimals: 0, make: (i, q) => plain(15000 + i * 100 + q * 150) },
     { id: 'moveIn', level: 'district', unit: 'persons per quarter', kind: 'count', decimals: 0, make: (i, q) => plain(2000 + i * 10 + q) },
     { id: 'moveOut', level: 'district', unit: 'persons per quarter', kind: 'count', decimals: 0, make: (i, q) => plain(2000 + i * 10 + q) },
     { id: 'relativeMedianIncome', level: 'district', unit: 'ratio', kind: 'positive', decimals: 4, make: (i) => est(round(0.8 + i * 0.01, 4)) },
@@ -228,6 +230,14 @@ function policyTrackFile(): Json {
       city('commuterPassPrice', 'commuterPass', 'TWD per 30-day pass', 'non-negative', 0, (_, q) => passPrice(q)),
       city('commuterPassSubsidy', 'commuterPass', 'TWD per 30-day pass', 'non-negative', 0, () => 0),
       city('commuterPassesSold', 'commuterPass', 'passes per quarter', 'count', 0, (_, q) => (priced(q) ? 100_000 : 0)),
+      city('mrtFareChange', 'commuterPass', 'TWD per ride', 'non-negative', 0, () => 0),
+      city('busFareChange', 'commuterPass', 'TWD per ride', 'non-negative', 0, () => 0),
+      city('childcareAllowance', 'childcare', 'TWD per child per month', 'non-negative', 0, (_, q) => (q < 26 ? 2500 : 5000)),
+      city('childcarePlaces', 'childcare', 'places', 'count', 0, (c, q) => 1000 + c * 500 + q * 30),
+      city('carePlaces', 'elderCare', 'users', 'count', 0, (c, q) => 10000 + c * 5000 + q * 400),
+      city('careCopayTopUp', 'elderCare', 'percentage points of the care cost', 'non-negative', 1, () => 0),
+      city('renewalProjects', 'urbanRenewal', 'projects per quarter', 'count', 0, (c) => 5 + c * 5),
+      city('renewalBonusCap', 'urbanRenewal', 'percent of the base floor area', 'non-negative', 0, () => 50),
     ],
     sources: sources(),
     methods: methods(),

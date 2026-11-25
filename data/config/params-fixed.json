@@ -431,32 +431,6 @@
         "method": "Converts a Taiwanese rate change into a fraction of the French shock: (rate change x assessed value) / (annual rent x 0.06). Data that would replace it: a study of vacancy and the house tax in Taiwan."
       }
     },
-    "holdingTax.rentFlexibility": {
-      "kind": "scalar",
-      "value": 1,
-      "unit": "relative rent change per relative change of the rental stock",
-      "status": "gap",
-      "assumption": "One percent more rental homes lowers rents by one percent.",
-      "source": {
-        "citation": "Project assumption; no estimate for Taipei or New Taipei was found",
-        "url": ".kiro/specs/housing-tools/design.md"
-      },
-      "range": {
-        "low": 0.5,
-        "high": 2,
-        "lowSource": {
-          "citation": "project assumption",
-          "url": ".kiro/specs/housing-tools/design.md"
-        },
-        "highSource": {
-          "citation": "project assumption",
-          "url": ".kiro/specs/housing-tools/design.md"
-        }
-      },
-      "estimated": {
-        "method": "Assumed 1 with a range of 0.5 to 2. Data that would replace it: a price elasticity of rental demand for the two cities."
-      }
-    },
     "holdingTax.passThrough": {
       "kind": "scalar",
       "value": 0.15,
@@ -494,6 +468,501 @@
       },
       "estimated": {
         "method": "Assumed 4 quarters. Data that would replace it: the time profile of vacancy after the 2024 reform."
+      }
+    },
+    "housing.rentFlexibility": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "relative rent change per relative change of the rental stock",
+      "status": "gap",
+      "assumption": "One percent more rental homes lowers rents by one percent.",
+      "source": {
+        "citation": "Project assumption; no estimate for Taipei or New Taipei was found",
+        "url": ".kiro/specs/housing-tools/design.md"
+      },
+      "range": {
+        "low": 0.5,
+        "high": 2,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": ".kiro/specs/housing-tools/design.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": ".kiro/specs/housing-tools/design.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 1 with a range of 0.5 to 2. Data that would replace it: a price elasticity of rental demand for the two cities."
+      }
+    },
+    "fare.mrtElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of MRT rides per relative change of the fare",
+      "status": "secondary",
+      "source": {
+        "citation": "NYCU thesis, 捷運系統票價彈性之研究 (Taipei MRT): fare elasticity about -0.14 for 20 TWD trips, near 0 for 40 TWD and more",
+        "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+      },
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": {
+          "citation": "existing parameter commuterPass.elasticity (low end -0.5 to -0.2 range, central -0.3)",
+          "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+        },
+        "highSource": {
+          "citation": "NYCU thesis: elasticities near 0 for longer trips",
+          "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+        }
+      },
+      "estimated": {
+        "method": "Central value of the short trips; the range covers the longer trips and the commuter pass parameter."
+      }
+    },
+    "fare.busElasticity": {
+      "kind": "scalar",
+      "value": -0.14,
+      "unit": "relative change of bus rides per relative change of the fare",
+      "status": "gap",
+      "assumption": "Bus riders respond to fares like short MRT trips.",
+      "source": {
+        "citation": "No bus fare elasticity for Taipei was found; the MRT value is used",
+        "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+      },
+      "range": {
+        "low": -0.3,
+        "high": -0.05,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://ir.lib.nycu.edu.tw/handle/11536/65269"
+        }
+      },
+      "estimated": {
+        "method": "Assumed equal to fare.mrtElasticity. Data that would replace it: a bus fare elasticity for Taipei or New Taipei."
+      }
+    },
+    "fare.busRidesPerQuarter.Taipei": {
+      "kind": "scalar",
+      "value": 109000000,
+      "unit": "bus rides per quarter",
+      "status": "gap",
+      "assumption": "About 1.2 million city bus rides a day in Taipei.",
+      "source": {
+        "citation": "Project assumption; the operators publish rides per route, not a city total in the files of this project",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 90000000,
+        "high": 130000000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "1.2 million a day x 91 days. Data that would replace it: the Taipei Department of Transportation yearly bus ridership."
+      }
+    },
+    "fare.busRidesPerQuarter.New Taipei": {
+      "kind": "scalar",
+      "value": 73000000,
+      "unit": "bus rides per quarter",
+      "status": "gap",
+      "assumption": "About 0.8 million city bus rides a day in New Taipei.",
+      "source": {
+        "citation": "Project assumption, as for Taipei",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 55000000,
+        "high": 90000000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "0.8 million a day x 91 days. Data that would replace it: the New Taipei bus ridership statistics."
+      }
+    },
+    "fare.noPassShare": {
+      "kind": "scalar",
+      "value": 0.6,
+      "unit": "share of commuters without a monthly pass",
+      "status": "gap",
+      "assumption": "Six in ten public transport commuters pay single fares.",
+      "source": {
+        "citation": "Project assumption; no survey of pass use by commuters was found",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 0.4,
+        "high": 0.8,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 0.6. Data that would replace it: pass holders divided by public transport commuters."
+      }
+    },
+    "childcare.allowanceShare": {
+      "kind": "scalar",
+      "value": 0.7,
+      "unit": "share of children under 2 who receive the allowance",
+      "status": "gap",
+      "assumption": "Seven in ten children under 2 receive the central allowance (income test before 2023; children in public care get the childcare subsidy instead).",
+      "source": {
+        "citation": "MOHW allowance rules; the share of recipients is a project assumption",
+        "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+      },
+      "range": {
+        "low": 0.5,
+        "high": 0.9,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 0.7. Data that would replace it: recipients per city divided by children under 2."
+      }
+    },
+    "childcare.privateFee": {
+      "kind": "scalar",
+      "value": 22000,
+      "unit": "TWD per child per month",
+      "status": "secondary",
+      "source": {
+        "citation": "Taipei Social Welfare Department, fees of private infant care centres (2015-05, 99 centres): median 22,000 for day care",
+        "url": "https://www-ws.gov.taipei/001/Upload/358/relfile/17962/3171232/bb3f51f6-1fc7-445f-849e-56879b8342c2.pdf"
+      },
+      "estimated": {
+        "method": "Median monthly fee of day care (6 to 12 hours) in Taipei private centres, 2015. Used for both cities and all years."
+      }
+    },
+    "childcare.publicFee": {
+      "kind": "scalar",
+      "value": 9500,
+      "unit": "TWD per child per month",
+      "status": "gap",
+      "assumption": "A family pays about 9,500 a month for a public childcare place after the subsidy.",
+      "source": {
+        "citation": "Project assumption from the public centre fee tables of the two cities (not yet read)",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 6000,
+        "high": 13000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 9,500. Data that would replace it: the fee tables of public centres in Taipei and New Taipei."
+      }
+    },
+    "childcare.placeCost": {
+      "kind": "scalar",
+      "value": 15000,
+      "unit": "TWD per place per month",
+      "status": "gap",
+      "assumption": "The city and central subsidy of a public place costs about 15,000 a month.",
+      "source": {
+        "citation": "Project assumption; no unit cost of a public place was found",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 10000,
+        "high": 22000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 15,000 (the private fee minus the family share, plus operation). Data that would replace it: the budget of public centres divided by their places."
+      }
+    },
+    "childcare.lag": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "quarters",
+      "status": "gap",
+      "assumption": "A new place or allowance reaches families in the next quarter.",
+      "source": {
+        "citation": "Project assumption",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "estimated": {
+        "method": "Assumed 1 quarter."
+      }
+    },
+    "care.valuePerUserMonth": {
+      "kind": "scalar",
+      "value": 12000,
+      "unit": "TWD of care paid per user per month",
+      "status": "gap",
+      "assumption": "One home or day care user receives about 12,000 TWD of care a month.",
+      "source": {
+        "citation": "Project assumption from the payment rules (levels of 10,020 to 36,180 a month) and the share of the amounts used",
+        "url": "https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html"
+      },
+      "range": {
+        "low": 8000,
+        "high": 18000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 12,000. Data that would replace it: long-term care spending divided by users, per city."
+      }
+    },
+    "care.copayShare": {
+      "kind": "scalar",
+      "value": 0.16,
+      "unit": "share of the care cost paid by a general household",
+      "status": "secondary",
+      "source": {
+        "citation": "MOHW long-term care payment rules: copayment 16 % for general households (5 % lower-income, 0 low-income)",
+        "url": "https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html"
+      },
+      "estimated": {
+        "method": "The general-household copayment; lower-income households pay less, so the mean is below 16 %."
+      }
+    },
+    "care.privateCost": {
+      "kind": "scalar",
+      "value": 25000,
+      "unit": "TWD per month",
+      "status": "gap",
+      "assumption": "Without a care place, a household pays about 25,000 a month for care (for example a live-in carer).",
+      "source": {
+        "citation": "Project assumption; no survey of private care costs was read",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 15000,
+        "high": 35000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 25,000. Data that would replace it: a survey of family care spending in the two cities."
+      }
+    },
+    "care.needShare": {
+      "kind": "scalar",
+      "value": 0.19,
+      "unit": "share of residents aged 65+ who need care",
+      "status": "gap",
+      "assumption": "About 19 % of residents aged 65 and over need long-term care.",
+      "source": {
+        "citation": "National estimate: about 892,000 people needing care (2024) divided by 4.67 million aged 65+ (2025), as reported from MOHW and NDC",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 0.12,
+        "high": 0.19,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "892,000 / 4,670,000; it also counts people under 65 with a need, so it is an upper value."
+      }
+    },
+    "care.lag": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "quarters",
+      "status": "gap",
+      "assumption": "A new care place serves a household from the next quarter.",
+      "source": {
+        "citation": "Project assumption",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "estimated": {
+        "method": "Assumed 1 quarter."
+      }
+    },
+    "renewal.dwellingsPerProject": {
+      "kind": "scalar",
+      "value": 225,
+      "unit": "new dwellings per project",
+      "status": "gap",
+      "assumption": "A renewal project in either city builds about 225 dwellings.",
+      "source": {
+        "citation": "Taipei: 72,144 new dwellings from 320 completed projects, 1998-2025 (Taipei Urban Renewal Office via LTN)",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+      },
+      "range": {
+        "low": 120,
+        "high": 300,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+        }
+      },
+      "estimated": {
+        "method": "72,144 / 320 = 225; used for both cities. Data that would replace it: the dwellings of the approved projects by year."
+      }
+    },
+    "renewal.oldDwellingsShare": {
+      "kind": "scalar",
+      "value": 0.67,
+      "unit": "old dwellings as a share of the new ones",
+      "status": "gap",
+      "assumption": "A project replaces two old dwellings for every three new ones (the bonus of 50 % on the base floor area).",
+      "source": {
+        "citation": "Project assumption from the statutory bonus of 1.5 times the base floor area",
+        "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+      },
+      "range": {
+        "low": 0.5,
+        "high": 0.9,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://ec.ltn.com.tw/article/breakingnews/5651901"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 1 / 1.5. Data that would replace it: the old and new dwellings of completed projects."
+      }
+    },
+    "renewal.lag": {
+      "kind": "scalar",
+      "value": 18,
+      "unit": "quarters",
+      "status": "gap",
+      "assumption": "From approval to completion takes about four and a half years.",
+      "source": {
+        "citation": "UR Foundation: mean construction of 3.51 years (Taipei, 89 projects); about one year from approval to the start of construction assumed",
+        "url": "https://www.ur.org.tw/mynews/view/345"
+      },
+      "range": {
+        "low": 14,
+        "high": 24,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://www.ur.org.tw/mynews/view/345"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://www.ur.org.tw/mynews/view/345"
+        }
+      },
+      "estimated": {
+        "method": "3.51 years of construction + 1 year = 18 quarters."
+      }
+    },
+    "renewal.subsidyPerProject": {
+      "kind": "scalar",
+      "value": 5000000,
+      "unit": "TWD of city subsidy per project",
+      "status": "gap",
+      "assumption": "The city subsidises planning and old-building costs of a project by about 5 million TWD.",
+      "source": {
+        "citation": "Project assumption; the city subsidy rules were not read",
+        "url": "data/research/more-policies-2026-11-25.md"
+      },
+      "range": {
+        "low": 0,
+        "high": 10000000,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "data/research/more-policies-2026-11-25.md"
+        }
+      },
+      "estimated": {
+        "method": "Assumed 5,000,000. Data that would replace it: the renewal subsidies paid per year divided by the projects."
+      }
+    },
+    "ghost.livingCostThreshold": {
+      "kind": "scalar",
+      "value": 45,
+      "unit": "percent of household income",
+      "status": "gap",
+      "assumption": "A household whose rent, childcare, elder care and transport take more than 45 % of income is above the cost-of-living line.",
+      "source": {
+        "citation": "No official line found; the rent line of 30 % plus the upper end of the central childcare aim (10 % to 15 % of disposable income per child)",
+        "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+      },
+      "range": {
+        "low": 40,
+        "high": 50,
+        "lowSource": {
+          "citation": "project assumption",
+          "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+        },
+        "highSource": {
+          "citation": "project assumption",
+          "url": "https://mohw.gov.tw/cp-4343-58068-1.html"
+        }
+      },
+      "estimated": {
+        "method": "30 + 15 = 45. Data that would replace it: an official affordability measure for the cost of living in Taiwan."
       }
     }
   }

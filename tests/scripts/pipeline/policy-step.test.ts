@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createContext, memoryLogger } from '../../../scripts/pipeline/context.ts';
 import { DataError } from '../../../scripts/pipeline/errors.ts';
@@ -17,6 +18,8 @@ const emptyList = JSON.stringify({ Data: { data: [{ setupplan_guid: 'G1', city_n
 const detail = JSON.stringify({ d: { Data: { SetupplanGuid: 'G1', CityCode: 'A', TownCode: '63000020' } } });
 
 const committed: Record<string, string> = {
+  // more-policies: the real table itself (committed config, read as is).
+  'data/config/more-policies-track.csv': readFileSync('data/config/more-policies-track.csv', 'utf8'),
   'data/config/holding-tax-rates.csv': [
     'city,effective_date,lowest_rate,highest_rate,legal_text,article_or_version,source,url',
     'statutory,2014-06-06,1.5,3.6,Act,Art. 5,policy/house-tax-act,',
@@ -48,7 +51,7 @@ function reader(): MemoryRawReader {
 }
 
 describe('policyStep', () => {
-  it('builds the ten series of the registry into state.policyTrack and is part of DEFAULT_STEPS', () => {
+  it('builds the 18 series of the registry into state.policyTrack and is part of DEFAULT_STEPS', () => {
     const ctx = createContext({ reader: reader(), logger: memoryLogger() });
     const state = createState();
     state.population = Object.fromEntries(DISTRICTS.map((d) => [d.code, ctx.quarters.map(() => ({ value: 100, estimated: false as const }))]));

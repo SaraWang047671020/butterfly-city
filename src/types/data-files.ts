@@ -58,6 +58,8 @@ export type Indicator = DistrictIndicator | CityIndicator;
  */
 export const HISTORY_INDICATOR_IDS = [
   'population',
+  'childrenUnder2',
+  'residents65Plus',
   'moveIn',
   'moveOut',
   'relativeMedianIncome',
@@ -147,14 +149,25 @@ export interface CommuteMatrixFile {
   readonly minutes: readonly (readonly number[])[]; // 41 x 41, diagonal 0, one decimal
 }
 
-export type PolicyToolId = 'socialHousing' | 'sublease' | 'rentSubsidy' | 'holdingTax' | 'commuterPass';
+export type PolicyToolId =
+  | 'socialHousing'
+  | 'sublease'
+  | 'rentSubsidy'
+  | 'holdingTax'
+  | 'commuterPass'
+  | 'urbanRenewal'
+  | 'childcare'
+  | 'elderCare';
 
 export const POLICY_TOOL_IDS = [
   'socialHousing',
   'sublease',
   'rentSubsidy',
   'holdingTax',
+  'urbanRenewal',
   'commuterPass',
+  'childcare',
+  'elderCare',
 ] as const satisfies readonly PolicyToolId[];
 
 /** One real value of a policy series for one district or city and one quarter. */

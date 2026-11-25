@@ -169,7 +169,7 @@ describe('validateHistoryFile', () => {
       const base = validHistoryFile();
       const [pop, rent, ratio] = base.indicators;
       base.indicators = IDS.map((id, i) => {
-        const t = i >= 13 ? ratio : id === 'medianTotalPrice' ? rent : pop;
+        const t = i >= IDS.length - 2 ? ratio : id === 'medianTotalPrice' ? rent : pop;
         const series: Record<string, unknown[]> = {};
         for (const [k, recs] of Object.entries(t.series as Record<string, { value: number }[]>)) {
           series[k] = recs.map((r) => ({ value: id === 'medianTotalPrice' ? 10000000 : r.value, estimated: false }));
@@ -179,8 +179,8 @@ describe('validateHistoryFile', () => {
       return base;
     };
 
-    it('uses index 6 for medianTotalPrice and accepts the full valid file', () => {
-      expect(MTP).toBe(6);
+    it('uses index 8 for medianTotalPrice and accepts the full valid file', () => {
+      expect(MTP).toBe(8);
       expect(validateHistoryFile(full(), ctx15)).toEqual([]);
     });
 
@@ -194,7 +194,7 @@ describe('validateHistoryFile', () => {
     it('reports an added indicator at its own id path', () => {
       const f = full();
       f.indicators.push({ ...f.indicators[0], id: 'extraIndicator' });
-      expect(brief(validateHistoryFile(f, ctx15))).toContain('indicator-set $.indicators[15].id');
+      expect(brief(validateHistoryFile(f, ctx15))).toContain('indicator-set $.indicators[17].id');
     });
 
     it('reports two swapped indicators at both positions', () => {
@@ -209,7 +209,7 @@ describe('validateHistoryFile', () => {
       const f = full();
       const code = DISTRICT_CODES[2] as string;
       f.indicators[MTP].series[code][5] = { value: v, estimated: false };
-      expect(brief(validateHistoryFile(f, ctx15))).toEqual([`range $.indicators[6].series["${code}"][5].value`]);
+      expect(brief(validateHistoryFile(f, ctx15))).toEqual([`range $.indicators[${MTP}].series["${code}"][5].value`]);
     });
   });
 

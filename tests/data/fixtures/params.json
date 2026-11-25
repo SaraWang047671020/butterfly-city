@@ -725,32 +725,6 @@
         "method": "Fixture estimate."
       }
     },
-    "holdingTax.rentFlexibility": {
-      "kind": "scalar",
-      "value": 1,
-      "unit": "relative rent change per relative change of the rental stock",
-      "source": {
-        "citation": "Test fixture",
-        "url": "https://example.org/fixture"
-      },
-      "status": "gap",
-      "estimated": {
-        "method": "Fixture estimate."
-      },
-      "assumption": "Fixture assumption.",
-      "range": {
-        "low": 0.5,
-        "high": 2,
-        "lowSource": {
-          "citation": "Test fixture",
-          "url": "https://example.org/fixture"
-        },
-        "highSource": {
-          "citation": "Test fixture",
-          "url": "https://example.org/fixture"
-        }
-      }
-    },
     "holdingTax.vacancyEffect": {
       "kind": "scalar",
       "value": -0.13,
@@ -805,6 +779,32 @@
         "url": "https://example.org/fixture"
       },
       "status": "verified"
+    },
+    "housing.rentFlexibility": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "relative rent change per relative change of the rental stock",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0.5,
+        "high": 2,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
     },
     "housing.renterRate.New Taipei": {
       "kind": "scalar",

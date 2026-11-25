@@ -208,7 +208,7 @@ Date retrieved: 2026-11-17 (ODRP019 and the boundary zip).
 
 ## more-policies (2026-11-25)
 
-- **Age bands per district, 2019–2025**: `node scripts/download-age.ts 108 114` fetches MOI ODRP052 (https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP052/{ROC year}?COUNTY=…&page=n; the county name percent-encoded twice) for Taipei (61 pages a year) and New Taipei (138 pages) and writes the district sums to `data/derived/age-by-district.csv`. Only the sums are kept. Retrieved 2026-11-25.
+- **Age bands per district**: no download needed. The population files already in the pipeline (dataset 32973 / ODRP005 for 2015–2017, ODRP014 for 2018–2025) carry single years of age per village; the population step sums ages 0–1 and 65+ per district (`childrenUnder2`, `residents65Plus`).
 - **Taipei childcare centres**: `data/raw/care/taipei-childcare-centres.csv` from https://data.taipei/api/dataset/3b5e6458-bef8-4ab2-92dd-a619edbe676e/resource/e9fa3a56-f2e1-49f9-a311-3a2dd0ea7740/download (臺北市托嬰中心服務概況). Retrieved 2026-11-25.
 - **Long-term care users by city**: `data/raw/care/mohw-ltc-18.pdf` from https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html (MOHW table 18, 2026-07-23). Retrieved 2026-11-25.
 

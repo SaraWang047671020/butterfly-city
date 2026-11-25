@@ -87,12 +87,41 @@ export function readPopulationMonths(ctx: BuildContext, months: readonly string[
   return out;
 }
 
+/**
+ * more-policies Requirement 2.2: residents of an age band per district at the end of each quarter, from the same
+ * village rows: the sum of the band's single-year age columns. Throws DataError WHEN a month's file has no age columns.
+ */
+export function buildAgeBand(
+  rowsByMonth: ReadonlyMap<string, readonly PopulationVillageRow[]>,
+  districts: readonly CodeRef[],
+  quarters: readonly Quarter[],
+  band: 'under2' | 'age65Plus',
+): DistrictSeries {
+  const series: DistrictSeries = Object.fromEntries(districts.map((d) => [d.code, [] as ValueRecord[]]));
+  for (const month of populationMonths(quarters)) {
+    const sums = new Map<string, number>();
+    for (const r of rowsByMonth.get(month) ?? []) {
+      const v = r[band];
+      if (v === null) throw new DataError('missing-age-columns', `${band} ${month}`, [`district ${r.districtCode} village ${r.village}: no age columns`]);
+      sums.set(r.districtCode, (sums.get(r.districtCode) ?? 0) + v);
+    }
+    for (const d of districts) series[d.code]!.push({ value: sums.get(d.code) ?? 0, estimated: false });
+  }
+  return series;
+}
+
 export function populationStep(): Step {
   return {
     name: 'population',
     run(ctx, state) {
       const rows = readPopulationMonths(ctx, populationMonths(ctx.quarters));
       state.population = buildPopulation(rows, ctx.districts, ctx.quarters);
+      // The age bands need the age columns of every month; files without them (test fixtures) leave the bands unset.
+      const hasAges = [...rows.values()].every((list) => list.every((r) => r.under2 !== null && r.age65Plus !== null));
+      if (hasAges) {
+        state.childrenUnder2 = buildAgeBand(rows, ctx.districts, ctx.quarters, 'under2');
+        state.residents65Plus = buildAgeBand(rows, ctx.districts, ctx.quarters, 'age65Plus');
+      }
     },
   };
 }

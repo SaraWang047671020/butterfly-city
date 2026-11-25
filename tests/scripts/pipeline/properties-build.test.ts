@@ -239,8 +239,8 @@ describe('data-pipeline properties: build order independence', () => {
       fc.property(popArb, keysArb, (perMonth, keys) => {
         const map = new Map<string, PopulationVillageRow[]>();
         popMonths.forEach((month, i) => {
-          const rows = SUBSET.map((d) => ({ month, districtCode: d.code, village: 'base', peopleTotal: 1 }));
-          for (const r of perMonth[i]!) rows.push({ month, districtCode: SUBSET[r.d]!.code, village: r.village, peopleTotal: r.total });
+          const rows = SUBSET.map((d) => ({ month, districtCode: d.code, village: 'base', peopleTotal: 1, under2: null, age65Plus: null }));
+          for (const r of perMonth[i]!) rows.push({ month, districtCode: SUBSET[r.d]!.code, village: r.village, peopleTotal: r.total, under2: null, age65Plus: null });
           map.set(month, rows);
         });
         checkOrderIndependent(

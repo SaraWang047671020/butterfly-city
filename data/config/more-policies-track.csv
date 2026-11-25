@@ -1,0 +1,77 @@
+series,city,mode,period,value,estimated,source,note
+mrtFareChange,Taipei,step,2015Q1,0,no,fares/tdx-metro-od-fare,MRT distance fares unchanged 2015-2025
+busFareChange,Taipei,step,2015Q1,0,no,fares/city-bus-fares,city bus 15 TWD per segment unchanged 2015-2025
+childcareAllowance,Taipei,step,2015Q1,2500,no,care/mohw-childcare-allowance,income-tested; first child
+childcareAllowance,Taipei,step,2021Q3,3167,yes,care/mohw-childcare-allowance,"3,500 from 2021-08-01: (2,500 + 2 x 3,500) / 3"
+childcareAllowance,Taipei,step,2021Q4,3500,no,care/mohw-childcare-allowance,
+childcareAllowance,Taipei,step,2022Q3,4500,yes,care/mohw-childcare-allowance,"5,000 from 2022-08-01: (3,500 + 2 x 5,000) / 3"
+childcareAllowance,Taipei,step,2022Q4,5000,no,care/mohw-childcare-allowance,income test dropped 2023-01
+careCopayTopUp,Taipei,step,2015Q1,0,yes,care/mohw-ltc-18,no city top-up of the copayment was found
+renewalBonusCap,Taipei,step,2015Q1,50,no,renewal/urban-renewal-act,bonus up to 1.5 times the base floor area
+mrtFareChange,New Taipei,step,2015Q1,0,no,fares/tdx-metro-od-fare,MRT distance fares unchanged 2015-2025
+busFareChange,New Taipei,step,2015Q1,0,no,fares/city-bus-fares,city bus 15 TWD per segment unchanged 2015-2025
+childcareAllowance,New Taipei,step,2015Q1,2500,no,care/mohw-childcare-allowance,income-tested; first child
+childcareAllowance,New Taipei,step,2021Q3,3167,yes,care/mohw-childcare-allowance,"3,500 from 2021-08-01: (2,500 + 2 x 3,500) / 3"
+childcareAllowance,New Taipei,step,2021Q4,3500,no,care/mohw-childcare-allowance,
+childcareAllowance,New Taipei,step,2022Q3,4500,yes,care/mohw-childcare-allowance,"5,000 from 2022-08-01: (3,500 + 2 x 5,000) / 3"
+childcareAllowance,New Taipei,step,2022Q4,5000,no,care/mohw-childcare-allowance,income test dropped 2023-01
+careCopayTopUp,New Taipei,step,2015Q1,0,yes,care/mohw-ltc-18,no city top-up of the copayment was found
+renewalBonusCap,New Taipei,step,2015Q1,50,no,renewal/urban-renewal-act,bonus up to 1.5 times the base floor area
+childcarePlaces,Taipei,linear,2015Q4,655,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2016Q4,655,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2017Q4,1083,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2018Q4,2037,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2019Q4,2154,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2020Q4,2194,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2021Q4,2327,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2022Q4,2396,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2023Q4,2484,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2024Q4,2560,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,Taipei,linear,2025Q4,2744,no,care/taipei-childcare-centres,year-end enrolment; quarters between interpolated
+childcarePlaces,New Taipei,linear,2015Q1,1720,yes,care/ntpc-public-childcare,"extrapolated back: 3,812 - 19 x 110.1 a quarter"
+childcarePlaces,New Taipei,linear,2019Q4,3812,no,care/ntpc-public-childcare,"70 centres, 2019-12"
+childcarePlaces,New Taipei,linear,2025Q4,6455,no,care/ntpc-public-childcare,"128 centres, 2025-12"
+carePlaces,Taipei,step,2015Q1,5059,yes,care/mohw-ltc-national,carried back from 2017
+carePlaces,Taipei,step,2016Q1,5059,yes,care/mohw-ltc-national,carried back from 2017
+carePlaces,Taipei,step,2017Q1,5059,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,Taipei,step,2018Q1,8590,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,Taipei,step,2019Q1,12814,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,Taipei,step,2020Q1,17038,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,Taipei,step,2021Q1,19028,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,Taipei,step,2022Q1,21017,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,Taipei,step,2023Q1,24764,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,Taipei,step,2024Q1,28037,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,Taipei,step,2025Q1,30264,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,New Taipei,step,2015Q1,9232,yes,care/mohw-ltc-national,carried back from 2017
+carePlaces,New Taipei,step,2016Q1,9232,yes,care/mohw-ltc-national,carried back from 2017
+carePlaces,New Taipei,step,2017Q1,9232,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,New Taipei,step,2018Q1,15676,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,New Taipei,step,2019Q1,23384,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,New Taipei,step,2020Q1,31091,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,New Taipei,step,2021Q1,34723,yes,care/mohw-ltc-national,city share of 2022 x national users of the year
+carePlaces,New Taipei,step,2022Q1,38353,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,New Taipei,step,2023Q1,45835,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,New Taipei,step,2024Q1,51946,no,care/mohw-ltc-18,home care + day care users of the year
+carePlaces,New Taipei,step,2025Q1,59824,no,care/mohw-ltc-18,home care + day care users of the year
+renewalProjects,Taipei,annual,2015,53,yes,renewal/moi-bulletin-112-22,derived from cumulative counts
+renewalProjects,Taipei,annual,2016,25,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2017,50,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2018,44,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2019,63,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2020,41,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2021,35,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2022,53,yes,renewal/moi-bulletin-112-22,derived from cumulative counts
+renewalProjects,Taipei,annual,2023,29,yes,renewal/moi-bulletin-112-22,derived from cumulative counts
+renewalProjects,Taipei,annual,2024,36,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,Taipei,annual,2025,36,no,renewal/moi-bulletin-112-22,approved in the year
+renewalProjects,New Taipei,annual,2015,6,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2016,14,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2017,14,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2018,14,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2019,14,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2020,14,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2021,15,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2022,15,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2023,24,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2024,25,yes,renewal/nlma-statistics,derived from cumulative counts
+renewalProjects,New Taipei,annual,2025,25,yes,renewal/nlma-statistics,derived from cumulative counts

@@ -128,7 +128,7 @@ function buildEntries(): Record<string, ParameterEntry> {
   p['holdingTax.lowTierShare'] = scalar(0.5, { unit: 'share' });
   p['holdingTax.vacancyEffect'] = scalar(-0.13, { unit: 'relative change', status: 'secondary', range: [-0.2, -0.07], estimated: 'Vacancy tax study, fixture value.' });
   p['holdingTax.frenchTaxShareOfRent'] = scalar(0.06, { unit: 'share' });
-  p['holdingTax.rentFlexibility'] = scalar(1, { unit: 'ratio' });
+  p['housing.rentFlexibility'] = scalar(1, { unit: 'ratio' });
   p['holdingTax.passThrough'] = scalar(0.15, { unit: 'share', status: 'secondary', range: [0, 0.5], estimated: 'Incidence study, fixture value.' });
   for (const city of CITIES) {
     p[`holdingTax.homes.${city}`] = scalar(100_000, { unit: 'homes' });

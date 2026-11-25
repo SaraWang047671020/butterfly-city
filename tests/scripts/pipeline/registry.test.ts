@@ -13,7 +13,7 @@ describe("source registry", () => {
   it("has unique ids and absolute http(s) URLs without credential values", () => {
     const ids = SOURCE_REGISTRY.map((s) => s.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toHaveLength(30);
+    expect(ids).toHaveLength(40);
     for (const s of SOURCE_REGISTRY) {
       expect(s.url).toMatch(/^https?:\/\/\S+$/);
       expect(s.url).not.toMatch(/api_?key=(?!REDACTED)/i);
@@ -58,9 +58,11 @@ describe("redactUrl", () => {
 });
 
 describe("indicator lists", () => {
-  it("lists 13 district then 2 city indicators in the fixed order", () => {
+  it("lists 15 district then 2 city indicators in the fixed order", () => {
     expect(INDICATOR_SPECS.map((i) => i.id)).toEqual([
       "population",
+      "childrenUnder2",
+      "residents65Plus",
       "moveIn",
       "moveOut",
       "relativeMedianIncome",
@@ -76,11 +78,11 @@ describe("indicator lists", () => {
       "cityDisposableIncome",
       "priceToIncomeRatio",
     ]);
-    expect(INDICATOR_SPECS.filter((i) => i.level === "district")).toHaveLength(13);
-    expect(INDICATOR_SPECS.slice(13).every((i) => i.level === "city")).toBe(true);
+    expect(INDICATOR_SPECS.filter((i) => i.level === "district")).toHaveLength(15);
+    expect(INDICATOR_SPECS.slice(15).every((i) => i.level === "city")).toBe(true);
   });
 
-  it("lists 10 policy series in the fixed order, only the first at district level", () => {
+  it("lists 18 policy series in the fixed order, only the first at district level", () => {
     expect(POLICY_SERIES_SPECS.map((p) => p.id)).toEqual([
       "socialHousingUnitsStarted",
       "subleaseUnitsMatched",
@@ -92,6 +94,14 @@ describe("indicator lists", () => {
       "commuterPassPrice",
       "commuterPassSubsidy",
       "commuterPassesSold",
+      "mrtFareChange",
+      "busFareChange",
+      "childcareAllowance",
+      "childcarePlaces",
+      "carePlaces",
+      "careCopayTopUp",
+      "renewalProjects",
+      "renewalBonusCap",
     ]);
     expect(POLICY_SERIES_SPECS.filter((p) => p.level === "district")).toHaveLength(1);
   });
@@ -145,7 +155,7 @@ describe("method registry", () => {
 
 describe("history indicator registry", () => {
   const REQ_4_11 = [
-    "population", "moveIn", "moveOut", "relativeMedianIncome", "householdIncome", "salePrice", "medianTotalPrice",
+    "population", "childrenUnder2", "residents65Plus", "moveIn", "moveOut", "relativeMedianIncome", "householdIncome", "salePrice", "medianTotalPrice",
     "rent", "mrtEntries", "socialHousingCompletions", "socialHousingStock", "lowUseHousingCount", "lowUseHousingRate",
     "cityDisposableIncome", "priceToIncomeRatio",
   ];

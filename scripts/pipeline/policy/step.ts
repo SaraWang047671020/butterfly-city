@@ -29,6 +29,7 @@ import { buildHoldingTaxRates, buildHouseTaxRevenue } from './holding-tax.ts';
 import { buildRentSubsidyAmount, buildRentSubsidyHouseholds } from './rent-subsidy.ts';
 import { buildSocialHousingStarts } from './social-housing-starts.ts';
 import { buildSubleaseUnits } from './sublease.ts';
+import { buildMorePoliciesTracks, MORE_POLICIES_TABLE, parseMorePoliciesTrack } from './more-policies.ts';
 import type { PolicyTrackSeries } from './track.ts';
 
 export const POLICY_RAW_FILES = {
@@ -83,6 +84,7 @@ export function policyStep(readCommitted: CommittedReader = fsCommittedReader): 
         commuterPassPrice: price,
         commuterPassSubsidy: buildCommuterPassSubsidy(quarters),
         commuterPassesSold: sold,
+        ...buildMorePoliciesTracks(parseMorePoliciesTrack(readCommitted(MORE_POLICIES_TABLE), MORE_POLICIES_TABLE), quarters),
       };
       state.policyTrack = track;
       state.policyNotes = starts.notes;

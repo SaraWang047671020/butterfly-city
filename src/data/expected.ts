@@ -27,6 +27,14 @@ export const EXPECTED_POLICY_SERIES_IDS: readonly string[] = [
   'commuterPassPrice',
   'commuterPassSubsidy',
   'commuterPassesSold',
+  'mrtFareChange',
+  'busFareChange',
+  'childcareAllowance',
+  'childcarePlaces',
+  'carePlaces',
+  'careCopayTopUp',
+  'renewalProjects',
+  'renewalBonusCap',
 ];
 
 /** History indicators the game reads (a subset of HISTORY_INDICATOR_IDS). */

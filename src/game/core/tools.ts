@@ -6,7 +6,7 @@ import { TRACK_FIELDS } from '../../data/expected.ts';
 import type { PolicyToolId } from '../../types/data-files.ts';
 import type { RuleRegistry, ToolField, ToolRule } from '../../types/simulation.ts';
 
-export type ToolDomain = 'housing' | 'transit';
+export type ToolDomain = 'housing' | 'transit' | 'care';
 export type ToolStatus = 'active' | 'coming-soon';
 
 /** Domain of every Policy_Tool. Order of the Policy_Panel comes from POLICY_TOOL_IDS filtered by domain. */
@@ -16,6 +16,9 @@ export const TOOL_DOMAINS: Readonly<Record<PolicyToolId, ToolDomain>> = {
   rentSubsidy: 'housing',
   holdingTax: 'housing',
   commuterPass: 'transit',
+  urbanRenewal: 'housing',
+  childcare: 'care',
+  elderCare: 'care',
 };
 
 /** Active when the Rule_Registry has a rule with this id, otherwise coming soon (8.2). */

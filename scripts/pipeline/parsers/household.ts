@@ -37,6 +37,10 @@ export interface PopulationVillageRow {
   readonly districtCode: string;
   readonly village: string;
   readonly peopleTotal: number;
+  /** more-policies: residents aged 0 and 1 (`people_age_000_*`, `people_age_001_*`); null when the file has no age columns. */
+  readonly under2: number | null;
+  /** more-policies: residents aged 65 and over (`people_age_065_*` to `people_age_100up_*`); null without age columns. */
+  readonly age65Plus: number | null;
 }
 
 export interface MigrationVillageRow {
@@ -197,12 +201,35 @@ function readRows<T>(
   return out;
 }
 
+/** Age columns of a band, both sexes: `people_age_NNN_m` / `_f`, and `people_age_100up_*` for 100. */
+function ageColumns(from: number, to: number): string[] {
+  const out: string[] = [];
+  for (let a = from; a <= to; a += 1) {
+    const n = a >= 100 ? '100up' : String(a).padStart(3, '0');
+    out.push(`people_age_${n}_m`, `people_age_${n}_f`);
+  }
+  return out;
+}
+const UNDER_2 = ageColumns(0, 1);
+const AGE_65_PLUS = ageColumns(65, 100);
+
+/** Sum of the age columns of a record; null when the file has none of them (an older layout). */
+function ageSum(cells: Record_, columns: readonly string[], present: ReadonlySet<string>, file: string, row: number): number | null {
+  if (!columns.every((c) => present.has(c))) return null;
+  let sum = 0;
+  for (const c of columns) sum += parseCount(cells[c], c, file, row);
+  return sum;
+}
+
 function populationRows(table: Table, file: string): PopulationVillageRow[] {
+  const present = new Set(table.header);
   return readRows(table, POPULATION_FIELDS, file, (cols, cells, row, districtCode, month, village) => ({
     month,
     districtCode,
     village,
     peopleTotal: parseCount(cells[cols['peopleTotal']!], 'people_total', file, row),
+    under2: ageSum(cells, UNDER_2, present, file, row),
+    age65Plus: ageSum(cells, AGE_65_PLUS, present, file, row),
   }));
 }
 

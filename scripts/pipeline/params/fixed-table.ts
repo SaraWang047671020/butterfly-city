@@ -46,7 +46,7 @@ export const FIXED_TYPE3_IDS: readonly string[] = [
   'holdingTax.homes.New Taipei',
   'holdingTax.assessedValue.New Taipei',
   'holdingTax.frenchTaxShareOfRent',
-  'holdingTax.rentFlexibility',
+  'housing.rentFlexibility',
   'holdingTax.lag',
 ];
 
