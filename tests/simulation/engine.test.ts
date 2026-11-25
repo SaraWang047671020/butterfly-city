@@ -127,7 +127,7 @@ describe('engine errors', () => {
   });
 
   it('budget-exceeded reports the year, the Annual_Budget and the committed amount', () => {
-    const realTrack = buildRealTrack({ amount: { Taipei: 1, 'New Taipei': 1 } });
+    const realTrack = buildRealTrack({ amount: { Taipei: 1, 'New Taipei': 1 }, care: false });
     // 80 units per Taipei district in 2015Q1 is exactly the 2x city-year limit (12 x 80 = 960).
     const raised = Object.fromEntries(TAIPEI.map((c) => [c, 80]));
     const i = inputs({ realTrack, policies: withUnits(realTrack, 0, raised) });

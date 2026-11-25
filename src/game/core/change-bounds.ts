@@ -6,6 +6,7 @@ import type { MapIndicatorId } from '../../types/save.ts';
 /** Inner bounds of the 7 change classes (class 3 = about no change). */
 export const CHANGE_BOUNDS: Readonly<Record<MapIndicatorId, readonly number[]>> = {
   rentBurden: [-1, -0.3, -0.05, 0.05, 0.3, 1],
+  livingCostBurden: [-1, -0.3, -0.05, 0.05, 0.3, 1],
   priceToIncome: [-1, -0.3, -0.05, 0.05, 0.3, 1],
   commuteTime: [-3, -1, -0.1, 0.1, 1, 3],
   populationChange: [-1, -0.3, -0.05, 0.05, 0.3, 1],

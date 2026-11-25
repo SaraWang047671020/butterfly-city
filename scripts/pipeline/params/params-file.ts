@@ -69,6 +69,8 @@ const DECIMALS_BY_ID: Readonly<Record<string, number>> = {
   'sublease.lag': 0,
   'sublease.unitCost': 0,
   'holdingTax.lag': 0,
+  'childcare.lag': 0,
+  'care.lag': 0,
   'holdingTax.homes.Taipei': 0,
   'holdingTax.homes.New Taipei': 0,
   'holdingTax.assessedValue.Taipei': 0,
@@ -176,6 +178,16 @@ export function paramsStep(readCommitted: CommittedReader = fsCommittedReader): 
         track,
         (city) => districts.districts.filter((d) => d.city === city).map((d) => d.code),
         readCommitted,
+        state.residents65Plus === undefined
+          ? undefined
+          : (city, year) => {
+              const series = state.residents65Plus!;
+              const idx = ctx.quarters.indexOf(`${year}Q4` as (typeof ctx.quarters)[number]);
+              if (idx < 0) return undefined;
+              let total = 0;
+              for (const d of districts.districts) if (d.city === city) total += series[d.code]?.[idx]?.value ?? 0;
+              return total;
+            },
       );
       const exits = readExitTotals(ctx.reader, ctx.quarters);
       const anchors = migrationAnchorParams(moveOut, population, ctx.quarters, exits);

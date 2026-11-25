@@ -69,6 +69,8 @@ import { run } from '../../simulation/engine.ts';
 import { roundHalfUp } from '../../simulation/numeric.ts';
 import { scalar } from '../../simulation/params.ts';
 import { citySaving, SUBLEASE_RENT_SHARE_ID } from '../../simulation/rules/sublease.ts';
+import { childcareSaving } from '../../simulation/rules/childcare.ts';
+import { cityCareHouseholds } from '../../simulation/rules/elder-care.ts';
 import { cityLowUseHomes, HT_FRENCH_SHARE_ID, HT_LOW_TIER_SHARE_ID, revenueChange, vacancyChange } from '../../simulation/rules/holding-tax.ts';
 import { quarterAt, quarterIndex, quarterYear } from '../../simulation/quarter.ts';
 import { affordableValue, refOf } from './checks.ts';
@@ -107,6 +109,7 @@ export interface ControllerUiState {
 /** Decimals of every panel row (Requirement 6.10). Copied into each row view. */
 export const DISPLAY_DECIMALS: Readonly<Record<PanelRowId, number>> = {
   rentBurden: 1,
+  livingCostBurden: 1,
   priceToIncome: 2,
   commuteTime: 1,
   populationChange: 1,
@@ -120,6 +123,7 @@ export const DISPLAY_DECIMALS: Readonly<Record<PanelRowId, number>> = {
 /** `history.json` indicators each row is computed from (estimate flag and source names). */
 export const ESTIMATE_INPUTS: Readonly<Record<PanelRowId, readonly string[]>> = {
   rentBurden: ['rent', 'householdIncome'],
+  livingCostBurden: ['rent', 'householdIncome', 'childrenUnder2', 'residents65Plus'],
   priceToIncome: ['medianTotalPrice', 'householdIncome'],
   commuteTime: [],
   populationChange: ['population'],
@@ -142,9 +146,10 @@ interface RowSpec {
   readonly derivedBaseline: boolean;
 }
 
-/** The 9 rows in the order of Requirement 6.1. */
+/** The 9 rows in the order of Requirement 6.1, and the cost-of-living burden (more-policies) after the rent burden. */
 const ROWS: readonly RowSpec[] = [
   { id: 'rentBurden', engineId: 'rentBurden', historyId: null, unit: 'percent of household income', percentRow: true, derivedBaseline: true },
+  { id: 'livingCostBurden', engineId: 'livingCostBurden', historyId: null, unit: 'percent of household income', percentRow: true, derivedBaseline: true },
   { id: 'priceToIncome', engineId: null, historyId: null, unit: 'years of income', percentRow: false, derivedBaseline: false },
   { id: 'commuteTime', engineId: 'meanCommuteTime', historyId: null, unit: 'minutes', percentRow: false, derivedBaseline: true },
   { id: 'populationChange', engineId: 'population', historyId: null, unit: 'percent since 2015Q1', percentRow: true, derivedBaseline: false },
@@ -658,8 +663,38 @@ function fieldView(p: PanelCtx, rule: ToolRule, field: ToolField, area: AreaKey,
     ...(rule.id === 'commuterPass' && (field.id === 'mrtFareChange' || field.id === 'busFareChange')
       ? { fareEffect: fareEffect(p, field.id, real?.value ?? 0, draft?.text ?? null, player) }
       : {}),
+    ...(rule.id === 'childcare' && field.id === 'places' ? { childcareEffect: childcareEffect(p, area as CityName, real?.value ?? 0, draft?.text ?? null, player) } : {}),
+    ...(rule.id === 'elderCare' ? { careEffect: careEffect(p, field.id, area as CityName, draft?.text ?? null) } : {}),
     ...(rule.id === 'holdingTax' ? { holdingTaxEffect: holdingTaxEffect(p, field.id, area as CityName, draft?.text ?? null), tierCap } : {}),
   };
+}
+
+/** The value shown in a field: the draft when it is a number, else the player's value. */
+function shownValue(draftText: string | null, player: number | null): number | null {
+  const drafted = draftText === null || draftText.trim() === '' ? NaN : Number(draftText);
+  return Number.isFinite(drafted) ? drafted : player;
+}
+
+/** The effect line of the childcare places field WHEN more places than real are shown (approved design, section 3). */
+function childcareEffect(p: PanelCtx, city: CityName, real: number, draftText: string | null, player: number | null): FieldView['childcareEffect'] {
+  const shown = shownValue(draftText, player);
+  if (shown === null || !(shown > real)) return null;
+  const n = shown - real;
+  return { n, saving: childcareSaving(p.rctx, city, p.planning, 0, n) };
+}
+
+/** The effect line of a long-term care field (approved design, section 4): coverage and the saving of a served household. */
+function careEffect(p: PanelCtx, field: string, city: CityName, draftText: string | null): FieldView['careEffect'] {
+  const s = p.c.session;
+  const value = (f: string): number | null => playerValue(s.realTrack, s.diffs, { tool: 'elderCare', field: f, area: city }, p.planning);
+  const shown = (f: string): number | null => (f === field ? shownValue(draftText, value(f)) : value(f));
+  const places = shown('places');
+  const topUp = shown('copayTopUp');
+  const need = cityCareHouseholds(p.rctx, city, p.planning);
+  if (places === null || topUp === null || !(need > 0)) return null;
+  const share = Math.min(1, places / need) * 100;
+  const saving = scalar(s.params, 'care.privateCost') - (scalar(s.params, 'care.copayShare') - topUp / 100) * scalar(s.params, 'care.valuePerUserMonth');
+  return { share, saving };
 }
 
 /**

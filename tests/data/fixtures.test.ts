@@ -18,10 +18,10 @@ describe('fixture Data_Files', () => {
     expect(f.indicators.map((i: { id: string }) => i.id)).toContain('medianTotalPrice');
   });
   it('policy-track.json validates', () => expect(validatePolicyTrackFile(readFixture('policy-track.json'), ctx)).toEqual([]));
-  it('params.json validates with 256 ids', () => {
+  it('params.json validates with 289 ids', () => {
     const f = readFixture('params.json');
     expect(validateParamsFile(f, ctx)).toEqual([]);
-    expect(Object.keys(f.parameters)).toHaveLength(256);
+    expect(Object.keys(f.parameters)).toHaveLength(289);
   });
   it('commute-matrix.json validates', () => expect(validateCommuteMatrix(readFixture('commute-matrix.json'), ctx)).toEqual([]));
   it('events.json has at least one major event', () => {

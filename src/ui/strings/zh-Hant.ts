@@ -90,6 +90,7 @@ export const ZH: UiStrings = {
     dataPeriod: '資料期間 {period}',
     rows: {
       rentBurden: '房租負擔',
+      livingCostBurden: '生活開銷負擔',
       priceToIncome: '房價所得比',
       commuteTime: '通勤時間',
       populationChange: '2015 年第 1 季以來的人口變化',
@@ -110,6 +111,7 @@ export const ZH: UiStrings = {
     },
     mapIndicators: {
       rentBurden: '房租負擔',
+      livingCostBurden: '生活開銷負擔',
       priceToIncome: '房價所得比',
       commuteTime: '通勤時間',
       populationChange: '人口變化',
@@ -118,6 +120,9 @@ export const ZH: UiStrings = {
   },
 
   mapControls: {
+    // more-policies section 6, approved 2026-11-25.
+    livingCostNote: '房租、托育、長照、交通合計占家庭收入的比例，各區平均。',
+    livingCostLine: '生活開銷線 45%（範圍 40% 到 50%）：台灣沒有官方的界線。這條線是房租線 30% 加上中央托育政策「每個孩子的托育費控制在可支配所得 10% 到 15%」的上限，是遊戲的假設。',
     switchLabel: '地圖指標',
     legendHeading: '圖例',
     legendLabel: '圖例：{indicator}',
@@ -183,6 +188,10 @@ export const ZH: UiStrings = {
       // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
       'commuterPass.mrtFareChange': '捷運單程票價增減',
       'commuterPass.busFareChange': '公車單程票價增減',
+      'childcare.allowance': '育兒津貼（未滿 2 歲）',
+      'childcare.places': '公共托育名額',
+      'elderCare.places': '長照服務人數（居家與日照）',
+      'elderCare.copayTopUp': '市府加碼負擔比例',
       // housing-tools, approved 2026-11-25 (docs/design-proposal/housing-tools-proposal.html).
       'sublease.unitsMatched': '每季媒合戶數',
       'holdingTax.lowestRate': '最低級距稅率',
@@ -194,6 +203,9 @@ export const ZH: UiStrings = {
       rentSubsidy: '租金補貼',
       holdingTax: '囤房稅（非自住住家稅率）',
       commuterPass: '大眾運輸票價',
+      urbanRenewal: '都市更新',
+      childcare: '托育',
+      elderCare: '長期照顧',
     },
     fieldUnits: {
       units: '戶',
@@ -226,6 +238,15 @@ export const ZH: UiStrings = {
       rentSubsidy: {
         benefits: ['受補貼的租屋家戶：經過此工具顯示的延遲後，房租負擔可能下降。'],
         costs: ['沒有受補貼的租屋者：經過此工具顯示的延遲後，部分補貼可能反映在更高的房租上。'],
+      },
+      // more-policies sections 3 and 4, approved 2026-11-25.
+      childcare: {
+        benefits: ['家有未滿 2 歲幼兒的家庭：每月托育開銷變少。', '抽到公共托育的家庭：省下私立和公共托育的價差。'],
+        costs: ['市政府預算：津貼，以及每個公共托育名額的營運成本。', '沒抽到名額的家庭：仍付私立托育的價格，在候補名單上等待。'],
+      },
+      elderCare: {
+        benefits: ['家中有長輩需要照顧的家庭：照顧開銷變少。', '照顧長輩的家人：可能少花一些時間照顧（研究不多，用範圍表示）。'],
+        costs: ['市政府預算：每位使用者每月的照顧給付。', '照顧服務人力：服務人數增加，需要更多照顧服務員。'],
       },
       // more-policies section 2, approved 2026-11-25.
       commuterPass: {
@@ -360,6 +381,9 @@ export const ZH: UiStrings = {
       socialHousing: '社宅',
       rentSubsidy: '租補',
       commuterPass: '票價',
+      urbanRenewal: '都更',
+      childcare: '托育',
+      elderCare: '長照',
       // housing-tools, approved 2026-11-25.
       sublease: '包租',
       // housing-tools task 5, approved 2026-11-25.
@@ -414,6 +438,9 @@ export const ZH: UiStrings = {
       '空屋預估減少約 {low}% 到 {high}%（法國空屋稅的研究：減少 13%；台灣稅基不同，換算的假設寫在「細節與來源」），釋出的房子進入租屋市場。',
     // more-policies, approved 2026-11-25.
     fareFloor: '下限 {value}（基本票價）',
+    careNeed: '上限 {value}（需要照顧的人數）',
+    childcareEffect: '多 {n} 個名額：有幼兒的家庭每月托育開銷平均少約 NT${saving}。這個政策只改變開銷；對就業或生育的影響找不到可靠研究，所以沒有計算。',
+    careEffect: '需要照顧的家庭中，約 {share}% 拿得到長照服務；拿到的家庭每月照顧開銷平均少約 NT${saving}。',
     fareEffect: '單程票價少 {n} 元，搭乘人數約增加 {low}% 到 {high}%（臺北捷運的研究：票價彈性約 −0.05 到 −0.3）。沒買月票的通勤族每月約省 NT${saving}。',
     subleaseEffect:
       '多媒合的 {n} 戶，房租約為市價的 {low}% 到 {high}%（第 1 到 3 期是八成，第 4 期起是不超過估價的市價），平均每戶每月省約 NT${saving} 到 0。從媒合到入住的實際時間查不到，先假設 {lag} 季。',
@@ -588,6 +615,10 @@ export const ZH: UiStrings = {
     'percent change in ridership per percent change in fare': '票價每變動 1% 的運量變動（%）',
     'percent of assessed house value': '%（占房屋評定現值）',
     'TWD per ride': '元／趟',
+    'TWD per child per month': '元／人／月',
+    places: '個',
+    users: '人',
+    'percentage points of the care cost': '百分點',
     'ratio to city median of district medians': '相對全市各區中位數的中位數之比',
     'share of the 41-district total': '占 41 區合計的比例',
     'share of registered move-outs': '登記遷出的比例',

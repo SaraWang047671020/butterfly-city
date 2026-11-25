@@ -100,7 +100,12 @@ export const createLegend: ComponentFactory<MapControlsView> = (doc: Document): 
   list.className = 'map-legend__list';
   const period = doc.createElement('p');
   period.className = 'map-legend__period';
-  root.append(heading, list, period);
+  // more-policies: what the cost-of-living burden measures and its line, under the legend (approved design, section 6).
+  const note = doc.createElement('p');
+  note.className = 'map-legend__period';
+  const line = doc.createElement('p');
+  line.className = 'map-legend__period';
+  root.append(heading, list, period, note, line);
 
   function addItem(swatchClass: string, token: string, text: string): void {
     const li = doc.createElement('li');
@@ -138,6 +143,11 @@ export const createLegend: ComponentFactory<MapControlsView> = (doc: Document): 
           id === 'lowUseHousingRate' ? UI_STRINGS.range.noData : UI_STRINGS.range.noValue,
         );
       }
+      const living = id === 'livingCostBurden';
+      note.hidden = !living;
+      line.hidden = !living;
+      setText(note, living ? M.livingCostNote : '');
+      setText(line, living ? M.livingCostLine : '');
       period.hidden = periods.length === 0;
       setText(period, periods.length === 0 ? '' : fillTemplate(M.dataPeriods, { periods: periods.join(', ') }));
     },

@@ -35,6 +35,9 @@ export const FIXED_TYPE1_IDS: readonly string[] = [
   'fare.busBaseFare',
   'limit.commuterPass.mrtFareChange.min',
   'limit.commuterPass.busFareChange.min',
+  'childcare.privateFee',
+  'care.copayShare',
+  'limit.elderCare.copayTopUp.max',
 ];
 
 /** Type 3 gap ids held as fixed values. `migration.threshold`, `.share`, `.exitShare`, `ghost.shareBoth`, `socialHousing.costSchedule` and `sublease.costSchedule` are computed elsewhere. */
@@ -61,6 +64,14 @@ export const FIXED_TYPE3_IDS: readonly string[] = [
   'fare.busRidesPerQuarter.New Taipei',
   'limit.commuterPass.mrtFareChange.max',
   'limit.commuterPass.busFareChange.max',
+  'childcare.allowanceShare',
+  'childcare.publicFee',
+  'childcare.placeCost',
+  'childcare.lag',
+  'care.valuePerUserMonth',
+  'care.privateCost',
+  'care.needShare',
+  'care.lag',
 ];
 
 export type FixedType1Params = Readonly<Record<string, ScalarParameter>>;

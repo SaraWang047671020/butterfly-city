@@ -30,6 +30,8 @@ export interface BaselineOptions {
   readonly mrtEntries?: (index: number, q: number) => number | null;
   readonly socialHousingStock?: (index: number, q: number) => number | null;
   readonly lowUseHousingCount?: (index: number, q: number) => number | null;
+  readonly childrenUnder2?: (index: number, q: number) => number | null;
+  readonly residents65Plus?: (index: number, q: number) => number | null;
 }
 
 /** Quarters 2015Q1 onward, `count` of them (1 to 44). */
@@ -47,8 +49,10 @@ export function buildBaseline(options: BaselineOptions = {}): EngineBaseline {
     mrtEntries: (i: number, q: number) => (i % 5 === 0 ? 0 : 1_000_000 + i * 10_000 + q * 5_000),
     socialHousingStock: (i: number, q: number) => 500 + i * 3 + q,
     lowUseHousingCount: () => 5_000,
+    childrenUnder2: () => 1_500,
+    residents65Plus: () => 15_000,
   };
-  const ids = ['population', 'householdIncome', 'rent', 'mrtEntries', 'socialHousingStock', 'lowUseHousingCount'] as const;
+  const ids = ['population', 'householdIncome', 'rent', 'mrtEntries', 'socialHousingStock', 'lowUseHousingCount', 'childrenUnder2', 'residents65Plus'] as const;
   const indicators: Record<string, Record<DistrictCode, readonly (number | null)[]>> = {};
   for (const id of ids) {
     const fn = options[id] ?? defaults[id];
@@ -93,6 +97,8 @@ export interface RealTrackOptions {
   readonly amount?: Readonly<Record<CityName, number>>;
   /** Sublease homes matched per city and quarter. */
   readonly unitsMatched?: number;
+  /** more-policies: false sets the childcare and long-term care fields to 0 (no care spending). */
+  readonly care?: boolean;
 }
 
 export function buildRealTrack(options: RealTrackOptions = {}): PolicyTimeline {
@@ -125,6 +131,14 @@ export function buildRealTrack(options: RealTrackOptions = {}): PolicyTimeline {
       rentSubsidy: { households, amount: amountField },
       sublease: { unitsMatched },
       holdingTax: { lowestRate, highestRate },
+      childcare:
+        options.care === false
+          ? { allowance: { Taipei: 0, 'New Taipei': 0 }, places: { Taipei: 0, 'New Taipei': 0 } }
+          : { allowance: { Taipei: 2_500, 'New Taipei': 2_500 }, places: { Taipei: 2_000, 'New Taipei': 3_000 } },
+      elderCare: {
+        places: options.care === false ? { Taipei: 0, 'New Taipei': 0 } : { Taipei: 20_000, 'New Taipei': 30_000 },
+        copayTopUp: { Taipei: 0, 'New Taipei': 0 },
+      },
     };
     out.push({ quarter: quarterAt(q), tools });
   }

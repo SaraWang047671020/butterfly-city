@@ -29,6 +29,8 @@ export const SOCIAL_HOUSING_MAX = 'limit.socialHousing.unitsStarted.max';
 export const AMOUNT_MAX = 'limit.rentSubsidy.amount.max';
 export const HOUSEHOLDS_MAX = 'limit.rentSubsidy.households.max';
 export const RATE_FIELDS = ['lowestRate', 'highestRate'] as const;
+/** more-policies: residents who need care, the upper limit of the long-term care users (type 2). */
+export const CARE_MAX = 'limit.elderCare.places.max';
 const RATES_FILE = 'data/config/holding-tax-rates.csv';
 
 /** Every limit id this module builds; the engine reads them optionally (`checkLimit`). */
@@ -40,12 +42,13 @@ export function limitIds(): string[] {
   for (const field of RATE_FIELDS) {
     for (const side of ['min', 'max']) for (const city of CITY_NAMES) for (const y of YEARS) out.push(`limit.holdingTax.${field}.${side}.${city}.${y}`);
   }
+  for (const city of CITY_NAMES) for (const y of YEARS) out.push(`${CARE_MAX}.${city}.${y}`);
   return out;
 }
 
 /** Parameter_Source_Type of a limit id built here, or null for any other id. */
 export function limitSourceType(id: string): 1 | 2 | null {
-  if (id.startsWith(`${HOUSEHOLDS_MAX}.`)) return 2;
+  if (id.startsWith(`${HOUSEHOLDS_MAX}.`) || id.startsWith(`${CARE_MAX}.`)) return 2;
   if (id.startsWith(`${SOCIAL_HOUSING_MAX}.`) || id.startsWith(`${AMOUNT_MAX}.`)) return 1;
   if (id.startsWith('limit.holdingTax.')) return 1;
   return null;
@@ -105,6 +108,8 @@ export function limitParams(
   track: PolicyTrackFile,
   districtsOf: (city: CityName) => readonly string[],
   readCommitted: CommittedReader = fsCommittedReader,
+  /** more-policies: residents 65+ of a city at the end of a year (the last quarter); undefined in older fixtures. */
+  olderAt?: (city: CityName, year: number) => number | undefined,
 ): LimitParams {
   const config = JSON.parse(readCommitted(LIMITS_FILE)) as LimitsConfig;
   const supply = JSON.parse(readCommitted(SUPPLY_FILE)) as {
@@ -203,6 +208,33 @@ export function limitParams(
         const series = field === 'lowestRate' ? 'holdingTaxRateLowestTier' : 'holdingTaxRateHighestTier';
         for (const v of yearValues(track, series, [city], year)) {
           if (v < min || v > max) problems.push(`${city} ${year}: real ${field} ${v} outside ${min} to ${max}`);
+        }
+      }
+    }
+  }
+  // more-policies: long-term care users cannot exceed the residents who need care (65+ × care.needShare).
+  if (olderAt !== undefined) {
+    const fixed = JSON.parse(readCommitted('data/config/params-fixed.json')) as { parameters: Record<string, { value: number }> };
+    const need = fixed.parameters['care.needShare']?.value;
+    for (const city of CITY_NAMES) {
+      for (const year of YEARS) {
+        const older = olderAt(city, year);
+        if (older === undefined || need === undefined) {
+          problems.push(`${city} ${year}: no residents 65+ or care.needShare`);
+          continue;
+        }
+        const max = Math.ceil(older * need);
+        type2[`${CARE_MAX}.${city}.${year}`] = {
+          kind: 'scalar',
+          value: max,
+          unit: 'users',
+          status: 'gap',
+          assumption: 'Every resident who needs care could use home or day care; residents 65+ times the need share.',
+          source: { citation: 'MOI population by single year of age (residents 65+ at the end of the year) times care.needShare', url: 'https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP014' },
+          estimated: { method: `Residents aged 65+ of ${city} at the end of ${year} (${older}) times the care need share (${need}).` },
+        };
+        for (const v of yearValues(track, 'carePlaces', [city], year)) {
+          if (v > max) problems.push(`${city} ${year}: real care users ${v} above ${max}`);
         }
       }
     }

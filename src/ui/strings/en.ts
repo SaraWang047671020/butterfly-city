@@ -92,6 +92,7 @@ export const EN = {
     dataPeriod: 'Data period {period}',
     rows: {
       rentBurden: 'Rent burden',
+      livingCostBurden: 'Cost-of-living burden',
       priceToIncome: 'Price-to-income ratio',
       commuteTime: 'Commute time',
       populationChange: 'Population change since 2015Q1',
@@ -111,6 +112,7 @@ export const EN = {
       ghosts: 'ghosts',
     },
     mapIndicators: {
+      livingCostBurden: 'Cost-of-living burden',
       rentBurden: 'Rent burden',
       priceToIncome: 'Price-to-income ratio',
       commuteTime: 'Commute time',
@@ -120,6 +122,9 @@ export const EN = {
   },
 
   mapControls: {
+    // more-policies section 6, approved 2026-11-25.
+    livingCostNote: 'Rent, childcare, long-term care and transport as a share of household income, district mean.',
+    livingCostLine: 'Cost-of-living line 45 % (range 40 % to 50 %): Taiwan has no official line. It is the rent line of 30 % plus the upper end of the central childcare aim (10 % to 15 % of disposable income per child), an assumption of the game.',
     switchLabel: 'Map indicator',
     legendHeading: 'Legend',
     legendLabel: 'Legend: {indicator}',
@@ -186,6 +191,10 @@ export const EN = {
       // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
       'commuterPass.mrtFareChange': 'MRT single fare change',
       'commuterPass.busFareChange': 'Bus single fare change',
+      'childcare.allowance': 'Allowance (children under 2)',
+      'childcare.places': 'Public childcare places',
+      'elderCare.places': 'Care users (home and day care)',
+      'elderCare.copayTopUp': 'City share of the copayment',
       // housing-tools, approved 2026-11-25 (docs/design-proposal/housing-tools-proposal.html).
       'sublease.unitsMatched': 'Homes matched per quarter',
       'holdingTax.lowestRate': 'Lowest tier rate',
@@ -197,6 +206,9 @@ export const EN = {
       rentSubsidy: 'Rent subsidy',
       holdingTax: 'Holding tax (rates for homes not lived in by the owner)',
       commuterPass: 'Public transport fares',
+      urbanRenewal: 'Urban renewal',
+      childcare: 'Childcare',
+      elderCare: 'Long-term care',
     },
     fieldUnits: {
       units: 'units',
@@ -246,6 +258,24 @@ export const EN = {
         costs: [
           'Renters who are not subsidised: part of the subsidy can be passed into higher rents, after the lag shown for this tool.',
         ],
+      },
+      // more-policies sections 3 and 4, approved 2026-11-25.
+      childcare: {
+        benefits: [
+          'Households with a child under 2: lower childcare costs each month.',
+          'Households that get a public place: they save the gap between private and public fees.',
+        ],
+        costs: [
+          'City budget: the allowance and the running cost of each public place.',
+          'Households without a place: they still pay private fees while on the waiting list.',
+        ],
+      },
+      elderCare: {
+        benefits: [
+          'Households with an older member who needs care: lower care costs.',
+          'Family carers: they may spend less time caring (few studies, shown as a range).',
+        ],
+        costs: ['City budget: the monthly care payment for each user.', 'Care workforce: more users need more care workers.'],
       },
       // more-policies section 2, approved 2026-11-25.
       commuterPass: {
@@ -390,6 +420,9 @@ export const EN = {
       socialHousing: 'Housing',
       rentSubsidy: 'Rent aid',
       commuterPass: 'Fares',
+      urbanRenewal: 'Renewal',
+      childcare: 'Childcare',
+      elderCare: 'Care',
       // housing-tools, approved 2026-11-25.
       sublease: 'Sublease',
       // housing-tools task 5, approved 2026-11-25.
@@ -444,6 +477,9 @@ export const EN = {
       "Vacant homes are expected to fall by about {low} % to {high} % (French vacancy tax study: −13 %; Taiwan's tax base differs, and the conversion is stated under Details and sources); released homes join the rental market.",
     // more-policies, approved 2026-11-25.
     fareFloor: 'lower limit {value} (the base fare)',
+    careNeed: 'upper limit {value} (residents who need care)',
+    childcareEffect: '{n} more places: households with a young child spend about NT${saving} less a month on childcare on average. The tool changes costs only; no reliable study of effects on employment or births was found, so none is computed.',
+    careEffect: 'About {share} % of households that need care get a service; those that do spend about NT${saving} less a month on care on average.',
     fareEffect: '{n} TWD less per ride raises ridership by about {low} % to {high} % (Taipei MRT studies: fare elasticity about −0.05 to −0.3). Commuters without a pass save about NT${saving} a month.',
     subleaseEffect:
       'The {n} extra homes rent at {low} % to {high} % of market rent (80 % in phases 1 to 3; from phase 4, at most the appraised market rent), saving about NT${saving} to 0 per household per month. No measured time from matching to move-in; {lag} quarter is assumed.',
@@ -626,6 +662,10 @@ export const EN = {
     'percent change in ridership per percent change in fare': 'percent change in ridership per percent change in fare',
     'percent of assessed house value': 'percent of assessed house value',
     'TWD per ride': 'TWD per ride',
+    'TWD per child per month': 'TWD per child per month',
+    places: 'places',
+    users: 'users',
+    'percentage points of the care cost': 'percentage points',
     'ratio to city median of district medians': 'ratio to city median of district medians',
     'share of the 41-district total': 'share of the 41-district total',
     'share of registered move-outs': 'share of registered move-outs',

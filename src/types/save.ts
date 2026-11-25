@@ -6,7 +6,7 @@ export const SAVE_SCHEMA_VERSION = 1;
 /** Design decision G8. Provisional: the cap and its rejection message await user confirmation. */
 export const MAX_TIMELINE_ENTRIES = 500;
 
-export const MAP_INDICATOR_IDS = ['rentBurden', 'priceToIncome', 'commuteTime', 'populationChange', 'lowUseHousingRate'] as const;
+export const MAP_INDICATOR_IDS = ['rentBurden', 'livingCostBurden', 'priceToIncome', 'commuteTime', 'populationChange', 'lowUseHousingRate'] as const;
 export type MapIndicatorId = (typeof MAP_INDICATOR_IDS)[number];
 
 /** Policy_Differences of one tool field and Area, one slot per quarter 2015Q1..2025Q4. */

@@ -12,7 +12,7 @@ Claude Code implements this spec (recorded in `KIRO-LOG.md`). Requirements and d
   - [x] 2.4 Pipeline, validation, fixtures, `SOURCES.md`; full suite and backtest
 - [x] 3. Design_Proposal of the screens and the new texts (Requirement 1.1, 1.3); `product.md` text (Requirement 1.2): approved 2026-11-25, `product.md` updated
 - [x] 4. Fare_Tool (Requirement 3): `mrtFareChange`, `busFareChange` on the commuter pass rule (signed fields, own difference areas `<city>:mrt` and `<city>:bus`), revenue lost charged to the budget, MRT entries and commute cost effects; limits ± the base fares (the upper one a gap, instead of the proposal's “budget allows +∞”); menu grouped by domain; approved texts
-- [ ] 5. Childcare_Tool, Elder_Care_Tool and the Living_Cost indicator (Requirements 4, 5, 7.1)
+- [x] 5. Childcare_Tool, Elder_Care_Tool and the Living_Cost indicator (Requirements 4, 5, 7.1): rules `childcare`, `elderCare` (flow; differences `<city>:allowance|places|topUp`), indicator `livingCostBurden` (district mean of rent × renter rate, childcare, care and transport over income; tool Causes from the care deltas, the renters' share of each rent-burden delta and the commute cost offsets); care users limited by the residents who need care; dialogs, budget colours and the map indicator with its legend notes (class bounds 4 to 10 % from the real-track output)
 - [ ] 6. Renewal_Tool (Requirement 6)
 - [ ] 7. Ghosts with the Living_Cost_Line, life story (Requirements 7.2, 7.3, 8)
 - [ ] 8. Finish: neutrality review, browser checks, docs

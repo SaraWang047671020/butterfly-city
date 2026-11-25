@@ -6,6 +6,7 @@
 
 export const CLASS_INDICATOR_IDS = [
   'rentBurden',
+  'livingCostBurden',
   'priceToIncome',
   'commuteTime',
   'populationChange',
@@ -22,6 +23,8 @@ export interface IndicatorClassSpec {
 
 export const INDICATOR_CLASSES: Readonly<Record<ClassIndicatorId, IndicatorClassSpec>> = {
   rentBurden: { unit: '%', decimals: 0, scale: 'sequential', bounds: [10, 15, 20, 25, 30, 35] },
+  // more-policies (2026-11-25): bounds from the Engine output of the real track (district means 3.4 % to 12.0 %, 2015-2025).
+  livingCostBurden: { unit: '%', decimals: 0, scale: 'sequential', bounds: [4, 5, 6, 7, 8, 10] },
   priceToIncome: { unit: 'years', decimals: 0, scale: 'sequential', bounds: [4, 7, 9, 11, 13, 16] },
   commuteTime: { unit: 'min', decimals: 0, scale: 'sequential', bounds: [35, 45, 60, 80, 100, 130] },
   populationChange: { unit: '%', decimals: 0, scale: 'diverging', bounds: [-10, -5, -1, 1, 5, 10] },

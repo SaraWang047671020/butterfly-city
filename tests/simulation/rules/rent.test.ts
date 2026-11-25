@@ -56,12 +56,14 @@ describe('rent rule', () => {
       'rentSubsidy',
       'sublease',
       'holdingTax',
+      'childcare',
+      'elderCare',
       'evt.rate',
       'migration',
       'bound',
     ]);
     expect(breakdown.causes[1]?.contribution).toBe(-4);
-    expect(breakdown.causes[6]?.contribution).toBe(-1);
+    expect(breakdown.causes[8]?.contribution).toBe(-1);
   });
 
   it('declares kind non-negative and stage pre-migration', () => {

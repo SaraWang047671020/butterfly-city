@@ -171,6 +171,36 @@
                      "kind":  "real-track"
                  },
                  {
+                     "quarter":  "2018Q3",
+                     "tool":  "childcare",
+                     "field":  "allowance",
+                     "area":  "Taipei",
+                     "kind":  "value",
+                     "value":  2400
+                 },
+                 {
+                     "quarter":  "2018Q3",
+                     "tool":  "elderCare",
+                     "field":  "places",
+                     "area":  "Taipei",
+                     "kind":  "value",
+                     "value":  8000
+                 },
+                 {
+                     "quarter":  "2018Q4",
+                     "tool":  "childcare",
+                     "field":  "allowance",
+                     "area":  "Taipei",
+                     "kind":  "real-track"
+                 },
+                 {
+                     "quarter":  "2018Q4",
+                     "tool":  "elderCare",
+                     "field":  "places",
+                     "area":  "Taipei",
+                     "kind":  "real-track"
+                 },
+                 {
                      "quarter":  "2019Q1",
                      "tool":  "commuterPass",
                      "field":  "subsidy",
@@ -365,6 +395,36 @@
                      "quarter":  "2018Q2",
                      "tool":  "holdingTax",
                      "field":  "lowestRate",
+                     "area":  "Taipei",
+                     "kind":  "real-track"
+                 },
+                 {
+                     "quarter":  "2018Q3",
+                     "tool":  "childcare",
+                     "field":  "allowance",
+                     "area":  "Taipei",
+                     "kind":  "value",
+                     "value":  2400
+                 },
+                 {
+                     "quarter":  "2018Q3",
+                     "tool":  "elderCare",
+                     "field":  "places",
+                     "area":  "Taipei",
+                     "kind":  "value",
+                     "value":  8000
+                 },
+                 {
+                     "quarter":  "2018Q4",
+                     "tool":  "childcare",
+                     "field":  "allowance",
+                     "area":  "Taipei",
+                     "kind":  "real-track"
+                 },
+                 {
+                     "quarter":  "2018Q4",
+                     "tool":  "elderCare",
+                     "field":  "places",
                      "area":  "Taipei",
                      "kind":  "real-track"
                  },

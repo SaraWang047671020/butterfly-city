@@ -38,6 +38,7 @@ export interface SimulatedValueView {
 
 export type PanelRowId =
   | 'rentBurden'
+  | 'livingCostBurden'
   | 'priceToIncome'
   | 'commuteTime'
   | 'populationChange'
@@ -180,6 +181,10 @@ export interface FieldView {
    * Fare fields only (more-policies Requirement 3): for a fare cut shown in the field, the ridership rise in percent at
    * the two ends of the elasticity range and the monthly saving of a commuter without a pass, TWD.
    */
+  /** Childcare places (more-policies Requirement 4): extra places shown and the mean monthly saving of a child household. */
+  readonly childcareEffect?: { readonly n: number; readonly saving: number } | null;
+  /** Long-term care fields (Requirement 5): the share of need households served and the saving of a served household. */
+  readonly careEffect?: { readonly share: number; readonly saving: number } | null;
   readonly fareEffect?: { readonly cut: number; readonly low: number; readonly high: number; readonly saving: number } | null;
   readonly subleaseEffect?: {
     readonly saving: number;

@@ -48,6 +48,10 @@
   --color-budget-commuter-pass: #4dbb8c;
   --color-budget-sublease: #b5d866;
   --color-budget-holding-tax: #f1d35a;
+  /* more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html). */
+  --color-budget-urban-renewal: #8f7bd6;
+  --color-budget-childcare: #e38fb4;
+  --color-budget-elder-care: #e0925a;
   --color-budget-hatch: rgba(6, 18, 31, 0.3);
   --color-budget-unused-hatch: rgba(113, 131, 168, 0.18);
 

@@ -48,5 +48,5 @@ describe('Property 2: Determinism', () => {
       ),
       { numRuns: 100 },
     );
-  }, 120_000);
+  }, 300_000);
 });

@@ -1,6 +1,210 @@
 {
   "schemaVersion": 1,
   "parameters": {
+    "care.copayShare": {
+      "kind": "scalar",
+      "value": 0.16,
+      "unit": "share of the care cost paid by a general household",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "care.lag": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "quarters",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "care.needShare": {
+      "kind": "scalar",
+      "value": 0.19,
+      "unit": "share of residents aged 65+ who need care",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0.12,
+        "high": 0.19,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "care.privateCost": {
+      "kind": "scalar",
+      "value": 25000,
+      "unit": "TWD per month",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 15000,
+        "high": 35000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "care.valuePerUserMonth": {
+      "kind": "scalar",
+      "value": 12000,
+      "unit": "TWD of care paid per user per month",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 8000,
+        "high": 18000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "childcare.allowanceShare": {
+      "kind": "scalar",
+      "value": 0.7,
+      "unit": "share of children under 2 who receive the allowance",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0.5,
+        "high": 0.9,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "childcare.lag": {
+      "kind": "scalar",
+      "value": 1,
+      "unit": "quarters",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "childcare.placeCost": {
+      "kind": "scalar",
+      "value": 15000,
+      "unit": "TWD per place per month",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 10000,
+        "high": 22000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "childcare.privateFee": {
+      "kind": "scalar",
+      "value": 22000,
+      "unit": "TWD per child per month",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "childcare.publicFee": {
+      "kind": "scalar",
+      "value": 9500,
+      "unit": "TWD per child per month",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 6000,
+        "high": 13000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
     "commute.jobShare.63000010": {
       "kind": "scalar",
       "value": 0.024390243902439025,
@@ -1078,6 +1282,324 @@
         "url": "https://example.org/fixture"
       },
       "status": "verified"
+    },
+    "limit.elderCare.copayTopUp.max": {
+      "kind": "scalar",
+      "value": 16,
+      "unit": "percentage points of the care cost",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "limit.elderCare.places.max.New Taipei.2015": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2016": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2017": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2018": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2019": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2020": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2021": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2022": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2023": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2024": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.New Taipei.2025": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2015": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2016": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2017": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2018": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2019": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2020": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2021": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2022": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2023": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2024": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
+    },
+    "limit.elderCare.places.max.Taipei.2025": {
+      "kind": "scalar",
+      "value": 1000000000,
+      "unit": "users",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption."
     },
     "limit.holdingTax.highestRate.max.New Taipei.2015": {
       "kind": "scalar",

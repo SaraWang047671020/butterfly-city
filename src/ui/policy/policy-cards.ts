@@ -31,9 +31,9 @@ const C = UI_STRINGS.policyCards;
 const D = UI_STRINGS.policyDialog;
 
 /** Decorative tool icons (hidden from assistive technology; the tool name is the accessible name). */
-const ICONS: Readonly<Record<string, string>> = { socialHousing: '⌂', rentSubsidy: '$', commuterPass: '⇆', sublease: '⇄', holdingTax: '%' };
+const ICONS: Readonly<Record<string, string>> = { socialHousing: '⌂', rentSubsidy: '$', commuterPass: '⇆', sublease: '⇄', holdingTax: '%', childcare: '◍', elderCare: '✚', urbanRenewal: '▦' };
 /** Tools added by the housing-tools spec, marked New on their card (approved design, section 2). */
-const NEW_TOOLS: ReadonlySet<string> = new Set(['sublease', 'holdingTax']);
+const NEW_TOOLS: ReadonlySet<string> = new Set(['sublease', 'holdingTax', 'childcare', 'elderCare', 'urbanRenewal']);
 
 export interface PolicyCardsProps {
   readonly policy: PolicyPanelView;
@@ -250,8 +250,9 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     // Tax rates read with one decimal (1.5 %), as in the approved design; other fields as before.
     const amount = (x: number): string => (statutory ? formatNumber(x, 1) : formatAmount(x));
     setText(parts.lower, fillTemplate(statutory ? D.statutoryLower : fare ? D.fareFloor : D.lowerEnd, { value: amount(f.limits.lower) }));
+    const careLimit = f.tool === 'elderCare' && f.field === 'places' && Number.isFinite(f.limits.upper);
     const upperTpl =
-      f.tierCap !== undefined && f.tierCap !== null ? D.tierOrder : statutory ? D.statutoryUpper : Number.isFinite(f.limits.upper) ? D.upperEnd : D.budgetEnd;
+      careLimit ? D.careNeed : f.tierCap !== undefined && f.tierCap !== null ? D.tierOrder : statutory ? D.statutoryUpper : Number.isFinite(f.limits.upper) ? D.upperEnd : D.budgetEnd;
     setText(parts.upper, fillTemplate(upperTpl, { value: amount(f.sliderUpper) }));
     parts.real.hidden = f.real === null;
     setText(parts.real, f.real === null ? '' : fillTemplate(D.realMark, { value: amount(f.real.value) }));
@@ -279,7 +280,7 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     }
     // No effect line for a value that is rejected (it will not be applied).
     const draftRejected = f.draft !== null && !['ok', 'unchanged', 'pending-range'].includes(f.draft.check.status);
-    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f) ?? fareEffectText(f));
+    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f) ?? fareEffectText(f) ?? childcareEffectText(f) ?? careEffectText(f));
     setText(parts.effect, eff ?? '');
     parts.effect.hidden = eff === null;
     const msg = f.draft === null ? null : (overText(f, props.policy) ?? checkMessage(f.draft.check, name));
@@ -496,6 +497,20 @@ function subleaseEffectText(f: FieldView): string | null {
     saving: formatAmount(Math.round(e.saving)),
     lag: formatAmount(e.lag),
   });
+}
+
+/** The effect line of the childcare places field (approved design, section 3). */
+function childcareEffectText(f: FieldView): string | null {
+  const e = f.childcareEffect;
+  if (e === undefined || e === null) return null;
+  return fillTemplate(D.childcareEffect, { n: formatAmount(e.n), saving: formatAmount(Math.round(e.saving)) });
+}
+
+/** The effect line of a long-term care field (approved design, section 4). */
+function careEffectText(f: FieldView): string | null {
+  const e = f.careEffect;
+  if (e === undefined || e === null) return null;
+  return fillTemplate(D.careEffect, { share: formatNumber(e.share, 0), saving: formatAmount(Math.round(e.saving)) });
 }
 
 /** The effect line of a fare field WHEN the fare shown is cut (approved design, section 2). */

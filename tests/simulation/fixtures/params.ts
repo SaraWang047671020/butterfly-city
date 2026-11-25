@@ -125,6 +125,17 @@ function buildEntries(): Record<string, ParameterEntry> {
   p['sublease.costSchedule'] = schedule([0, 1, 2, 3], [0.25, 0.25, 0.25, 0.25]);
   p['holdingTax.lag'] = scalar(1, { unit: 'quarters' });
   p['fare.mrtElasticity'] = scalar(-0.14, { unit: 'elasticity' });
+  p['childcare.lag'] = scalar(1, { unit: 'quarters' });
+  p['childcare.allowanceShare'] = scalar(0.7, { unit: 'share' });
+  p['childcare.privateFee'] = scalar(22_000, { unit: 'TWD per month' });
+  p['childcare.publicFee'] = scalar(9_500, { unit: 'TWD per month' });
+  p['childcare.placeCost'] = scalar(15_000, { unit: 'TWD per month' });
+  p['care.lag'] = scalar(1, { unit: 'quarters' });
+  p['care.valuePerUserMonth'] = scalar(12_000, { unit: 'TWD per month' });
+  p['care.copayShare'] = scalar(0.16, { unit: 'share' });
+  p['care.privateCost'] = scalar(25_000, { unit: 'TWD per month' });
+  p['care.needShare'] = scalar(0.19, { unit: 'share' });
+  p['limit.elderCare.copayTopUp.max'] = scalar(16, { unit: 'percentage points' });
   p['fare.busElasticity'] = scalar(-0.14, { unit: 'elasticity' });
   p['fare.mrtMeanFare'] = scalar(26, { unit: 'TWD per ride' });
   p['fare.busBaseFare'] = scalar(15, { unit: 'TWD per ride' });
@@ -211,7 +222,7 @@ function buildEntries(): Record<string, ParameterEntry> {
   }
 
   // Budget ceilings: present for every tool and year, far above any fixture spending.
-  for (const tool of ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax']) {
+  for (const tool of ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax', 'childcare', 'elderCare']) {
     for (let year = 2015; year <= 2025; year++) {
       p[`budget.ceiling.${tool}.${year}`] = scalar(1_000_000_000_000_000, { unit: 'TWD' });
     }

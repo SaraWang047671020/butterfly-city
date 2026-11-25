@@ -1097,6 +1097,19 @@
       "estimated": {
         "method": "Assumed 0.5. Data that would replace it: MRT entries and bus rides of the same year per city."
       }
+    },
+    "limit.elderCare.copayTopUp.max": {
+      "kind": "scalar",
+      "value": 16,
+      "unit": "percentage points of the care cost",
+      "status": "secondary",
+      "source": {
+        "citation": "MOHW long-term care payment rules: copayment 16 % for general households (5 % lower-income, 0 low-income)",
+        "url": "https://www.mohw.gov.tw/dl-88623-e3a489e8-8af3-4f43-9c40-06d45ee19385.html"
+      },
+      "estimated": {
+        "method": "The city cannot pay more than the whole central copayment of a general household (16 %), which would make the service free."
+      }
     }
   }
 }

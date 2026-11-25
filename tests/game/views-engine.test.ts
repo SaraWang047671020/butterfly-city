@@ -31,6 +31,7 @@ const UI: ControllerUiState = {
 
 const ENGINE_ID: Partial<Record<PanelRowId, string>> = {
   rentBurden: 'rentBurden',
+  livingCostBurden: 'livingCostBurden',
   commuteTime: 'meanCommuteTime',
   populationChange: 'population',
   rent: 'rent',
