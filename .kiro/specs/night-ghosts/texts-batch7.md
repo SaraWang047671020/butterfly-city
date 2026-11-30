@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 7 (draft, 2026-11-30): Scene_Database records, Kind C part 2 (1.10 to 1.21)
+# night-ghosts texts, batch 7 (2026-11-30): Scene_Database records, Kind C part 2 (1.10 to 1.21)
 
-Drafted by Claude Code for task 6.4 after batch 6 was approved (「第六批核准」). Facts and sources from `data/research/night-ghosts-scenes-political-2026-11-24.md` (accessed 2026-11-24); the 促轉會 gazette is 促轉會公告 111年2月9日 促轉二字第1115200018號, 行政院公報 第028卷第027期, https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg028027/ch01/type3/gov01/num1/Eg.pdf ("gazette p.X"). 1.18 is a Memorial_Point (batch 3) and comes in batch 9. Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 after batch 6 was approved (「第六批核准」). Facts and sources from `data/research/night-ghosts-scenes-political-2026-11-24.md` (accessed 2026-11-24); the 促轉會 gazette is 促轉會公告 111年2月9日 促轉二字第1115200018號, 行政院公報 第028卷第027期, https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg028027/ch01/type3/gov01/num1/Eg.pdf ("gazette p.X"). 1.18 is a Memorial_Point (batch 3) and comes in batch 9. Approved by the user on 2026-11-30 (「第七批核准，保留人影」): 馬場町 and 六張犁 keep the fading figure.
 
 Same form as batch 6: night sign (a description, no words of any person), Investigation steps, Heritage_Plan text.
 
