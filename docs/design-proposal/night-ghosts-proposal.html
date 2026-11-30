@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ghosts Proposal</title>
+<style>
+  :root {
+    --bg: #0a1020; --panel: #111a2e; --raised: #1a2540; --line: #7183a8; --line-subtle: #2c3a5c;
+    --text: #eaf0fb; --text2: #b4c0d9; --muted: #98a6c4; --accent: #55c1ff; --accent-ink: #06121f;
+    --focus: #ffd23f; --ok: #62e0a0; --warn: #ffb454; --risk-text: #ffa3aa; --risk-bg: #3b0f1a; --risk-line: #ff7b86;
+    --ghost: #cfd8ff; --mission-ghost: #ffb347; --memory: #e8dcc0; --invented: #c9a7ff;
+    --glass: rgba(17, 26, 46, 0.95);
+    --font: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html[data-lang="zh"] .en, html[data-lang="en"] .zh { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 6px; border-top: 1px solid var(--line-subtle); padding-top: 24px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: var(--accent); }
+  p, li { color: var(--text2); }
+  .lead { font-size: 17px; color: var(--text); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--raised); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 12px 0; color: var(--text); }
+  .note.warn { border-left-color: var(--warn); }
+  code { font-size: 13px; color: var(--text); background: var(--raised); padding: 1px 5px; border-radius: 4px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line-subtle); flex-wrap: wrap; }
+  .toolbar button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* frames */
+  .fit { position: relative; width: 100%; max-width: 1088px; aspect-ratio: 1280 / 800; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 10px; }
+  .screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; background: #0a1020 url("life-story/city-1280.png") center / cover no-repeat; font-size: 14px; }
+  .phone { position: relative; width: 360px; height: 740px; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 18px; background: #0a1020 url("life-story/city-360.png") center / cover no-repeat; font-size: 14px; flex: 0 0 auto; }
+  .dim::before, .night::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .dim::before { background: rgba(5, 8, 18, 0.62); }
+  .night::before { background: linear-gradient(rgba(6, 10, 34, .78), rgba(4, 6, 22, .86)); }
+  .day::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 236, 190, .10), rgba(255, 255, 255, 0)); }
+  .cap { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+  /* game blocks */
+  .block { position: absolute; background: var(--panel); border: 1px solid rgba(113, 131, 168, .45); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .turn { left: 320px; top: 12px; width: 640px; padding: 10px 14px 12px; }
+  .turn .q { display: flex; align-items: center; gap: 12px; }
+  .turn .qt { font-size: 19px; font-weight: 700; }
+  .turn .tn { font-size: 13px; color: var(--muted); }
+  .phase { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
+  .phase.d { background: #ffe5a3; color: #2b1d00; } .phase.n { background: #2b3566; color: #dfe6ff; border: 1px solid #5b6bb0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 15px var(--font); white-space: nowrap; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .btn.focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .menu-btn { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; }
+  .chip-left { position: absolute; left: 12px; top: 12px; width: 300px; height: 52px; padding: 6px 12px; font-size: 13px; }
+
+  /* Day_Timer */
+  .timer { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text2); }
+  .timer .t { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; min-width: 72px; }
+  .tbar { flex: 1; height: 8px; border-radius: 4px; background: var(--line-subtle); overflow: hidden; }
+  .tbar i { display: block; height: 100%; background: #ffd27a; }
+  .open-list { margin-top: 8px; border-top: 1px solid var(--line-subtle); padding-top: 6px; font-size: 13px; }
+  .open-list .h { font-size: 12px; color: var(--muted); }
+  .open-list .m { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; color: var(--text2); }
+  .open-list .m b { color: var(--text); font-weight: 600; }
+  .pill { font-size: 11px; border-radius: 999px; padding: 0 8px; border: 1px solid var(--line); color: var(--text2); white-space: nowrap; }
+  .pill.easy { border-color: var(--ok); color: var(--ok); } .pill.hard { border-color: var(--warn); color: var(--warn); }
+  .pill.inv { border-color: var(--invented); color: var(--invented); } .pill.fact { border-color: var(--memory); color: var(--memory); }
+
+  /* dialogs */
+  .dlg { position: absolute; background: var(--glass); border: 1px solid rgba(113, 131, 168, 0.45); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; }
+  .dlg .hd { padding: 18px 22px 6px; position: relative; }
+  .dlg .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .dlg .title { font-size: 22px; font-weight: 700; margin: 2px 0 0; line-height: 1.25; }
+  .dlg .x { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); }
+  .dlg .bd { padding: 6px 22px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  .dlg .ft { margin-top: auto; padding: 12px 22px; border-top: 1px solid var(--line-subtle); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .offer { border: 1px solid var(--line-subtle); border-radius: 12px; padding: 10px 14px; background: rgba(26,37,64,.6); display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
+  .offer.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .offer .who { font-size: 12px; color: var(--muted); }
+  .offer .tt { font-weight: 700; font-size: 15px; color: var(--text); }
+  .offer .ln { font-size: 13px; color: var(--text2); }
+  .offer .meta { font-size: 12px; color: var(--muted); }
+  .face { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--raised); border: 1px solid var(--line-subtle); }
+  .sm { font-size: 12px; color: var(--muted); }
+  .say { background: var(--raised); border-radius: 10px; padding: 10px 72px 10px 14px; color: var(--text); position: relative; }
+  .say .lb { position: absolute; top: 8px; right: 10px; }
+  .fact { border-left: 3px solid var(--memory); padding: 6px 12px; background: rgba(232,220,192,.06); border-radius: 6px; color: var(--text); font-size: 14px; }
+  .src { font-size: 12px; color: var(--muted); }
+  .steps { display: flex; gap: 6px; }
+  .steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--line-subtle); }
+  .steps span.on { background: var(--memory); }
+  .item { display: grid; grid-template-columns: 96px 1fr; gap: 12px; border: 1px solid var(--line-subtle); border-radius: 10px; padding: 8px; }
+  .item .ph { height: 72px; border-radius: 6px; background: repeating-linear-gradient(45deg, #3a3426 0 6px, #4a4231 6px 12px); display: grid; place-items: center; font-size: 11px; color: var(--memory); text-align: center; }
+  .item .lk { height: 72px; border-radius: 6px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 11px; color: var(--muted); text-align: center; padding: 4px; }
+  .bud { font-size: 13px; color: var(--text2); background: rgba(85,193,255,.08); border: 1px solid rgba(85,193,255,.35); border-radius: 8px; padding: 6px 10px; }
+
+  /* night figures */
+  .mg { position: absolute; width: 26px; height: 44px; }
+  .mg::before { content: ""; position: absolute; left: 5px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--mission-ghost); box-shadow: 0 0 18px 6px rgba(255,179,71,.55); }
+  .mg::after { content: ""; position: absolute; left: 3px; top: 16px; width: 20px; height: 26px; border-radius: 10px 10px 4px 4px; background: rgba(255,214,160,.75); }
+  .model { position: absolute; width: 22px; height: 30px; border-radius: 11px 11px 6px 6px; background: rgba(207,216,255,.55); box-shadow: 0 0 10px rgba(207,216,255,.5); }
+  .fog { position: absolute; border-radius: 50%; background: radial-gradient(rgba(130,140,190,.45), rgba(130,140,190,0) 70%); }
+  .fade { position: absolute; width: 22px; height: 40px; border-radius: 11px; background: linear-gradient(rgba(232,220,192,.55), rgba(232,220,192,0)); }
+  .pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--memory); background: rgba(232,220,192,.2); }
+  .lamp { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fff1c4; box-shadow: 0 0 16px 6px rgba(255,241,196,.6); }
+  .tag { position: absolute; font-size: 12px; background: rgba(10,16,32,.85); border: 1px solid var(--line-subtle); border-radius: 6px; padding: 2px 8px; color: var(--text); white-space: nowrap; }
+  .legend { position: absolute; left: 12px; bottom: 12px; width: 360px; padding: 10px 14px; font-size: 12px; color: var(--text2); }
+  .legend .r { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; }
+  .legend .s { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; margin-top: 3px; }
+
+  /* narrow */
+  .ph-top { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; align-items: center; }
+  .ph-chip { flex: 1; padding: 6px 10px; font-size: 12px; position: static; }
+  .ph-menu { position: static; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; }
+  .ph-bottom { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 12px; }
+  .sheet { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; background: var(--glass); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .sheet h4 { margin: 0; font-size: 17px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text2); }
+  .tabs span.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .arow { border-bottom: 1px solid var(--line-subtle); padding: 8px 0; font-size: 13px; color: var(--text2); }
+  .arow b { color: var(--text); }
+  table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line-subtle); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text2); }
+  table.t th { color: var(--text); }
+  table.t td:first-child { white-space: nowrap; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="toolbar" role="toolbar" aria-label="Language">
+    <button type="button" data-set="zh" aria-pressed="true">繁體中文</button>
+    <button type="button" data-set="en" aria-pressed="false">English</button>
+    <span class="muted"><span class="zh">設計稿：night-ghosts Requirement 1.1 · 2026-11-30</span><span class="en">Design proposal: night-ghosts Requirement 1.1 · 2026-11-30</span></span>
+  </div>
+
+  <h1 class="zh">白天與夜晚、任務與夜晚的鬼：設計稿</h1>
+  <h1 class="en">Day and night, Missions and the ghosts of the night: design proposal</h1>
+  <p class="lead zh">每一季分成白天和夜晚。白天照常下決策，多了一條計時條和「今天的請求」；按「下一季」或時間到之後進入夜晚：先看這一季的變化和任務結果，再到夜晚的街上走走，遇見鬼、調查歷史現場，最後按「開始白天」。</p>
+  <p class="lead en">Each quarter has a day and a night. By day the player decides as now, with a timer bar and "Today's requests"; after Next quarter, or when the time is up, the night begins: first what changed and the Mission results, then a walk through the night streets to meet ghosts and investigate places of history, and finally "Start the day".</p>
+  <p class="note"><span class="zh">背景是目前遊戲的畫面；夜晚的顏色、幽靈和霧是示意，做畫面時用 3D 城市實作。任務、台詞和場景的文字都是已核准的版本（第一到第九批），數字是示意。新的介面文字列在第 11 節，請一併核准。</span><span class="en">Backgrounds are screenshots of the game today; the night colours, ghosts and fog are sketches and will be built in the 3D city. Mission, line and scene texts are the approved ones (batches 1 to 9); numbers are illustrative. The new interface texts are listed in section 11 for approval with this proposal.</span></p>
+
+  <!-- 1 -->
+  <h2><span class="zh">1. 白天：計時條和進行中的任務</span><span class="en">1. Day: the Day_Timer and the open Missions</span></h2>
+  <p class="zh">季度列多一個「白天」標籤和計時條（剩下的時間用文字和數字都寫出來）；下面列出進行中的任務（最多 2 個），每個寫現在的值和剩下幾季。打開任何視窗時計時會停。剩 1 分鐘和 30 秒時，螢幕報讀器會念一次，不會每秒念。減少動態時，計時條不動畫，只更新數字。</p>
+  <p class="en">The quarter bar gains a "Day" badge and the timer bar (time left in words and numbers); below it, the open Missions (at most 2), each with its value now and the quarters left. Any dialog stops the timer. At 1 minute and at 30 seconds a screen reader hears it once, never every second. With reduced motion the bar does not animate; only the number changes.</p>
+  <div class="fit"><div class="screen day" data-scale>
+    <div class="block chip-left">Kai · 13.5% · 52′</div>
+    <div class="block turn">
+      <div class="q"><span class="phase d"><span class="zh">白天</span><span class="en">Day</span></span><span class="qt"><span class="zh">2018 年第 2 季</span><span class="en">2018 Q2</span></span><span class="tn"><span class="zh">第 14 / 44 回合</span><span class="en">Turn 14 / 44</span></span><span style="margin-left:auto" class="btn primary small"><span class="zh">下一季</span><span class="en">Next quarter</span></span></div>
+      <div class="timer" role="timer"><span class="t"><span class="zh">剩 3:42</span><span class="en">3:42 left</span></span><div class="tbar"><i style="width:74%"></i></div><span class="btn small"><span class="zh">暫停</span><span class="en">Pause</span></span><span class="btn small"><span class="zh">多 2 分鐘</span><span class="en">+2 minutes</span></span></div>
+      <div class="open-list">
+        <div class="h"><span class="zh">進行中的任務（最多 2 個）</span><span class="en">Open missions (at most 2)</span></div>
+        <div class="m"><span class="pill hard"><span class="zh">較難</span><span class="en">Harder</span></span><b><span class="zh">萬華區：房租負擔比真實歷史低 0.06 個百分點</span><span class="en">Wanhua: rent burden 0.06 points below real history</span></b><span><span class="zh">現在比真實歷史低 0.02 個百分點・還有 5 季</span><span class="en">Now 0.02 points below real history · 5 quarters left</span></span></div>
+        <div class="m"><span class="pill easy"><span class="zh">較容易</span><span class="en">Easier</span></span><b><span class="zh">新北市：捷運進站人次比真實歷史多 0.4%</span><span class="en">New Taipei: MRT entries 0.4 % above real history</span></b><span><span class="zh">和真實歷史相同・還有 3 季</span><span class="en">The same as real history · 3 quarters left</span></span></div>
+      </div>
+    </div>
+    <div class="block menu-btn">☰</div>
+  </div></div>
+  <p class="cap"><span class="zh">1280 px。進行中的任務可以點開，看任務說明和「在這裡會影響這個結果的政策」。</span><span class="en">1280 px. An open Mission opens its details and "Policies that move this result here".</span></p>
+  <div class="row" style="margin-top:16px">
+    <div class="phone day">
+      <div class="ph-top"><div class="block ph-chip">Kai · 13.5% · 52′</div><div class="block ph-menu">☰</div></div>
+      <div class="block ph-bottom">
+        <div style="display:flex;align-items:center;gap:8px"><span class="phase d"><span class="zh">白天</span><span class="en">Day</span></span><b><span class="zh">2018 年第 2 季</span><span class="en">2018 Q2</span></b><span class="btn primary small" style="margin-left:auto"><span class="zh">下一季</span><span class="en">Next quarter</span></span></div>
+        <div class="timer"><span class="t"><span class="zh">剩 3:42</span><span class="en">3:42 left</span></span><div class="tbar"><i style="width:74%"></i></div><span class="btn small">⏸</span></div>
+        <div class="open-list"><div class="h"><span class="zh">進行中的任務：2 個</span><span class="en">Open missions: 2</span></div>
+          <div class="m" style="font-size:12px"><b><span class="zh">萬華區：房租負擔低 0.06 個百分點</span><span class="en">Wanhua: rent burden 0.06 points lower</span></b></div>
+          <div class="m" style="font-size:12px"><b><span class="zh">新北市：捷運人次多 0.4%</span><span class="en">New Taipei: MRT entries +0.4 %</span></b></div>
+        </div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p class="zh">360 px：季度、計時條和任務放在下方的區塊；任務標題縮短，點開才看到完整的標題和目前的值。暫停用圖示加無障礙標籤「暫停」。</p>
+      <p class="en">360 px: the quarter, the timer and the Missions sit in the bottom block; Mission titles are short and open to the full title and value. Pause is an icon with the accessible name "Pause".</p>
+      <p class="zh">設定在「存檔與設定」：白天的長度 3、5、8 分鐘，或「不計時」；這個選擇存在瀏覽器裡。新遊戲預設 5 分鐘。</p>
+      <p class="en">Settings in "Save and settings": the length of the day, 3, 5 or 8 minutes, or "No timer"; the choice is kept in the browser. A new game starts at 5 minutes.</p>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <h2><span class="zh">2. 今天的請求</span><span class="en">2. Today's requests</span></h2>
+  <p class="zh">白天一開始，進行中的任務少於 2 個時，會跳出「今天的請求」：3 個任務，每個寫是誰提出（綜合居民、A 類或 B 類的鬼，台詞標「虛構」）、任務標題、期限、難度，以及「在這裡會影響這個結果的政策」（只列名稱，不說怎麼設定）。可以接一個，或「今天不接」。打開時計時暫停。前一晚有任務沒達成時，視窗頂端說明今天白天少了多少秒。</p>
+  <p class="en">At the start of a day, when fewer than 2 Missions are open, "Today's requests" opens: 3 Missions, each with who asks (composite residents, a Kind A or B ghost; lines labelled "invented"), the title, the Deadline, the difficulty and "Policies that move this result here" (names only, never a setting). The player accepts one or chooses "Not today". The timer stops while it is open. When a Mission was not met last night, the top of the dialog says how many seconds shorter the day is.</p>
+  <div class="fit"><div class="screen dim" data-scale>
+    <div class="dlg" style="left:190px; top:24px; width:900px; height:752px">
+      <div class="hd"><div class="eyebrow"><span class="zh">2018 年第 3 季・白天</span><span class="en">2018 Q3 · Day</span></div><div class="title"><span class="zh">今天的請求</span><span class="en">Today's requests</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="note warn" style="margin:0"><span class="zh">昨晚有 1 個任務沒有達成，今天的白天少了 30 秒。</span><span class="en">1 mission was not met last night, so today is 30 seconds shorter.</span></div>
+        <div class="offer sel">
+          <div class="face">🏮</div>
+          <div><div class="who"><span class="zh">辛亥隧道・招計程車的乘客</span><span class="en">Xinhai Tunnel · the passenger who hails a taxi</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
+            <div class="ln"><span class="zh">「我想看到更多人搭車回家：臺北市：捷運進站人次比真實歷史多 0.4%，在 2019 年第 2 季前。」</span><span class="en">"I'd like to see more people riding home: Taipei: MRT entries 0.4 % above real history, by 2019 Q2."</span></div>
+            <div class="tt"><span class="zh">臺北市：捷運進站人次比真實歷史多 0.4%</span><span class="en">Taipei: MRT entries 0.4 % above real history</span></div>
+            <div class="meta"><span class="zh">期限：2019 年第 2 季（4 季內）・在這裡會影響這個結果的政策：大眾運輸票價。要用哪些、調多少，由你決定。</span><span class="en">Deadline: 2019 Q2 (within 4 quarters) · Policies that move this result here: public transport fares. Which to use, and how much, is up to you.</span></div></div>
+          <span class="pill easy"><span class="zh">較容易</span><span class="en">Easier</span></span>
+        </div>
+        <div class="offer">
+          <div class="face">👻</div>
+          <div><div class="who"><span class="zh">中正區的居民（綜合）</span><span class="en">Residents of Zhongzheng (composite)</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
+            <div class="tt"><span class="zh">中正區：生活開銷負擔比真實歷史低 0.03 個百分點</span><span class="en">Zhongzheng: cost-of-living burden 0.03 points below real history</span></div>
+            <div class="meta"><span class="zh">期限：2019 年第 2 季（4 季內）・政策：長期照顧、托育、租金補貼</span><span class="en">Deadline: 2019 Q2 (within 4 quarters) · Policies: long-term care, childcare, rent subsidy</span></div></div>
+          <span class="pill hard"><span class="zh">較難</span><span class="en">Harder</span></span>
+        </div>
+        <div class="offer">
+          <div class="face">🏪</div>
+          <div><div class="who"><span class="zh">中華商場・老店主</span><span class="en">Chunghwa Market · the old shopkeeper</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
+            <div class="tt"><span class="zh">中正區：超過界線的人比真實歷史少 40 人</span><span class="en">Zhongzheng: 40 fewer people above a line than in real history</span></div>
+            <div class="meta"><span class="zh">期限：2019 年第 4 季（6 季內）・政策：長期照顧、托育、包租代管</span><span class="en">Deadline: 2019 Q4 (within 6 quarters) · Policies: long-term care, childcare, sublease</span></div></div>
+          <span class="pill hard"><span class="zh">較難</span><span class="en">Harder</span></span>
+        </div>
+        <div class="bud"><span class="zh">今年的預算已經分配在真實的政策上：要達成任務，通常要把錢從另一項政策移過來。預算條在政策視窗裡。</span><span class="en">This year's budget is already spent on the real policies: meeting a Mission usually means moving money from another policy. The Budget_Bar is in the policy dialogs.</span></div>
+        <div class="sm"><span class="zh">目標是遊戲用模擬試算出來的：較容易的約是單一政策能做到的四成，較難的約七成。遊戲規則，不是政策目標。</span><span class="en">Targets come from the game's own simulation runs: an easier one is about four tenths of what a single policy can do here, a harder one about seven tenths. Game rule, not a policy target.</span></div>
+        <div class="sm"><span class="zh">期限到了沒有達成，當晚這裡會多 3 個任務幽靈，下一天的時間少 30 秒。</span><span class="en">If the deadline passes without the target, 3 mission ghosts appear here that night and the next day is 30 seconds shorter.</span></div>
+      </div>
+      <div class="ft"><span class="btn"><span class="zh">今天不接</span><span class="en">Not today</span></span><span class="btn primary"><span class="zh">接下這個任務</span><span class="en">Accept this mission</span></span></div>
+    </div>
+  </div></div>
+  <p class="cap"><span class="zh">1280 px。選擇是單選清單（方向鍵移動，Enter 接下），每一張卡片都有完整的無障礙名稱。360 px 時三張卡片上下排，台詞收在卡片裡，按「接下這個任務」前要先選一張。</span><span class="en">1280 px. The choice is a single-select list (arrow keys move, Enter accepts); each card has a full accessible name. At 360 px the cards stack, the lines fold inside them, and a card must be selected before "Accept this mission".</span></p>
+
+  <!-- 3 -->
+  <h2><span class="zh">3. 夜晚開始：這一季的變化和任務結果</span><span class="en">3. The night begins: what changed and the Mission results</span></h2>
+  <p class="zh">按「下一季」或時間到之後，城市慢慢變暗（減少動態時直接切換），先出現已核准的「這一季的變化」，下面多一段任務結果：達成或沒達成的句子（已核准），加上提出任務的鬼或市民說的一句（標「虛構」）。按「繼續」後就到夜晚的城市。</p>
+  <p class="en">After Next quarter, or when the time is up, the city slowly darkens (an instant change under reduced motion). The approved "What changed" comes first, with a new Mission results part: the approved met or not-met sentence and one line of the ghost or citizen who asked (labelled "invented"). "Continue" leads to the night city.</p>
+  <div class="fit"><div class="screen night" data-scale>
+    <div class="dlg" style="left:330px; top:90px; width:620px; height:600px">
+      <div class="hd"><div class="eyebrow"><span class="zh">這一季的變化</span><span class="en">What changed</span></div><div class="title"><span class="zh">2018 年第 4 季的夜晚</span><span class="en">The night of 2018 Q4</span></div></div>
+      <div class="bd">
+        <div class="sm"><span class="zh">萬華區房租、通勤或生活開銷超過界線的人，比真實歷史少約 120 人。</span><span class="en">In Wanhua, about 120 fewer people than in real history are above a rent, commute or cost-of-living line.</span></div>
+        <h3 style="margin:6px 0 0"><span class="zh">任務結果</span><span class="en">Mission results</span></h3>
+        <div class="fact" style="border-left-color:var(--ok)"><span class="zh">2018 年第 4 季 達成：比真實歷史低 0.06 個百分點。</span><span class="en">Met in 2018 Q4: 0.06 points below real history.</span></div>
+        <div class="say"><span class="pill inv lb"><span class="zh">虛構</span><span class="en">invented</span></span><span class="zh">中華商場・老店主：「2018 年第 4 季，比真實歷史低 0.06 個百分點。隔壁的老鄰居應該可以住下去了。」</span><span class="en">Chunghwa Market · the old shopkeeper: "2018 Q4: 0.06 points below real history. My old neighbours should be able to stay."</span></div>
+        <div class="fact" style="border-left-color:var(--mission-ghost)"><span class="zh">期限 2018 年第 4 季 到了，沒有達成：現在和真實歷史相同，目標是 0.03。</span><span class="en">The deadline 2018 Q4 has passed without the target: now the same as real history, target 0.03.</span></div>
+        <div class="say"><span class="pill inv lb"><span class="zh">虛構</span><span class="en">invented</span></span><span class="zh">中正區的居民：「期限 2018 年第 4 季 到了，現在和真實歷史相同。我們還在這裡。」</span><span class="en">Residents of Zhongzheng: "The deadline 2018 Q4 has passed; now the same as real history. We are still here."</span></div>
+        <div class="sm"><span class="zh">今晚中正區有 3 個任務幽靈；明天的白天少 30 秒。</span><span class="en">Tonight Zhongzheng has 3 mission ghosts; tomorrow's day is 30 seconds shorter.</span></div>
+      </div>
+      <div class="ft"><span class="btn primary focus"><span class="zh">繼續</span><span class="en">Continue</span></span></div>
+    </div>
+  </div></div>
+
+  <!-- 4 -->
+  <h2><span class="zh">4. 夜晚的城市：兩種幽靈和「被夜晚吞沒」的行政區</span><span class="en">4. The night city: two kinds of ghosts and a district the night swallows</span></h2>
+  <p class="zh">模擬的幽靈照舊（數量由模擬決定，精確數字寫在行政區小卡）。任務幽靈是提燈籠的民間傳說角色，橘色，聚在附近的 A 類地點；圖例寫明它是遊戲元素。一區兩種幽靈加起來達 8 個以上時，只有那一區的地面變暗、起霧、窗戶變暗，行政區小卡用文字說明；不會整個畫面閃爍。B、C 類地點和紀念點不算在裡面。</p>
+  <p class="en">The simulation's ghosts stay as they are (their number comes from the simulation; the exact count is in the District_Card). Mission ghosts are lantern-carrying folklore figures in orange, gathered at the nearby Kind A place; the legend says they are a game element. When the two kinds together reach 8 in a district, only that district gets darker ground, fog and dimmer windows, told in words in the District_Card; never a full-screen flicker. Kind B and C places and Memorial_Points never count.</p>
+  <div class="fit"><div class="screen night" data-scale>
+    <div class="block turn"><div class="q"><span class="phase n"><span class="zh">夜晚</span><span class="en">Night</span></span><span class="qt"><span class="zh">2018 年第 4 季</span><span class="en">2018 Q4</span></span><span class="tn"><span class="zh">沒有計時</span><span class="en">No timer at night</span></span><span style="margin-left:auto" class="btn primary small"><span class="zh">開始白天</span><span class="en">Start the day</span></span></div></div>
+    <div class="fog" style="left:520px; top:330px; width:360px; height:220px"></div>
+    <div class="mg" style="left:640px; top:390px"></div><div class="mg" style="left:676px; top:404px"></div><div class="mg" style="left:712px; top:386px"></div>
+    <div class="model" style="left:580px; top:430px"></div><div class="model" style="left:760px; top:440px"></div><div class="model" style="left:610px; top:470px"></div><div class="model" style="left:820px; top:410px"></div><div class="model" style="left:540px; top:400px"></div><div class="model" style="left:700px; top:470px"></div>
+    <div class="tag" style="left:618px; top:356px"><span class="zh">中正區・被夜晚吞沒</span><span class="en">Zhongzheng · swallowed by the night</span></div>
+    <div class="pin" style="left:420px; top:300px"></div><div class="tag" style="left:440px; top:292px"><span class="zh">臺灣廣播電臺</span><span class="en">Taiwan Broadcasting Station</span></div>
+    <div class="fade" style="left:930px; top:470px"></div><div class="pin" style="left:960px; top:500px"></div><div class="tag" style="left:980px; top:492px"><span class="zh">馬場町刑場</span><span class="en">Machangding</span></div>
+    <div class="block" style="right:12px; top:90px; width:330px; padding:14px 16px">
+      <div style="font-weight:700;font-size:16px"><span class="zh">中正區</span><span class="en">Zhongzheng</span></div>
+      <div class="sm" style="margin-top:4px;color:var(--text)"><span class="zh">夜晚吞沒了這一區：模擬的幽靈 6 個，任務沒達成的幽靈 3 個。</span><span class="en">The night swallows this district: 6 ghosts of the simulation, 3 ghosts from a mission not met.</span></div>
+      <div class="sm" style="margin-top:8px"><span class="zh">這一區夜裡的地點</span><span class="en">Night places in this district</span></div>
+      <div class="arow">🏮 <b><span class="zh">中華商場</span><span class="en">Chunghwa Market</span></b> · <span class="zh">B 類・老店主</span><span class="en">Kind B · the old shopkeeper</span></div>
+      <div class="arow">◌ <b><span class="zh">臺灣廣播電臺</span><span class="en">Taiwan Broadcasting Station</span></b> · <span class="zh">歷史現場</span><span class="en">place of history</span></div>
+      <div class="arow">◌ <b><span class="zh">青島東路三號</span><span class="en">No. 3 Qingdao East Road</span></b> · <span class="zh">歷史現場</span><span class="en">place of history</span></div>
+    </div>
+    <div class="block legend">
+      <div class="r"><span class="s" style="background:rgba(207,216,255,.7)"></span><span><span class="zh">幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 1,000 人；同一個人不會算兩次。</span><span class="en">Ghosts: residents above a rent, commute or cost-of-living line, each about 1,000 people; no one is counted twice.</span></span></div>
+      <div class="r"><span class="s" style="background:var(--mission-ghost)"></span><span><span class="zh">任務幽靈：任務沒有達成時出現的民間傳說角色，是遊戲元素，不是模擬結果。</span><span class="en">Mission ghosts: folklore figures that appear when a mission is not met; a game element, not a simulation result.</span></span></div>
+      <div class="r"><span class="s" style="border:2px solid var(--memory)"></span><span><span class="zh">歷史現場和紀念點</span><span class="en">Places of history and memorial points</span></span></div>
+    </div>
+  </div></div>
+  <p class="cap"><span class="zh">1280 px。夜晚沒有計時；「開始白天」隨時可以按。行政區小卡列出這一區夜裡的地點，所以沒有 WebGL 或只用鍵盤也能到每一個地點。</span><span class="en">1280 px. The night has no timer; "Start the day" is always available. The District_Card lists the night places of the district, so every place is reachable without WebGL and by keyboard.</span></p>
+
+  <!-- 5 -->
+  <h2><span class="zh">5. A 類：民間傳說的鬼</span><span class="en">5. Kind A: a folklore ghost</span></h2>
+  <p class="zh">走近時跳出小視窗：鬼的一句話（標「虛構」）、已核准的傳說和「這裡現在」、出處。標記過的地點多一句說明。標題含死亡或姓名的出處，只顯示媒體名稱、日期和連結。</p>
+  <p class="en">Walking near opens a small panel: one line of the ghost (labelled "invented"), the approved legend and "Here today", and the sources. Flagged places add their note. A source whose headline refers to deaths or names a person shows only the publisher, date and link.</p>
+  <div class="row">
+    <div class="phone night">
+      <div class="ph-top"><div class="block ph-chip"><span class="zh">夜晚・2018 年第 4 季</span><span class="en">Night · 2018 Q4</span></div><div class="block ph-menu">☰</div></div>
+      <div class="sheet" style="top:250px">
+        <div class="sm"><span class="zh">民間傳說</span><span class="en">Folklore</span></div>
+        <h4><span class="zh">辛亥隧道</span><span class="en">Xinhai Tunnel</span></h4>
+        <div class="say" style="font-size:13px"><span class="pill inv lb"><span class="zh">虛構</span><span class="en">invented</span></span><span class="zh">「別緊張，我只是要搭一段路。這個城市的傳說，總要有人來演。」</span><span class="en">"Don't worry, I only need a ride. A city's legends need someone to play them."</span></div>
+        <div class="fact" style="font-size:13px"><b><span class="zh">傳說</span><span class="en">Legend</span></b>・<span class="zh">聽說從 1990 年代起就有一個傳說：深夜有位女乘客在隧道口招計程車。</span><span class="en">It is said, in a legend told since the 1990s, that late at night a woman hails taxis at the tunnel mouth.</span></div>
+        <div class="fact" style="font-size:13px"><b><span class="zh">這裡現在</span><span class="en">Here today</span></b>・<span class="zh">辛亥路上的道路隧道，每天都有車通行。</span><span class="en">A road tunnel on Xinhai Road, used by traffic every day.</span></div>
+        <div class="sm"><span class="zh">這裡也發生過真實的事故或死亡。遊戲只講傳說，不把任何真實的人的死和傳說連在一起。</span><span class="en">Real accidents or deaths have also happened here. The game tells only the legend and never ties the death of any real person to it.</span></div>
+        <div class="src"><span class="zh">出處：TVBS，新聞報導（標題含事故或暴力的細節，不在遊戲中顯示），連結；三立新聞網「辛亥隧道相關報導（專題頁）」。</span><span class="en">Sources: TVBS, news report (headline describes an accident or violence in detail; not shown in the game), link; SETN topic page.</span></div>
+        <div style="display:flex;gap:8px;margin-top:auto"><span class="btn small"><span class="zh">聊聊</span><span class="en">Talk</span></span><span class="btn small"><span class="zh">離開</span><span class="en">Leave</span></span></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p class="zh">360 px：小視窗從下方出現，城市還看得到上半部。「聊聊」換下一句閒聊台詞（同一場遊戲，同樣的情況會出現同一句）。1280 px 時是城市右側的同一個面板。</p>
+      <p class="en">360 px: the panel rises from the bottom; the upper half of the city stays visible. "Talk" shows the next idle line (the same game repeats the same line in the same situation). At 1280 px it is the same panel on the right of the city.</p>
+    </div>
+  </div>
+
+  <!-- 6 -->
+  <h2><span class="zh">6. B 類：地方記憶的鬼和調查</span><span class="en">6. Kind B: a local-memory ghost and its Investigation</span></h2>
+  <p class="zh">鬼先問一個問題（已核准，標「虛構」），按「調查」後打開調查視窗：上方是進度（第幾步，共幾步），每一步寫「到哪裡」，走到那裡（或從清單按「走過去」）就找到一份史料：授權開放的顯示圖片，其他的是連結卡片「只能在典藏單位的網站上看」。最後一步之後可以「加入計畫」或「先不要」，鬼說對應的結局台詞。</p>
+  <p class="en">The ghost first asks its approved question (labelled "invented"); "Investigate" opens the Investigation: progress on top (step n of total), each step saying where to go; reaching the place (or "Go there" in the list) finds one archive item: an image when its licence is open, otherwise a link card "can only be viewed on the holder's website". After the last step, "Add to the plan" or "Not now", and the ghost says the matching ending.</p>
+  <div class="fit"><div class="screen night" data-scale>
+    <div class="dlg" style="left:250px; top:40px; width:780px; height:720px">
+      <div class="hd"><div class="eyebrow"><span class="zh">地方記憶・調查</span><span class="en">Local memory · Investigation</span></div><div class="title"><span class="zh">中華商場</span><span class="en">Chunghwa Market</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="say"><span class="pill inv lb"><span class="zh">虛構</span><span class="en">invented</span></span><span class="zh">老店主：「我的店還在嗎？我記得是第三棟，二樓。」</span><span class="en">The old shopkeeper: "Is my shop still there? I remember: the third building, first floor up."</span></div>
+        <div class="steps"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+        <div class="sm"><span class="zh">第 2 步，共 4 步：到 中華路一段</span><span class="en">Step 2 of 4: go to 中華路一段</span></div>
+        <div class="fact"><span class="pill fact" style="margin-right:6px"><span class="zh">史實</span><span class="en">fact</span></span><span class="zh">1960 年動工，1961 年 4 月 22 日舉行落成典禮：八棟相連的三層樓，約 1,644 個攤商，每間大約 2 坪。</span><span class="en">Building began in 1960 and the opening ceremony was held on 22 April 1961: eight connected three-storey buildings with about 1,644 tenants of about 2 ping (6.6 m²) each.</span></div>
+        <div class="item"><div class="ph"><span class="zh">照片<br>CC BY 3.0 TW+</span><span class="en">photo<br>CC BY 3.0 TW+</span></div><div><b><span class="zh">找到了：北市中華商場昨擧行落成禮</span><span class="en">Found: 北市中華商場昨擧行落成禮</span></b><div class="src">1961-04-23 · <span class="zh">文化部 國家文化記憶庫</span><span class="en">Ministry of Culture, Taiwan Cultural Memory Bank</span> · CC BY 3.0 TW+</div></div></div>
+        <div class="item"><div class="lk"><span class="zh">連結卡片</span><span class="en">link card</span></div><div><b><span class="zh">中華路改建商場前的街景-遠觀違建商店鋪</span><span class="en">中華路改建商場前的街景-遠觀違建商店鋪</span></b><div class="src"><span class="zh">這份資料只能在典藏單位的網站上看：文化部 國家文化記憶庫</span><span class="en">This item can only be viewed on the holder's website: Ministry of Culture, Taiwan Cultural Memory Bank</span></div></div></div>
+        <div class="sm"><span class="zh">（最後一步之後）要把這裡加入你的文化資產計畫嗎？文化資產計畫是遊戲裡的選擇，不是真實的文化資產登錄，也不影響模擬結果。</span><span class="en">(After the last step) Add this place to your Heritage_Plan? The Heritage_Plan is a choice in the game, not a real heritage listing, and it does not change the simulation.</span></div>
+      </div>
+      <div class="ft"><span class="btn"><span class="zh">先不要</span><span class="en">Not now</span></span><span class="btn primary"><span class="zh">加入計畫</span><span class="en">Add to the plan</span></span><span class="btn"><span class="zh">走過去</span><span class="en">Go there</span></span></div>
+    </div>
+  </div></div>
+  <p class="cap"><span class="zh">1280 px。步驟只能照順序解開；地點名稱是專有名詞，英文介面也顯示中文。</span><span class="en">1280 px. Steps unlock in order only; place names are proper names and are shown in Chinese in the English interface too.</span></p>
+
+  <!-- 7 -->
+  <h2><span class="zh">7. C 類：歷史記憶場景</span><span class="en">7. Kind C: a Memory_Scene</span></h2>
+  <p class="zh">白天是普通的地方。夜裡有安靜的跡象：一個靠近就消失的人影（核准的地點才有），以及一瞬間的舊景象（減少動態時改成一張靜止的圖，資訊相同）。第一次看到時，城市檔案多一份「讀不出的紀錄」。調查只呈現有出處的史實，一步一步解開；沒有鬼的數量、沒有恐怖指數、沒有趕走什麼的任務，也沒有任何虛構台詞。</p>
+  <p class="en">By day an ordinary place. At night, quiet signs: a figure that fades when approached (only where approved) and a moment of the old landscape (a still image with the same information under reduced motion). The first time, the City_Archive gains "a record that cannot be read yet". The Investigation shows only sourced facts, step by step; no ghost count, no fear level, no task to drive anything away, and no invented words.</p>
+  <div class="row">
+    <div class="phone night">
+      <div class="fade" style="left:170px; top:150px"></div>
+      <div class="pin" style="left:176px; top:196px"></div>
+      <div class="ph-top"><div class="block ph-chip"><span class="zh">夜晚・2018 年第 4 季</span><span class="en">Night · 2018 Q4</span></div><div class="block ph-menu">☰</div></div>
+      <div class="sheet" style="top:260px">
+        <div class="sm"><span class="zh">歷史現場</span><span class="en">Place of history</span></div>
+        <h4><span class="zh">馬場町刑場</span><span class="en">The Machangding execution ground</span></h4>
+        <div class="sm" style="color:var(--text2)"><span class="zh">夜裡，紀念土丘旁有個身影，靠近時就散去；一瞬間，看見河邊空曠的練兵場。</span><span class="en">At night a figure beside the memorial mound fades as you come near; for a moment, the open drill ground by the river.</span></div>
+        <div class="steps"><span class="on"></span><span></span><span></span></div>
+        <div class="fact" style="font-size:13px"><span class="pill fact" style="margin-right:6px"><span class="zh">史實</span><span class="en">fact</span></span><span class="zh">1909 年日軍在這裡設「臺北練兵場」，練步兵和騎馬；1922 年改名「馬場町」，後來也當過機場。</span><span class="en">In 1909 the Japanese army made this the Taihoku drill ground, for infantry and riding; it was renamed Babachō in 1922 and later also served as an airfield.</span></div>
+        <div class="src"><span class="zh">出處：國家文化資產網 史蹟「馬場町刑場」；促轉會公告 p.58</span><span class="en">Sources: National Cultural Heritage Database, historic site 馬場町刑場; TJC gazette p.58</span></div>
+        <div style="display:flex;gap:8px;margin-top:auto"><span class="btn small primary"><span class="zh">下一步</span><span class="en">Next step</span></span><span class="btn small"><span class="zh">離開</span><span class="en">Leave</span></span></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p class="zh">360 px。人影和舊景象只出現一次，不閃爍。調查的版面和 B 類相同，但沒有鬼說話；最後一步之後一樣可以加入文化資產計畫，城市地圖上出現核准的燈或牌子。</p>
+      <p class="en">360 px. The figure and the old landscape appear once and never flicker. The Investigation uses the Kind B layout without a speaking ghost; after the last step the place may join the Heritage_Plan, and the approved light or plaque appears on the city map.</p>
+      <p class="zh">沒有人影的 9 個地點（第三、八批核准），夜裡只有舊景象和讀不出的紀錄。</p>
+      <p class="en">The 9 places without a figure (approved in batches 3 and 8) show only the old landscape and the unreadable record at night.</p>
+    </div>
+  </div>
+
+  <!-- 8 -->
+  <h2><span class="zh">8. 紀念點</span><span class="en">8. A Memorial_Point</span></h2>
+  <p class="zh">白天晚上都是一個小牌子。點開只有日期與地點、一句事實和出處，沒有其他互動。位置約略的寫「位置為約略」。2015 年以後的事件，從那一季才出現。</p>
+  <p class="en">A small plaque by day and night. It opens to the date and place, one fact and the sources, with no other interaction. An approximate pin says so. Events from 2015 on appear from their quarter.</p>
+  <div class="fit"><div class="screen night" data-scale>
+    <div class="dlg" style="left:410px; top:230px; width:460px; height:330px">
+      <div class="hd"><div class="eyebrow"><span class="zh">紀念點</span><span class="en">Memorial point</span></div><div class="title" style="font-size:19px"><span class="zh">2016 年 3 月 28 日・內湖 環山路一段</span><span class="en">28 March 2016 · Huanshan Road Section 1, Neihu</span></div><div class="x">×</div></div>
+      <div class="bd">
+        <div class="fact"><span class="zh">2016 年 3 月 28 日，一名幼童在環山路一段遭到隨機攻擊身亡；居民在現場留下了鮮花、玩偶和蠟燭。</span><span class="en">On 28 March 2016 a young child was killed in a random attack on Huanshan Road Section 1; residents left flowers, toys and candles at the site.</span></div>
+        <div class="sm"><span class="zh">位置為約略：西湖站</span><span class="en">Approximate location: Xihu station</span></div>
+        <div class="src"><span class="zh">出處：中央社，新聞報導（標題含事故或暴力的細節，不在遊戲中顯示），2016-03-28，連結；中央社「內湖女童喪命 民眾獻花與玩偶致意【影】」</span><span class="en">Sources: CNA, news report (headline describes an accident or violence in detail; not shown in the game), 2016-03-28, link; CNA report on the flowers left at the site</span></div>
+        <div class="sm"><span class="zh">紀念點只記下日期、地點和一句事實。</span><span class="en">A memorial point records only the date, the place and one fact.</span></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 9 -->
+  <h2><span class="zh">9. 城市檔案</span><span class="en">9. The City_Archive</span></h2>
+  <p class="zh">從選單「我與城市」打開。四個分頁：找到的紀錄（依地點，每份標「史實」或「虛構」和出處；還沒調查的寫「還讀不出來」）、紀念點、文化資產計畫、任務紀錄（每個任務的結果、期限和提出的人）。</p>
+  <p class="en">Opened from "Me and the city" in the menu. Four tabs: records found (by place, each labelled "fact" or "invented" with its sources; not yet investigated: "Not readable yet"), memorial points, the Heritage_Plan, and the Mission history (result, Deadline and who asked for each Mission).</p>
+  <div class="row">
+    <div class="phone dim">
+      <div class="ph-top"><div class="block ph-chip"><span class="zh">城市檔案</span><span class="en">City Archive</span></div><div class="block ph-menu">×</div></div>
+      <div class="sheet">
+        <div class="tabs"><span class="on"><span class="zh">找到的紀錄</span><span class="en">Records found</span></span><span><span class="zh">紀念點</span><span class="en">Memorial points</span></span><span><span class="zh">文化資產計畫</span><span class="en">Heritage plan</span></span><span><span class="zh">任務紀錄</span><span class="en">Mission history</span></span></div>
+        <div class="arow"><b><span class="zh">中華商場</span><span class="en">Chunghwa Market</span></b> <span class="pill fact"><span class="zh">史實</span><span class="en">fact</span></span><br><span class="zh">4 份中找到 2 份</span><span class="en">2 of 4 found</span></div>
+        <div class="arow"><b><span class="zh">中華商場・老店主的話</span><span class="en">Chunghwa Market · the shopkeeper's words</span></b> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
+        <div class="arow"><b><span class="zh">馬場町刑場</span><span class="en">Machangding</span></b> <span class="pill fact"><span class="zh">史實</span><span class="en">fact</span></span><br><span class="zh">3 份中找到 1 份</span><span class="en">1 of 3 found</span></div>
+        <div class="arow"><b><span class="zh">鹿窟事件</span><span class="en">The Luku Incident</span></b><br><span class="zh">還讀不出來：到現場調查</span><span class="en">Not readable yet: investigate on site</span></div>
+        <div class="arow" style="border:0"><span class="sm"><span class="zh">任務紀錄的一行：萬華區：房租負擔比真實歷史低 0.06 個百分點・2018 年第 4 季 達成・中華商場・老店主</span><span class="en">A Mission history row: Wanhua: rent burden 0.06 points below real history · met in 2018 Q4 · Chunghwa Market · the old shopkeeper</span></span></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p class="zh">360 px 全螢幕；1280 px 時是和「城市報告」相同大小的視窗。沒有找到任何紀錄時寫：「還沒有找到紀錄。晚上到有跡象的地方看看。」</p>
+      <p class="en">Full screen at 360 px; at 1280 px a dialog the size of the City report. With nothing found yet: "No records yet. At night, visit the places that show signs."</p>
+    </div>
+  </div>
+
+  <!-- 10 -->
+  <h2><span class="zh">10. 和市民聊聊，以及市民的請求</span><span class="en">10. Talking with a citizen, and a citizen's request</span></h2>
+  <p class="zh">市民的對話（已核准）多一句依「最在意的事」和結果選的話，放在原本的家戶描述前面。進行中的任務少於 2 個時，市民可能提出請求：接下後一樣算在 2 個任務裡，結果也由同一位市民說。</p>
+  <p class="en">The citizen talk gains one approved line chosen by the Concern and its result, before the household text of today. When fewer than 2 Missions are open, the citizen may ask for one; accepted, it counts toward the 2 open Missions, and the same citizen tells its result.</p>
+  <div class="row">
+    <div class="phone day">
+      <div class="ph-top"><div class="block ph-chip">Kai · 13.5% · 52′</div><div class="block ph-menu">☰</div></div>
+      <div class="sheet" style="top:240px">
+        <div class="sm"><span class="zh">市民（綜合多位居民的虛構人物）</span><span class="en">Citizen (an invented composite of many residents)</span></div>
+        <h4><span class="zh">和 阿豪 聊聊</span><span class="en">Talk with Hao</span></h4>
+        <div class="say" style="font-size:13px"><span class="zh">「房東說附近的房租都漲了。我把外食改成自己煮。」</span><span class="en">"My landlord says rents nearby have gone up. I've started cooking at home instead of eating out."</span></div>
+        <div class="say" style="font-size:13px"><span class="zh">「可以讓三重區的房租負擔在 2019 年第 4 季前比真實歷史低 0.03 個百分點嗎？用什麼方法，由你決定。」</span><span class="en">"Could the rent burden in Sanchong be 0.03 points below real history by 2019 Q4? How is up to you."</span></div>
+        <div class="sm"><span class="zh">期限：2019 年第 4 季（8 季內）・較容易</span><span class="en">Deadline: 2019 Q4 (within 8 quarters) · Easier</span></div>
+        <div style="display:flex;gap:8px;margin-top:auto;flex-wrap:wrap"><span class="btn small primary"><span class="zh">接下這個任務</span><span class="en">Accept this mission</span></span><span class="btn small"><span class="zh">今天不接</span><span class="en">Not today</span></span></div>
+      </div>
+    </div>
+    <div style="flex:1;min-width:260px">
+      <p class="zh">360 px。市民對話從行政區清單也能打開（不需要 WebGL）。</p>
+      <p class="en">360 px. The talk also opens from the district list (no WebGL needed).</p>
+    </div>
+  </div>
+
+  <!-- 11 -->
+  <h2><span class="zh">11. 新的介面文字（請核准）</span><span class="en">11. New interface texts (for approval)</span></h2>
+  <p class="zh">任務、台詞、市民和場景的文字已在第一到第九批核准；下面是畫面需要的其他文字。</p>
+  <p class="en">Mission, line, citizen and scene texts were approved in batches 1 to 9; these are the other texts the screens need.</p>
+  <table class="t">
+    <thead><tr><th>Key</th><th>繁體中文</th><th>English</th></tr></thead>
+    <tbody>
+      <tr><td>phase.day / night</td><td>白天 / 夜晚</td><td>Day / Night</td></tr>
+      <tr><td>timer.left</td><td>剩 {time}</td><td>{time} left</td></tr>
+      <tr><td>timer.label</td><td>白天剩下的時間</td><td>Time left in the day</td></tr>
+      <tr><td>timer.pause / resume</td><td>暫停 / 繼續計時</td><td>Pause / Resume</td></tr>
+      <tr><td>timer.more</td><td>多 2 分鐘</td><td>+2 minutes</td></tr>
+      <tr><td>timer.settings</td><td>白天的長度</td><td>Length of the day</td></tr>
+      <tr><td>timer.length</td><td>{n} 分鐘</td><td>{n} minutes</td></tr>
+      <tr><td>timer.off</td><td>不計時</td><td>No timer</td></tr>
+      <tr><td>timer.offNote</td><td>不計時的時候，白天不會變短。</td><td>Without the timer, the day is never shortened.</td></tr>
+      <tr><td>timer.announce60 / 30</td><td>白天還剩 1 分鐘。 / 白天還剩 30 秒。</td><td>1 minute of the day left. / 30 seconds of the day left.</td></tr>
+      <tr><td>timer.end</td><td>時間到，這一季開始計算。</td><td>Time is up; the quarter is being computed.</td></tr>
+      <tr><td>timer.shorter</td><td>昨晚有 {n} 個任務沒有達成，今天的白天少了 {s} 秒。</td><td>{n} missions were not met last night, so today is {s} seconds shorter.</td></tr>
+      <tr><td>night.title</td><td>{quarter} 的夜晚</td><td>The night of {quarter}</td></tr>
+      <tr><td>night.noTimer</td><td>沒有計時</td><td>No timer at night</td></tr>
+      <tr><td>night.startDay</td><td>開始白天</td><td>Start the day</td></tr>
+      <tr><td>night.results</td><td>任務結果</td><td>Mission results</td></tr>
+      <tr><td>night.ghostsTonight</td><td>今晚{area}有 {n} 個任務幽靈；明天的白天少 {s} 秒。</td><td>Tonight {area} has {n} mission ghosts; tomorrow's day is {s} seconds shorter.</td></tr>
+      <tr><td>giver.model</td><td>{district}的居民（綜合）</td><td>Residents of {district} (composite)</td></tr>
+      <tr><td>giver.scene</td><td>{place}・{ghost}</td><td>{place} · {ghost}</td></tr>
+      <tr><td>offer.budget</td><td>今年的預算已經分配在真實的政策上：要達成任務，通常要把錢從另一項政策移過來。預算條在政策視窗裡。</td><td>This year's budget is already spent on the real policies: meeting a Mission usually means moving money from another policy. The Budget_Bar is in the policy dialogs.</td></tr>
+      <tr><td>legend.missionGhost</td><td>任務幽靈：任務沒有達成時出現的民間傳說角色，是遊戲元素，不是模擬結果。</td><td>Mission ghosts: folklore figures that appear when a mission is not met; a game element, not a simulation result.</td></tr>
+      <tr><td>legend.places</td><td>歷史現場和紀念點</td><td>Places of history and memorial points</td></tr>
+      <tr><td>card.swallowed</td><td>夜晚吞沒了這一區：模擬的幽靈 {model} 個，任務沒達成的幽靈 {mission} 個。</td><td>The night swallows this district: {model} ghosts of the simulation, {mission} ghosts from a mission not met.</td></tr>
+      <tr><td>card.counts</td><td>模擬的幽靈 {model} 個・任務幽靈 {mission} 個</td><td>{model} ghosts of the simulation · {mission} mission ghosts</td></tr>
+      <tr><td>card.nightPlaces</td><td>這一區夜裡的地點</td><td>Night places in this district</td></tr>
+      <tr><td>map.swallowedTag</td><td>{district}・被夜晚吞沒</td><td>{district} · swallowed by the night</td></tr>
+      <tr><td>scene.kindA / B / C</td><td>民間傳說 / 地方記憶 / 歷史現場</td><td>Folklore / Local memory / Place of history</td></tr>
+      <tr><td>scene.legend / today</td><td>傳說 / 這裡現在</td><td>Legend / Here today</td></tr>
+      <tr><td>scene.sources</td><td>出處：{list}</td><td>Sources: {list}</td></tr>
+      <tr><td>scene.fact</td><td>史實</td><td>fact</td></tr>
+      <tr><td>scene.talk / leave</td><td>聊聊 / 離開</td><td>Talk / Leave</td></tr>
+      <tr><td>scene.nextStep / goThere</td><td>下一步 / 走過去</td><td>Next step / Go there</td></tr>
+      <tr><td>scene.investigationEyebrow</td><td>{kind}・調查</td><td>{kind} · Investigation</td></tr>
+      <tr><td>archive.title</td><td>城市檔案</td><td>City Archive</td></tr>
+      <tr><td>archive.tabs</td><td>找到的紀錄 / 紀念點 / 文化資產計畫 / 任務紀錄</td><td>Records found / Memorial points / Heritage plan / Mission history</td></tr>
+      <tr><td>archive.progress</td><td>{total} 份中找到 {n} 份</td><td>{n} of {total} found</td></tr>
+      <tr><td>archive.unreadable</td><td>還讀不出來：到現場調查</td><td>Not readable yet: investigate on site</td></tr>
+      <tr><td>archive.words</td><td>{place}・{ghost}的話</td><td>{place} · the words of {ghost}</td></tr>
+      <tr><td>archive.empty</td><td>還沒有找到紀錄。晚上到有跡象的地方看看。</td><td>No records yet. At night, visit the places that show signs.</td></tr>
+      <tr><td>archive.mission</td><td>{title}・{result}・{giver}</td><td>{title} · {result} · {giver}</td></tr>
+      <tr><td>talk.title</td><td>和 {name} 聊聊</td><td>Talk with {name}</td></tr>
+      <tr><td>talk.invented</td><td>市民（綜合多位居民的虛構人物）</td><td>Citizen (an invented composite of many residents)</td></tr>
+      <tr><td>settings.timer</td><td>白天計時</td><td>Day timer</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="zh">12. 無障礙與沒有 WebGL 時</span><span class="en">12. Accessibility and without WebGL</span></h2>
+  <ul>
+    <li><span class="zh">每個鬼、場景和紀念點都能從行政區小卡的「這一區夜裡的地點」用鍵盤打開；沒有 WebGL 時，夜晚就是這份清單。</span><span class="en">Every ghost, scene and memorial point opens by keyboard from "Night places in this district" in the District_Card; without WebGL the night is that list.</span></li>
+    <li><span class="zh">減少動態：沒有天色漸變、沒有人影淡出、沒有舊景象動畫，改成靜止的圖，文字相同；計時條不動畫。</span><span class="en">Reduced motion: no light transition, no fading figure, no animated landscape, a still image with the same text; the timer bar does not animate.</span></li>
+    <li><span class="zh">計時：打開任何視窗、分頁隱藏時都會停；可以暫停、延長、改長度或關閉（WCAG 2.2.1）。</span><span class="en">Timer: it stops while any dialog is open or the tab is hidden; it can be paused, extended, set or turned off (WCAG 2.2.1).</span></li>
+    <li><span class="zh">「被夜晚吞沒」只影響那一區，不會整個畫面變暗或閃爍；文字說明在行政區小卡。</span><span class="en">"Swallowed by the night" stays in its district: no full-screen darkening or flicker; the words are in the District_Card.</span></li>
+    <li><span class="zh">顏色之外都有文字或形狀：任務幽靈有燈籠形狀，紀念點是方形牌子，標籤「虛構」「史實」是文字。</span><span class="en">Beyond colour there is always text or shape: mission ghosts carry a lantern, memorial points are square plaques, and the "invented" and "fact" labels are words.</span></li>
+  </ul>
+</main>
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.lang = b.dataset.set;
+    root.lang = b.dataset.set === 'zh' ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  const fit = () => document.querySelectorAll('[data-scale]').forEach((s) => { s.style.transform = `scale(${s.parentElement.clientWidth / 1280})`; });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
