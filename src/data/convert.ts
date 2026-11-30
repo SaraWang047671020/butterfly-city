@@ -63,8 +63,8 @@ export function passPriceId(city: string, quarter: string): string {
   return `commuterPass.price.${city}.${quarter}`;
 }
 
-/** Carries the latest value forward and the first value back; all null stays all null. */
-function fillPeriodic(values: readonly (number | null)[]): (number | null)[] {
+/** Carries the latest value forward and the first value back; all null stays all null. Also used by the backtest. */
+export function fillPeriodic(values: readonly (number | null)[]): (number | null)[] {
   const first = values.find((v) => v !== null) ?? null;
   let last: number | null = first;
   return values.map((v) => {

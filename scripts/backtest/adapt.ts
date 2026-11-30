@@ -7,6 +7,7 @@
  * the parameters `commuterPass.price.<city>.<quarter>`. A missing file is reported as
  * `missing input: <file>`; the adapter never invents a value.
  */
+import { fillPeriodic } from '../../src/data/convert.ts';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { PUBLIC_DATA } from '../lib/paths.ts';
@@ -115,7 +116,9 @@ function buildBaseline(history: HistoryFile, cityByCode: ReadonlyMap<DistrictCod
     for (const code of codes) {
       const records = ind.series[code];
       if (records === undefined) bad(HISTORY_FILE, `indicator ${ind.id} has no series for district ${code}`);
-      byDistrict[code] = records.map((r) => r.value);
+      // Periodic indicators are filled as the game fills them (src/data/convert.ts), so both read the same Baseline.
+      const raw = records.map((r) => r.value);
+      byDistrict[code] = (ind as { periodic?: boolean }).periodic === true ? fillPeriodic(raw) : raw;
     }
     indicators[ind.id] = byDistrict;
     indicatorSources[ind.id] = [...ind.sources];

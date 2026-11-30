@@ -1,6 +1,6 @@
 # Requirements Document
 
-Approved by the user on 2026-11-24 ("核准"). **Revision 2 (draft, 2026-11-30, awaiting approval):** outcome Missions, citizen talks and the tools and ghost line of `more-policies`. The changed parts are marked "(revision 2)"; the list of changes is at the end.
+Approved by the user on 2026-11-24 ("核准"). **Revision 2, approved by the user on 2026-11-30 (「需求核准，照建議」; citizen Concerns as proposed, the tools that move an Outcome listed, an offer may be declined):** outcome Missions, citizen talks and the tools and ghost line of `more-policies`. The changed parts are marked "(revision 2)"; the list of changes is at the end.
 
 ## Introduction
 
