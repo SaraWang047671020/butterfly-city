@@ -383,3 +383,33 @@ export function validateGhostLines(x: unknown, scenes: SceneFile): Result<GhostL
   }
   return { ok: true, value: { sets: sets as unknown as GhostLineFile['sets'] } };
 }
+
+export interface NightFiles {
+  readonly config: MissionConfig;
+  readonly texts: MissionTexts;
+  readonly table: MissionTable;
+  readonly scenes: SceneFile;
+  readonly lines: GhostLineFile;
+}
+
+/** Fetches and validates the four night Data_Files (task 9); an error leaves the game without day and night. */
+export async function loadNightFiles(fetchText: (url: string) => Promise<string>, baseUrl: string, districtCodes: ReadonlySet<string>): Promise<Result<NightFiles>> {
+  try {
+    const [m, t, s, g] = (await Promise.all(['missions.json', 'mission-table.json', 'scenes.json', 'ghost-lines.json'].map((n) => fetchText(`${baseUrl}data/${n}`)))).map(
+      (x) => JSON.parse(x) as unknown,
+    ) as [unknown, unknown, unknown, unknown];
+    const config = validateMissionConfig(m);
+    if (!config.ok) return config;
+    const texts = validateMissionTexts(m, config.value);
+    if (!texts.ok) return texts;
+    const table = validateMissionTable(t, config.value);
+    if (!table.ok) return table;
+    const scenes = validateScenes(s, districtCodes);
+    if (!scenes.ok) return scenes;
+    const lines = validateGhostLines(g, scenes.value);
+    if (!lines.ok) return lines;
+    return { ok: true, value: { config: config.value, texts: texts.value, table: table.value, scenes: scenes.value, lines: lines.value } };
+  } catch (e) {
+    return { ok: false, error: `night files: ${(e as Error).message}` };
+  }
+}

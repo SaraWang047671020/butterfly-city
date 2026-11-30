@@ -1,7 +1,7 @@
 // Wiring of night-ghosts (task 9): loads the night Data_Files, creates the NightController with its record in the
 // browser, and connects it to the App, the City_View and the citizens. Called by main.ts after the game is ready.
 // An error in the night files leaves the game running as before (no day and night), like the other story files.
-import { validateGhostLines, validateMissionConfig, validateMissionTable, validateMissionTexts, validateScenes, type SceneFile, type SceneSource, type Citation } from './data/night-loader.ts';
+import { loadNightFiles, type Citation, type SceneFile, type SceneSource } from './data/night-loader.ts';
 import type { CitizenFile, Lang } from './data/story-loader.ts';
 import type { LoadedData } from './data/convert.ts';
 import type { GameController } from './game/controller.ts';
@@ -12,6 +12,7 @@ import type { MissionTypeId } from './game/night/missions.ts';
 import { readNight, writeNight } from './save/night-store.ts';
 import type { StoragePort } from './save/store.ts';
 import type { App } from './ui/app.ts';
+import { mainFocusTarget } from './ui/menu/menu.ts';
 import type { CityNightPlace, CityView } from './ui/city/index.ts';
 import { figuresOf } from './ui/city/ghosts.ts';
 import { formatNumber } from './ui/format/number.ts';
@@ -25,6 +26,8 @@ type Local = { readonly en: string; readonly 'zh-Hant': string };
 export interface NightMount {
   /** The Walk_Mode prompt of a place calls this. */
   openPlace(id: string): void;
+  /** Labels of the Walk_Mode prompt (scenes.json): investigate, memorial point. */
+  readonly promptLabels: { readonly investigate: string; readonly memorial: string };
   /** A new game forgets the Missions, Investigations and Heritage_Plan. */
   reset(): void;
   isNight(): boolean;
@@ -38,6 +41,8 @@ export async function mountNight(o: {
   readonly doc: Document;
   readonly host: HTMLElement;
   readonly base: string;
+  /** Fetches a text file (main.ts passes the browser fetch). */
+  readonly fetchText: (url: string) => Promise<string>;
   readonly lang: Lang;
   readonly data: LoadedData;
   readonly ctl: GameController;
@@ -49,45 +54,34 @@ export async function mountNight(o: {
   /** Called when the phase changes (the life story waits for the day). */
   readonly onPhase?: () => void;
 }): Promise<NightMount | null> {
-  const fetchJson = async (name: string): Promise<unknown> => {
-    const r = await fetch(`${o.base}data/${name}`);
-    if (!r.ok) throw new Error(`${name}: HTTP ${r.status}`);
-    return r.json() as Promise<unknown>;
-  };
-  let files: [unknown, unknown, unknown, unknown];
-  try {
-    files = await Promise.all([fetchJson('missions.json'), fetchJson('mission-table.json'), fetchJson('scenes.json'), fetchJson('ghost-lines.json')]);
-  } catch (e) {
-    console.warn(`night: ${(e as Error).message}`);
+  const loaded = await loadNightFiles(o.fetchText, o.base, new Set(o.data.districts.map((d) => d.code)));
+  if (!loaded.ok) {
+    console.warn(`night: ${loaded.error}`);
     return null;
   }
-  const codes = new Set(o.data.districts.map((d) => d.code));
-  const config = validateMissionConfig(files[0]);
-  const texts = config.ok ? validateMissionTexts(files[0], config.value) : null;
-  const table = config.ok ? validateMissionTable(files[1], config.value) : null;
-  const scenes = validateScenes(files[2], codes);
-  const lines = scenes.ok ? validateGhostLines(files[3], scenes.value) : null;
-  for (const r of [config, texts, table, scenes, lines]) {
-    if (r !== null && !r.ok) {
-      console.warn(`night: ${r.error}`);
-      return null;
-    }
-  }
-  if (!config.ok || texts === null || !texts.ok || table === null || !table.ok || !scenes.ok || lines === null || !lines.ok) return null;
+  const { config, texts, table, scenes, lines } = loaded.value;
   const pick = (t: Local | undefined): string => (t === undefined ? '' : t[o.lang]);
   const ctl = o.ctl;
   const params = ctl.storySession()?.params;
   const size = params?.['ghost.size'];
   const ghostSize = size !== undefined && size.kind === 'scalar' ? size.value : 1000;
   const districts = o.data.districts.map((d) => ({ code: d.code, city: d.city as string }));
-  const modelOf = (code: string): number => {
-    const d = ctl.view().map.districts.find((x) => x.code === code);
-    return d === undefined ? 0 : figuresOf(d.ghostDiffPersons).ghosts;
+  // The game view is rebuilt on every ctl.view() call, so the night keeps the one each publish hands over.
+  let gameView = ctl.view();
+  let figures = new Map<string, number>();
+  const readFigures = () => {
+    figures = new Map(gameView.map.districts.map((d) => [d.code, figuresOf(d.ghostDiffPersons).ghosts]));
   };
+  readFigures();
+  ctl.subscribe((v) => {
+    gameView = v;
+    readFigures();
+  });
+  const modelOf = (code: string): number => figures.get(code) ?? 0;
   const night = new NightController({
-    config: config.value,
-    table: table.value,
-    scenes: scenes.value,
+    config: config,
+    table: table,
+    scenes: scenes,
     districts,
     session: () => ctl.storySession(),
     realStates: () => {
@@ -101,7 +95,7 @@ export async function mountNight(o: {
   });
 
   // ---- texts, localised ---------------------------------------------------------------------------------------
-  const sceneFile: SceneFile = scenes.value;
+  const sceneFile: SceneFile = scenes;
   const hidden = sceneFile.labels['hiddenTitle'] as Record<string, Local>;
   const sourceText = (src: SceneSource, c: Citation): UiSource => ({
     text: `${src.hideTitle === undefined ? src.title : `${src.publisher}，${pick(hidden[src.hideTitle])}`}${src.hideTitle === undefined ? `（${src.publisher}）` : ''}${c.page === undefined ? '' : ` ${c.page}`}`,
@@ -143,10 +137,10 @@ export async function mountNight(o: {
     };
   });
   const lineSets: Record<string, UiLines> = {};
-  for (const [id, set] of Object.entries(lines.value.sets)) {
+  for (const [id, set] of Object.entries(lines.sets)) {
     lineSets[id] = Object.fromEntries(Object.entries(set).map(([m, ls]) => [m, (ls ?? []).map((l) => pick(l))]));
   }
-  const T = texts.value;
+  const T = texts;
   const C = o.citizens;
   const citizenInfo = Object.fromEntries(
     (C?.personas ?? []).map((p) => [p.id, { name: p.name, concern: p.concern, district: p.homeCode, city: districts.find((d) => d.code === p.homeCode)?.city ?? '' }]),
@@ -171,11 +165,8 @@ export async function mountNight(o: {
     },
     districtName: o.districtName,
     game: {
-      busy: () => ctl.view().turnBar.busy,
-      blocked: () => {
-        const sc = ctl.screen();
-        return sc.kind !== 'game' || sc.game.dialog !== null || sc.game.brief !== null;
-      },
+      busy: () => gameView.turnBar.busy,
+      blocked: () => ctl.storySession() === null || gameView.dialog !== null || gameView.brief !== null,
       nextQuarter: () => ctl.actions.nextQuarter(),
     },
     walkToPlace: (id) => o.city.walkToPlace(id),
@@ -183,7 +174,7 @@ export async function mountNight(o: {
       const live = o.doc.getElementById('city-live');
       if (live !== null) live.textContent = text;
     },
-    fallbackFocus: () => null,
+    fallbackFocus: () => mainFocusTarget(o.doc),
     reducedMotion: () => o.doc.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false,
   });
   o.app.addTurnBlock(ui.turnBlock);
@@ -222,9 +213,9 @@ export async function mountNight(o: {
   };
   // A newly computed quarter starts its night (Requirement 2.3): the Quarter_Brief of a computation opens it. Loading a
   // stored game or starting a new one shows no brief, so it never starts a night by itself.
-  let briefFor: string | null = ctl.view().brief?.quarter ?? null;
+  let briefFor: string | null = gameView.brief?.quarter ?? null;
   ctl.subscribe(() => {
-    const b = ctl.view().brief;
+    const b = gameView.brief;
     if (b !== null && b.quarter !== briefFor) night.startNight(b.quarter);
     briefFor = b?.quarter ?? briefFor;
     ui.update();
@@ -271,6 +262,7 @@ export async function mountNight(o: {
   };
   return {
     openPlace: (id) => ui.openPlace(id, null),
+    promptLabels: { investigate: sceneLabels['investigate'] ?? '', memorial: sceneLabels['memorial.kind'] ?? '' },
     reset: () => night.reset(),
     isNight: () => night.view().phase === 'night',
     talk,

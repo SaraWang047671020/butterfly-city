@@ -595,6 +595,7 @@ async function start(): Promise<void> {
     doc: document,
     host,
     base: BASE_URL,
+    fetchText: (url) => fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${url}: HTTP ${r.status}`)))),
     lang: LOCALE,
     data,
     ctl,
@@ -606,9 +607,8 @@ async function start(): Promise<void> {
     onPhase: () => refreshStory(),
   });
   if (nightMount !== null) {
-    const labels = await fetch(`${BASE_URL}data/scenes.json`).then((r) => r.json() as Promise<{ labels: Record<string, Record<string, string>> }>);
-    placeButtons.C = labels.labels['investigate']?.[LOCALE] ?? '';
-    placeButtons.memorial = labels.labels['memorial.kind']?.[LOCALE] ?? '';
+    placeButtons.C = nightMount.promptLabels.investigate;
+    placeButtons.memorial = nightMount.promptLabels.memorial;
   }
   app.attach(ctl);
 }

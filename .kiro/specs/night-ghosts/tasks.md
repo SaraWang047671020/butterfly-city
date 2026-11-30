@@ -53,4 +53,4 @@ Texts are drafted by Claude Code in both languages and shown to the user before 
   - [x] 9.3 Kind A and B encounters, Investigation dialog, Memory_Scene signs, Memorial_Points, City_Archive
   - [x] 9.4 Citizen talk with the Concern line and the request
 
-- [ ] 10. Finish: neutrality review of every shown text, browser checks (360 to 1920 px, keyboard, reduced motion, both languages, without WebGL, a full game with the Day_Timer off), docs (`product.md`, `structure.md`, `simulation.md` if touched), KIRO-LOG
+- [x] 10. Finish: neutrality review of every shown text, browser checks (360 to 1920 px, keyboard, reduced motion, both languages, without WebGL, a full game with the Day_Timer off), docs (`product.md`, `structure.md`, `simulation.md` if touched), KIRO-LOG
