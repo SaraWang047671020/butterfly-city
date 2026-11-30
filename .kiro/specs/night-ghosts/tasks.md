@@ -22,10 +22,10 @@ Texts are drafted by Claude Code in both languages and shown to the user before 
   - [x] 3.3 Validator in `src/data/night-loader.ts`; table tests (every target at most 70 % of its measured response; no target where the response rounds to 0; no Deadline after 2025Q4)
   - [x] 3.4 Reachability test (Requirement 4.3): per type, an early, a middle and a late start; the Probe with the money moved from social housing starts of the same city and year, budget enforced; the hard target met by the Deadline
 
-- [ ] 4. Outcome Missions in the game layer (revision 2)
-  - [ ] 4.1 `missions.ts` redone: open Missions (at most 2), the seeded Mission_Offer (3, at least two types, one easy, no open area and type twice), accept or decline, the check after each computed quarter (met at once; not met at the Deadline), the givers by type (never Kind C or a Memorial_Point)
-  - [ ] 4.2 `night.ts`: Mission_Ghosts once, in the quarter a Deadline passes unmet
-  - [ ] 4.3 Tests: never more than 2 open; determinism; no tool field or setting in a Mission; met and not met at the right quarter; Missions never change an Engine result (run with and without)
+- [x] 4. Outcome Missions in the game layer (revision 2)
+  - [x] 4.1 `missions.ts` redone: open Missions (at most 2), the seeded Mission_Offer (3, at least two types, one easy, no open area and type twice), accept or decline, the check after each computed quarter (met at once; not met at the Deadline), the givers by type (never Kind C or a Memorial_Point)
+  - [x] 4.2 `night.ts`: Mission_Ghosts once, in the quarter a Deadline passes unmet
+  - [x] 4.3 Tests: never more than 2 open; determinism; no tool field or setting in a Mission; met and not met at the right quarter; Missions never change an Engine result (run with and without)
 
 - [ ] 5. Citizens (revision 2; Requirement 10A)
   - [ ] 5.1 `citizens.json`: `concern` per persona (Ting and Kai commute, Lin elder care, Huang childcare, Mei and Hao rent), the state bands, Huang's household text with a child under 2; validator update

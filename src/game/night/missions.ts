@@ -1,35 +1,18 @@
-// Missions (night-ghosts Requirement 4, design "Missions"). Pure. A Mission must be reachable by the decisions of the
-// day it is picked: the easy types target what the day's policy sets; the hard types target indicators that respond to
-// earlier decisions. Each Mission is asked by a Mission_Giver (Kind A, Kind B or a Model_Ghost, never Kind C or a
-// Memorial_Point). Missions read the session and never change an Engine input or result (Requirement 4.5).
-import { quarterIndex } from '../../simulation/quarter.ts';
+// Outcome Missions (night-ghosts revision 2, Requirement 4, design "Missions"). Pure.
+// A Mission names an Outcome in a place, a target and a Deadline; never a tool field or a setting (4.2). Targets come
+// from the Mission_Table measured with the Engine (task 3). At most 2 Missions are open; an offer of 3 is made at the
+// start of a day WHEN fewer than 2 are open, and the player may accept one or decline. The status of an accepted Mission
+// (open, met, not met) is a pure function of the Mission and the computed results, so it never needs storing and
+// never changes an Engine input or result (4.7).
+import { quarterAt, quarterIndex } from '../../simulation/quarter.ts';
 import type { QuarterKey } from '../../types/data-files.ts';
+import type { MissionConfig, MissionTable, MissionType } from '../../data/night-loader.ts';
 import { hashSeed, mulberry32 } from '../random.ts';
 
-export type MissionTool = 'socialHousing' | 'rentSubsidy' | 'commuterPass';
-export type MissionType = 'startHomes' | 'subsidise' | 'passSupport' | 'fewerAbove' | 'metroRiders';
-export type Track = 'player' | 'real';
+export const MAX_OPEN = 2;
+export const OFFER_SIZE = 3;
 
-export interface MissionRules {
-  /** startHomes: real × factor, at least real + minExtra units. */
-  readonly startHomes: { readonly factor: number; readonly minExtra: number };
-  readonly subsidise: { readonly factor: number };
-  /** passSupport: real subsidy + extra TWD. */
-  readonly passSupport: { readonly extra: number };
-  /** fewerAbove: fewer people above a line than real history by this share of the district's population. */
-  readonly fewerAbove: { readonly share: number };
-  readonly metroRiders: { readonly factor: number };
-}
-
-export const TYPE_TOOL: Readonly<Record<MissionType, MissionTool>> = {
-  startHomes: 'socialHousing',
-  subsidise: 'rentSubsidy',
-  passSupport: 'commuterPass',
-  fewerAbove: 'rentSubsidy',
-  metroRiders: 'commuterPass',
-};
-export const EASY: ReadonlySet<MissionType> = new Set(['startHomes', 'subsidise', 'passSupport']);
-const HARD: readonly MissionType[] = ['fewerAbove', 'metroRiders'];
+export type MissionTypeId = 'fewerAbove' | 'rentBurden' | 'livingCost' | 'metroRiders';
 
 /** A ghost that can ask for Missions: a Kind A or B scene, with the theme it speaks about. */
 export interface GiverScene {
@@ -40,160 +23,161 @@ export interface GiverScene {
   readonly theme: 'rent' | 'transit';
 }
 
-export type Giver = { readonly kind: 'model'; readonly district: string } | { readonly kind: 'A' | 'B'; readonly scene: string };
+/** Who asks (Requirement 4.4): never Kind C or a Memorial_Point. Citizens ask through their talks (task 5). */
+export type Giver =
+  | { readonly kind: 'model'; readonly district: string }
+  | { readonly kind: 'A' | 'B'; readonly scene: string }
+  | { readonly kind: 'citizen'; readonly persona: string };
 
 export interface Mission {
   readonly id: string;
-  readonly type: MissionType;
-  readonly tool: MissionTool;
-  /** A District_Code, or a city name for the city tools. */
+  readonly type: MissionTypeId;
+  /** A District_Code, or a city name for a city type. */
   readonly area: string;
-  readonly quarter: QuarterKey;
+  /** The quarter the Mission was offered and accepted (the Planning_Quarter of that day). */
+  readonly accepted: QuarterKey;
+  /** The last quarter in which it can be met. */
+  readonly deadline: QuarterKey;
+  /** In the unit of the type, as a difference from real history in the better direction (always positive). */
   readonly target: number;
-  /** The real-history value the target is built from (null WHEN missing: the Mission is not offered). */
-  readonly real: number;
   readonly difficulty: 'easy' | 'hard';
+  /** Policy_Tool ids whose Causes move this Outcome here (shown as names only, never a field or a setting). */
+  readonly tools: readonly string[];
   readonly giver: Giver;
 }
 
-/** What Missions read from the game: the policy values and indicators of both tracks. */
+/** What Missions read from the game. */
 export interface MissionWorld {
-  readonly activeTools: readonly MissionTool[];
   readonly districts: readonly { readonly code: string; readonly city: string }[];
   readonly givers: readonly GiverScene[];
-  /** A policy value of a tool field for an area (District_Code or city) in a quarter. */
-  policy(tool: MissionTool, field: string, area: string, quarter: QuarterKey, track: Track): number | null;
-  /** MRT entries of a district in a quarter on a track. */
-  mrtEntries(code: string, quarter: QuarterKey, track: Track): number | null;
-  /** People above a rent, commute or cost-of-living line compared with real history (player − real), in a computed quarter. */
-  ghostDiff(code: string, quarter: QuarterKey): number | null;
-  population(code: string, quarter: QuarterKey): number | null;
+  /** Computed quarters, oldest first. */
+  readonly computed: readonly QuarterKey[];
+  /** The Outcome of a type in an area in a computed quarter: player − real in the better direction; null when missing. */
+  outcome(type: MissionTypeId, area: string, quarter: QuarterKey): number | null;
 }
 
-const FIELD: Readonly<Record<'startHomes' | 'subsidise' | 'passSupport', string>> = {
-  startHomes: 'unitsStarted',
-  subsidise: 'households',
-  passSupport: 'subsidy',
-};
+export type MissionStatus =
+  | { readonly state: 'open'; readonly value: number | null; readonly quartersLeft: number }
+  | { readonly state: 'met'; readonly quarter: QuarterKey; readonly value: number }
+  | { readonly state: 'notMet'; readonly quarter: QuarterKey; readonly value: number | null };
 
-/** The target of a type in an area and quarter, from real history; null WHEN the real value is missing. */
-export function targetOf(r: MissionRules, w: MissionWorld, type: MissionType, area: string, q: QuarterKey): { readonly target: number; readonly real: number } | null {
-  switch (type) {
-    case 'startHomes': {
-      const real = w.policy('socialHousing', FIELD.startHomes, area, q, 'real');
-      return real === null ? null : { real, target: Math.ceil(Math.max(real * r.startHomes.factor, real + r.startHomes.minExtra)) };
-    }
-    case 'subsidise': {
-      const real = w.policy('rentSubsidy', FIELD.subsidise, area, q, 'real');
-      return real === null ? null : { real, target: Math.ceil(real * r.subsidise.factor) };
-    }
-    case 'passSupport': {
-      const real = w.policy('commuterPass', FIELD.passSupport, area, q, 'real');
-      return real === null ? null : { real, target: real + r.passSupport.extra };
-    }
-    case 'fewerAbove': {
-      const pop = w.population(area, q);
-      return pop === null ? null : { real: 0, target: Math.ceil(pop * r.fewerAbove.share) };
-    }
-    case 'metroRiders': {
-      const real = w.mrtEntries(area, q, 'real');
-      return real === null || real <= 0 ? null : { real, target: Math.ceil(real * r.metroRiders.factor) };
-    }
+const typeOf = (config: MissionConfig, id: MissionTypeId): MissionType | undefined => config.types.find((t) => t.id === id);
+
+/**
+ * The status of an accepted Mission after the computed quarters (Requirement 4.5): met in the first computed quarter
+ * from its acceptance to its Deadline whose Outcome reaches the target; not met WHEN the Deadline is computed without it;
+ * open otherwise, with the latest value and the quarters left.
+ */
+export function missionStatus(m: Mission, w: MissionWorld): MissionStatus {
+  const from = quarterIndex(m.accepted);
+  const to = quarterIndex(m.deadline);
+  let latest: number | null = null;
+  for (const q of w.computed) {
+    const qi = quarterIndex(q);
+    if (qi < from || qi > to) continue;
+    const v = w.outcome(m.type, m.area, q);
+    latest = v;
+    if (v !== null && v >= m.target - 1e-9) return { state: 'met', quarter: q, value: v };
   }
+  if (w.computed.some((q) => quarterIndex(q) === to)) return { state: 'notMet', quarter: m.deadline, value: latest };
+  const last = w.computed.length === 0 ? from - 1 : quarterIndex(w.computed[w.computed.length - 1]!);
+  return { state: 'open', value: latest, quartersLeft: to - Math.max(from - 1, last) };
 }
 
-const cityType = (t: MissionType): boolean => t === 'subsidise' || t === 'passSupport';
+/** The accepted Missions still open. */
+export const openMissions = (accepted: readonly Mission[], w: MissionWorld): Mission[] =>
+  accepted.filter((m) => missionStatus(m, w).state === 'open');
 
-function giverFor(w: MissionWorld, type: MissionType, area: string, rand: () => number): Giver {
-  const theme: GiverScene['theme'] = type === 'passSupport' || type === 'metroRiders' ? 'transit' : 'rent';
-  const inArea = w.givers.filter((g) => g.theme === theme && (cityType(type) ? g.city === area : g.district === area));
-  const anywhere = w.givers.filter((g) => g.theme === theme);
-  const pool = inArea.length > 0 ? inArea : theme === 'transit' ? anywhere : [];
-  // A Model_Ghost speaks for its district half of the time, and always WHEN no scene fits.
-  if (pool.length === 0 || (theme === 'rent' && rand() < 0.5)) {
-    const district = cityType(type) ? (w.districts.filter((d) => d.city === area)[0]?.code ?? area) : area;
-    return { kind: 'model', district };
+/** Whether a Mission may be accepted now: fewer than 2 open and not the same type and area as an open one. */
+export function canAccept(m: Mission, accepted: readonly Mission[], w: MissionWorld): boolean {
+  const open = openMissions(accepted, w);
+  return open.length < MAX_OPEN && !open.some((o) => o.type === m.type && o.area === m.area) && !accepted.some((a) => a.id === m.id);
+}
+
+function giverFor(w: MissionWorld, type: MissionTypeId, area: string, rand: () => number): Giver {
+  if (type === 'metroRiders') {
+    const inCity = w.givers.filter((g) => g.theme === 'transit' && g.city === area);
+    const pool = inCity.length > 0 ? inCity : w.givers.filter((g) => g.theme === 'transit');
+    if (pool.length > 0) {
+      const g = pool[Math.floor(rand() * pool.length)]!;
+      return { kind: g.kind, scene: g.scene };
+    }
+    return { kind: 'model', district: w.districts.find((d) => d.city === area)?.code ?? area };
   }
-  const g = pool[Math.floor(rand() * pool.length)]!;
-  return { kind: g.kind, scene: g.scene };
+  // fewerAbove and rentBurden: a Kind B ghost of the district half of the time; livingCost: a Model_Ghost.
+  const b = type === 'livingCost' ? [] : w.givers.filter((g) => g.kind === 'B' && g.district === area);
+  if (b.length > 0 && rand() < 0.5) {
+    const g = b[Math.floor(rand() * b.length)]!;
+    return { kind: g.kind, scene: g.scene };
+  }
+  return { kind: 'model', district: area };
+}
+
+/** A Mission of a type in an area accepted in quarter `q`, or null WHEN the table has no target there. */
+export function missionAt(
+  config: MissionConfig,
+  table: MissionTable,
+  type: MissionTypeId,
+  area: string,
+  q: QuarterKey,
+  difficulty: 'easy' | 'hard',
+  giver: Giver,
+): Mission | null {
+  const t = typeOf(config, type);
+  const qi = quarterIndex(q);
+  const e = table.entries[type]?.[area]?.[String(qi)];
+  if (t === undefined || e === undefined) return null;
+  return {
+    id: `${type}:${area}:${q}`,
+    type,
+    area,
+    accepted: q,
+    deadline: quarterAt(qi + t.deadlineQuarters - 1),
+    target: difficulty === 'easy' ? e.easy : e.hard,
+    difficulty,
+    tools: e.tools,
+    giver,
+  };
 }
 
 /**
- * The Mission_Offer of a day (Requirement 4.1): 3 Missions of at least 2 types, one easy and one hard; the easy one
- * rotates over the Active_Tools by quarter, so every tool appears at least once in a year. Seeded: the same game gives
- * the same offer. Missions whose real value is missing are not offered.
+ * The Mission_Offer of the day starting in `q` (Requirement 4.4): none WHEN 2 Missions are open; otherwise up to 3
+ * Missions of at least two types (when two have a target), the first easy and the others hard, from areas with a
+ * target, none of the same type and area as an open Mission. Seeded by the seed and the quarter.
  */
-export function missionOffer(r: MissionRules, w: MissionWorld, seed: number, q: QuarterKey): Mission[] {
+export function missionOffer(config: MissionConfig, table: MissionTable, w: MissionWorld, accepted: readonly Mission[], seed: number, q: QuarterKey): Mission[] {
+  const open = openMissions(accepted, w);
+  if (open.length >= MAX_OPEN) return [];
   const rand = mulberry32(hashSeed(`${seed}:missions:${q}`));
-  const tools = w.activeTools;
-  if (tools.length === 0 || w.districts.length === 0) return [];
-  const cities = [...new Set(w.districts.map((d) => d.city))].sort();
-  const pick = <T>(xs: readonly T[]): T => xs[Math.floor(rand() * xs.length)]!;
-  const make = (type: MissionType): Mission | null => {
-    if (!tools.includes(TYPE_TOOL[type]) && type !== 'fewerAbove') return null;
-    const area = cityType(type) ? pick(cities) : pick(w.districts).code;
-    const t = targetOf(r, w, type, area, q);
-    if (t === null) return null;
-    return {
-      id: `${type}:${area}:${q}`,
-      type,
-      tool: TYPE_TOOL[type],
-      area,
-      quarter: q,
-      target: t.target,
-      real: t.real,
-      difficulty: EASY.has(type) ? 'easy' : 'hard',
-      giver: giverFor(w, type, area, rand),
-    };
-  };
-  const easyTypes = (['startHomes', 'subsidise', 'passSupport'] as const).filter((t) => tools.includes(TYPE_TOOL[t]));
-  const rotate = easyTypes[quarterIndex(q) % Math.max(1, easyTypes.length)];
-  const wanted: MissionType[] = [];
-  if (rotate !== undefined) wanted.push(rotate);
-  wanted.push(pick(HARD));
-  const rest = [...easyTypes, ...HARD].filter((t) => !wanted.includes(t));
-  if (rest.length > 0) wanted.push(pick(rest));
+  const qi = String(quarterIndex(q));
+  const areasOf = (type: MissionTypeId): string[] =>
+    Object.keys(table.entries[type] ?? {})
+      .filter((a) => table.entries[type]?.[a]?.[qi] !== undefined && !open.some((o) => o.type === type && o.area === a))
+      .sort();
+  const types = (config.types.map((t) => t.id) as MissionTypeId[]).filter((t) => areasOf(t).length > 0);
+  if (types.length === 0) return [];
+  // Shuffle the types (Fisher-Yates with the seeded generator); the first two differ, the third is any type.
+  const order = [...types];
+  for (let i = order.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(rand() * (i + 1));
+    [order[i], order[j]] = [order[j]!, order[i]!];
+  }
+  const picks: MissionTypeId[] = [order[0]!, order[1 % order.length]!, order[Math.floor(rand() * order.length)]!];
   const out: Mission[] = [];
-  for (const type of wanted) {
-    for (let attempt = 0; attempt < 5; attempt++) {
-      const m = make(type);
-      if (m !== null && !out.some((x) => x.id === m.id)) {
-        out.push(m);
-        break;
-      }
-    }
-  }
-  return out;
+  picks.forEach((type, k) => {
+    const areas = areasOf(type).filter((a) => !out.some((m) => m.type === type && m.area === a));
+    if (areas.length === 0) return;
+    const area = areas[Math.floor(rand() * areas.length)]!;
+    const m = missionAt(config, table, type, area, q, k === 0 ? 'easy' : 'hard', giverFor(w, type, area, rand));
+    if (m !== null) out.push(m);
+  });
+  return out.slice(0, OFFER_SIZE);
 }
 
-export interface MissionResult {
-  readonly mission: Mission;
-  /** The player's value of the computed quarter; null WHEN missing (the Mission counts as not met). */
-  readonly value: number | null;
-  readonly met: boolean;
-}
-
-/** Checks a picked Mission against the computed quarter (Requirement 4.4). */
-export function checkMission(w: MissionWorld, m: Mission): MissionResult {
-  let value: number | null;
-  let met: boolean;
-  switch (m.type) {
-    case 'startHomes':
-    case 'subsidise':
-    case 'passSupport':
-      value = w.policy(m.tool, FIELD[m.type], m.area, m.quarter, 'player');
-      met = value !== null && value >= m.target;
-      break;
-    case 'fewerAbove': {
-      const d = w.ghostDiff(m.area, m.quarter);
-      value = d === null ? null : -d;
-      met = value !== null && value >= m.target;
-      break;
-    }
-    case 'metroRiders':
-      value = w.mrtEntries(m.area, m.quarter, 'player');
-      met = value !== null && value >= m.target;
-      break;
-  }
-  return { mission: m, value, met };
+/** The Missions whose Deadline passed unmet in quarter `q` (their Mission_Ghosts come that night). */
+export function failedIn(accepted: readonly Mission[], w: MissionWorld, q: QuarterKey): Mission[] {
+  return accepted.filter((m) => {
+    const s = missionStatus(m, w);
+    return s.state === 'notMet' && s.quarter === q;
+  });
 }

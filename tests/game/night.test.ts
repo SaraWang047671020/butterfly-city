@@ -2,17 +2,24 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 
-import { checkMission, missionOffer, type MissionRules, type MissionWorld } from '../../src/game/night/missions.ts';
+import type { MissionConfig, MissionTable } from '../../src/data/night-loader.ts';
+import { canAccept, failedIn, MAX_OPEN, missionAt, missionOffer, missionStatus, openMissions, type Mission, type MissionTypeId, type MissionWorld } from '../../src/game/night/missions.ts';
 import { MISSION_GHOSTS, missionGhosts, nextDay, nightOf, SWALLOW_AT } from '../../src/game/night/night.ts';
 import { announceAt, clock, DEFAULT_LENGTH, extend, MIN_LENGTH, newDay, pause, resume, tick, turnOff } from '../../src/game/night/timer.ts';
-import { quarterAt } from '../../src/simulation/quarter.ts';
+import { quarterAt, quarterIndex } from '../../src/simulation/quarter.ts';
+import type { QuarterKey } from '../../src/types/data-files.ts';
 
-const RULES: MissionRules = {
-  startHomes: { factor: 1.1, minExtra: 50 },
-  subsidise: { factor: 1.1 },
-  passSupport: { extra: 100 },
-  fewerAbove: { share: 0.01 },
-  metroRiders: { factor: 1.02 },
+const CONFIG: MissionConfig = {
+  budgetShare: 0.015,
+  targetShares: { easy: 0.4, hard: 0.7 },
+  toolShare: 0.1,
+  types: [
+    { id: 'fewerAbove', outcome: 'ghostPersons', area: 'district', deadlineQuarters: 6, step: 10, unit: 'persons', better: 'lower', sources: ['h'] },
+    { id: 'rentBurden', outcome: 'rentBurden', area: 'district', deadlineQuarters: 8, step: 0.01, unit: 'percentage points', better: 'lower', sources: ['h'] },
+    { id: 'livingCost', outcome: 'livingCostBurden', area: 'district', deadlineQuarters: 4, step: 0.01, unit: 'percentage points', better: 'lower', sources: ['h'] },
+    { id: 'metroRiders', outcome: 'mrtEntries', area: 'city', deadlineQuarters: 4, step: 0.1, unit: 'percent', better: 'higher', sources: ['h'] },
+  ],
+  probes: [],
 };
 
 const DISTRICTS = [
@@ -21,22 +28,36 @@ const DISTRICTS = [
   { code: '65000010', city: 'New Taipei' },
 ];
 
-/** A world where the player's values are the real ones times `f` (policy) and `g` (MRT); ghostDiff is `diff`. */
-function world(f = 1, g = 1, diff = 0, tools: MissionWorld['activeTools'] = ['socialHousing', 'rentSubsidy', 'commuterPass']): MissionWorld {
-  const real = { unitsStarted: 200, households: 9000, subsidy: 0 } as Record<string, number>;
+/** Every district (and city) has an entry of every type in every quarter whose Deadline is within the game. */
+function tableOf(): MissionTable {
+  const entries: Record<string, Record<string, Record<string, unknown>>> = {};
+  for (const t of CONFIG.types) {
+    const areas = t.area === 'city' ? ['Taipei', 'New Taipei'] : DISTRICTS.map((d) => d.code);
+    for (const area of areas) {
+      for (let q = 0; q + t.deadlineQuarters - 1 <= 43; q += 1) {
+        ((entries[t.id] ??= {})[area] ??= {})[String(q)] = { best: 100, easy: 40, hard: 70, probe: 'elderCare.places', tools: ['elderCare', 'childcare'] };
+      }
+    }
+  }
+  return { schemaVersion: 1, entries: entries as MissionTable['entries'], probes: [], runs: 0 };
+}
+const TABLE = tableOf();
+
+/** A world whose Outcome is `value(type, area, quarter)` in every computed quarter up to `last`. */
+function world(last: number, value: (type: MissionTypeId, area: string, q: QuarterKey) => number | null = () => 0): MissionWorld {
   return {
-    activeTools: tools,
     districts: DISTRICTS,
     givers: [
       { scene: '5.2', kind: 'A', district: '63000030', city: 'Taipei', theme: 'transit' },
       { scene: '4.3', kind: 'B', district: '63000070', city: 'Taipei', theme: 'rent' },
     ],
-    policy: (_tool, field, _area, _q, t) => (real[field] ?? 0) * (t === 'player' ? f : 1) + (t === 'player' && field === 'subsidy' ? (f - 1) * 1000 : 0),
-    mrtEntries: (_c, _q, t) => 1_000_000 * (t === 'player' ? g : 1),
-    ghostDiff: () => diff,
-    population: () => 200_000,
+    computed: Array.from({ length: last + 1 }, (_, i) => quarterAt(i)),
+    outcome: value,
   };
 }
+
+const mission = (type: MissionTypeId, area: string, q: QuarterKey, difficulty: 'easy' | 'hard' = 'hard'): Mission =>
+  missionAt(CONFIG, TABLE, type, area, q, difficulty, { kind: 'model', district: area })!;
 
 describe('Day_Timer (Requirement 3)', () => {
   it('a new game starts at 5 minutes and counts down to Next quarter', () => {
@@ -79,77 +100,77 @@ describe('Day_Timer (Requirement 3)', () => {
   });
 });
 
-describe('Mission_Offer (Requirement 4.1, 4.2)', () => {
-  it('3 Missions of at least 2 types, one easy and one hard, never from a Kind C giver', () => {
+describe('outcome Missions (revision 2, Requirement 4)', () => {
+  it('an offer has 3 Missions of at least 2 types, the first easy, never from Kind C, and names no tool field or setting', () => {
     fc.assert(
-      fc.property(fc.integer(), fc.integer({ min: 0, max: 43 }), (seed, i) => {
-        const offer = missionOffer(RULES, world(), seed, quarterAt(i));
+      fc.property(fc.integer(), fc.integer({ min: 1, max: 36 }), (seed, i) => {
+        const q = quarterAt(i);
+        const offer = missionOffer(CONFIG, TABLE, world(i - 1), [], seed, q);
         expect(offer).toHaveLength(3);
         expect(new Set(offer.map((m) => m.type)).size).toBeGreaterThanOrEqual(2);
-        expect(offer.some((m) => m.difficulty === 'easy')).toBe(true);
-        expect(offer.some((m) => m.difficulty === 'hard')).toBe(true);
-        for (const m of offer) expect(['model', 'A', 'B']).toContain(m.giver.kind);
+        expect(offer[0]!.difficulty).toBe('easy');
+        for (const m of offer) {
+          expect(['model', 'A', 'B']).toContain(m.giver.kind);
+          expect(quarterIndex(m.deadline) - quarterIndex(m.accepted) + 1).toBe(CONFIG.types.find((t) => t.id === m.type)!.deadlineQuarters);
+          const text = JSON.stringify(m);
+          for (const field of ['places', 'unitsMatched', 'amount', 'households', 'mrtFareChange', 'unitsStarted', 'Rate']) expect(text).not.toContain(field);
+        }
       }),
     );
   });
 
-  it('is deterministic; the easy type rotates so every Active_Tool appears within a year', () => {
+  it('is deterministic for the same seed, quarter and open Missions', () => {
     fc.assert(
-      fc.property(fc.integer(), fc.integer({ min: 0, max: 40 }), (seed, i) => {
+      fc.property(fc.integer(), fc.integer({ min: 1, max: 36 }), (seed, i) => {
         const q = quarterAt(i);
-        expect(missionOffer(RULES, world(), seed, q)).toEqual(missionOffer(RULES, world(), seed, q));
-        const tools = new Set([0, 1, 2, 3].flatMap((k) => missionOffer(RULES, world(), seed, quarterAt(i + k)).map((m) => m.tool)));
-        expect(tools).toEqual(new Set(['socialHousing', 'rentSubsidy', 'commuterPass']));
+        expect(missionOffer(CONFIG, TABLE, world(i - 1), [], seed, q)).toEqual(missionOffer(CONFIG, TABLE, world(i - 1), [], seed, q));
       }),
     );
   });
 
-  it('offers only the tools that are active', () => {
-    const offer = missionOffer(RULES, world(1, 1, 0, ['socialHousing']), 1, '2017Q1');
-    for (const m of offer) expect(['startHomes', 'fewerAbove', 'metroRiders']).toContain(m.type);
+  it('never more than 2 open: no offer with 2 open, no third accepted, no same type and area twice', () => {
+    const a = mission('livingCost', '63000070', '2018Q1');
+    const b = mission('rentBurden', '63000030', '2018Q1');
+    const w = world(quarterIndex('2017Q4'));
+    expect(missionOffer(CONFIG, TABLE, w, [a, b], 1, '2018Q1')).toEqual([]);
+    expect(canAccept(mission('fewerAbove', '65000010', '2018Q1'), [a, b], w)).toBe(false);
+    expect(canAccept(mission('livingCost', '63000070', '2018Q2'), [a], w)).toBe(false);
+    expect(canAccept(mission('livingCost', '63000030', '2018Q1'), [a], w)).toBe(true);
+    for (let s = 0; s < 50; s += 1) {
+      for (const m of missionOffer(CONFIG, TABLE, w, [a], s, '2018Q1')) expect(m.type === a.type && m.area === a.area).toBe(false);
+    }
+    expect(MAX_OPEN).toBe(2);
   });
 
-  it('targets: real × 1.1 and at least real + 50 homes; real + NT$100 pass subsidy; 1 % of the people', () => {
-    const offer = [0, 1, 2, 3, 4, 5, 6, 7].flatMap((s) => missionOffer(RULES, world(), s, '2018Q1'));
-    for (const m of offer) {
-      if (m.type === 'startHomes') expect(m.target).toBe(250);
-      if (m.type === 'subsidise') expect(m.target).toBe(9900);
-      if (m.type === 'passSupport') expect(m.target).toBe(100);
-      if (m.type === 'fewerAbove') expect(m.target).toBe(2000);
-      if (m.type === 'metroRiders') expect(m.target).toBe(1_020_000);
+  it('offers no Mission whose Deadline is after 2025Q4', () => {
+    for (let s = 0; s < 30; s += 1) {
+      for (const m of missionOffer(CONFIG, TABLE, world(40), [], s, '2025Q2')) expect(quarterIndex(m.deadline)).toBeLessThanOrEqual(43);
     }
+    expect(missionAt(CONFIG, TABLE, 'rentBurden', '63000070', '2025Q1', 'hard', { kind: 'model', district: '63000070' })).toBeNull();
+  });
+
+  it('is met in the first computed quarter that reaches the target, not met at the Deadline, open before', () => {
+    const m = mission('livingCost', '63000070', '2018Q1'); // Deadline 2018Q4, target 70
+    const at = (q: QuarterKey, v: number) => (_t: MissionTypeId, _a: string, x: QuarterKey) => (x === q ? v : 10);
+    expect(missionStatus(m, world(quarterIndex('2017Q4')))).toEqual({ state: 'open', value: null, quartersLeft: 4 });
+    expect(missionStatus(m, world(quarterIndex('2018Q2'), at('2018Q2', 30)))).toEqual({ state: 'open', value: 30, quartersLeft: 2 });
+    expect(missionStatus(m, world(quarterIndex('2018Q3'), at('2018Q3', 70)))).toEqual({ state: 'met', quarter: '2018Q3', value: 70 });
+    expect(missionStatus(m, world(quarterIndex('2019Q2'), at('2018Q3', 70))).state).toBe('met');
+    const late = world(quarterIndex('2019Q2'), at('2019Q1', 99));
+    expect(missionStatus(m, late)).toEqual({ state: 'notMet', quarter: '2018Q4', value: 10 });
+    expect(failedIn([m], late, '2018Q4')).toEqual([m]);
+    expect(failedIn([m], late, '2019Q1')).toEqual([]);
+    expect(openMissions([m], late)).toEqual([]);
   });
 });
 
-describe('checking a Mission (Requirement 4.4)', () => {
-  const offerOf = (type: string) => {
-    for (let s = 0; s < 200; s++) {
-      const m = missionOffer(RULES, world(), s, '2018Q1').find((x) => x.type === type);
-      if (m !== undefined) return m;
-    }
-    throw new Error(type);
-  };
+describe('the night (Requirement 5, revision 2)', () => {
+  const failed = (area: string): Mission => mission(area === 'Taipei' ? 'metroRiders' : 'livingCost', area, '2018Q1');
 
-  it('met at or above the target, not met below; real history is never enough for an easy Mission', () => {
-    const homes = offerOf('startHomes');
-    expect(checkMission(world(1), homes).met).toBe(false);
-    expect(checkMission(world(1.25), homes).met).toBe(true);
-    const fewer = offerOf('fewerAbove');
-    expect(checkMission(world(1, 1, -1999), fewer).met).toBe(false);
-    expect(checkMission(world(1, 1, -2000), fewer)).toMatchObject({ met: true, value: 2000 });
-    const metro = offerOf('metroRiders');
-    expect(checkMission(world(1, 1.03), metro).met).toBe(true);
-  });
-});
-
-describe('the night (Requirement 5)', () => {
-  const result = (met: boolean, area = '63000070') => ({ mission: { area } as never, value: 0, met });
-
-  it('a Mission not met adds 3 Mission_Ghosts to its district, or 1 to each of the 3 most haunted districts of a city', () => {
-    expect(missionGhosts(result(true), () => [], () => 0)).toEqual([]);
-    expect(missionGhosts(null, () => [], () => 0)).toEqual([]);
-    expect(missionGhosts(result(false), () => [], () => 0)).toEqual([{ district: '63000070', count: MISSION_GHOSTS }]);
-    const city = missionGhosts(result(false, 'Taipei'), () => ['a', 'b', 'c', 'd'], (d) => ({ a: 1, b: 5, c: 5, d: 9 })[d] ?? 0);
+  it('a Mission whose Deadline passed unmet adds 3 Mission_Ghosts to its district, or 1 to each of the 3 most haunted districts of a city', () => {
+    expect(missionGhosts([], () => [], () => 0)).toEqual([]);
+    expect(missionGhosts([failed('63000070')], () => [], () => 0)).toEqual([{ district: '63000070', count: MISSION_GHOSTS }]);
+    const city = missionGhosts([failed('Taipei')], () => ['a', 'b', 'c', 'd'], (d) => ({ a: 1, b: 5, c: 5, d: 9 })[d] ?? 0);
     expect(city).toEqual([
       { district: 'd', count: 1 },
       { district: 'b', count: 1 },
@@ -165,10 +186,11 @@ describe('the night (Requirement 5)', () => {
     ]);
   });
 
-  it('the next day is shorter only after a Mission not met', () => {
-    expect(nextDay(300, result(false), false).length).toBe(270);
-    expect(nextDay(300, result(true), false).length).toBe(300);
-    expect(nextDay(300, result(false), true).length).toBe(300);
+  it('the next day is shorter for each Mission that failed that night; off means no shortening', () => {
+    expect(nextDay(300, [failed('63000070')], false).length).toBe(270);
+    expect(nextDay(300, [failed('63000070'), failed('63000030')], false).length).toBe(240);
+    expect(nextDay(300, [], false).length).toBe(300);
+    expect(nextDay(300, [failed('63000070')], true).length).toBe(300);
   });
 });
 
@@ -210,5 +232,30 @@ describe('scenes (Requirements 6 to 9)', () => {
     expect(complete(s, p)).toBe(true);
     expect(canAddToHeritage(s, p)).toBe(true);
     expect(canAddToHeritage({ id: 'x', kind: 'A', steps: [] }, { found: [] })).toBe(false);
+  });
+});
+
+describe('Missions never touch the Engine (revision 2, Requirement 4.7)', () => {
+  it('missions.ts and night.ts import nothing of the Engine but quarter arithmetic', async () => {
+    const { readFileSync } = await import('node:fs');
+    for (const f of ['src/game/night/missions.ts', 'src/game/night/night.ts']) {
+      const imports = [...readFileSync(f, 'utf8').matchAll(/from '([^']+)'/g)].map((m) => m[1]!);
+      for (const i of imports) if (i.includes('simulation/')) expect(i).toMatch(/simulation\/quarter\.ts$/);
+    }
+  });
+
+  it('leaves its inputs unchanged (deep-frozen table, world and accepted list)', () => {
+    const freeze = <T>(o: T): T => {
+      if (o !== null && typeof o === 'object') {
+        Object.freeze(o);
+        for (const v of Object.values(o as object)) freeze(v);
+      }
+      return o;
+    };
+    const table = freeze(structuredClone(TABLE));
+    const accepted = freeze([mission('livingCost', '63000070', '2018Q1')]);
+    const w = freeze(world(quarterIndex('2018Q2')));
+    expect(() => missionOffer(CONFIG, table, w, accepted, 3, '2018Q3')).not.toThrow();
+    expect(() => missionStatus(accepted[0]!, w)).not.toThrow();
   });
 });
