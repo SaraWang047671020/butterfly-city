@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 4 (draft, 2026-11-30): Scene_Database records, Kind A (13)
+# night-ghosts texts, batch 4 (2026-11-30): Scene_Database records, Kind A (13)
 
-Drafted by Claude Code for task 6.4 after the place list was approved (「第三批核准」). Each record holds the legend, told as a legend (「聽說」 / "it is said"), what the place is today, and its sources (title, publisher, URL, access date 2026-11-24, from `data/research/night-ghosts-folklore-2026-11-24.md`, the 5.1 and 5.2 rows of `night-ghosts-dark-history-2026-11-24.md` and the coordinates of `night-ghosts-scenes-folklore-coords-2026-11-24.md`). The Ghost_Lines are batch 2. Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 after the place list was approved (「第三批核准」). Each record holds the legend, told as a legend (「聽說」 / "it is said"), what the place is today, and its sources (title, publisher, URL, access date 2026-11-24, from `data/research/night-ghosts-folklore-2026-11-24.md`, the 5.1 and 5.2 rows of `night-ghosts-dark-history-2026-11-24.md` and the coordinates of `night-ghosts-scenes-folklore-coords-2026-11-24.md`). The Ghost_Lines are batch 2. Approved by the user on 2026-11-30 (「第四批核准」), with both proposals (four headlines shown as 「新聞報導（標題含對死亡的描述，不在遊戲中顯示）」; two legends about real deaths left out).
 
 Self-review (task 6.5): no banned term; no real person named (the 西門紅樓 claim is left without its speaker); no legend of a death of a real, identifiable person is retold (the 台金戲院 legend of a buried worker and the 北宜公路 1972 bus crash are left out); legends in the sources that are only "ranked among haunted roads" are told as exactly that.
 
