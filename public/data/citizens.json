@@ -4,7 +4,8 @@
     "Draft content for the story-layer spec. Personas are illustrative households, not real people.",
     "A persona's numbers are never typed here. Each quarter they are computed from simulation output for the persona's districts: rent = district median rent per m2 x dwellingSize; income = the incomePercentile point of the district household income distribution used by the ghost rule; commute = commute matrix minutes from homeDistrict to workDistrict.",
     "Template states use four lines. rentGhostThreshold = ghost.rentThreshold.value and commuteGhostThreshold = ghost.commuteThreshold.value (central Scenario); commuteRiskThreshold = ghost.commuteThreshold.range.low; rentRiskThreshold comes from the thresholds block below, because the 30% line is a display line only and is not an engine parameter. Placeholders in braces are filled by the narrative code; numbers are formatted by the UI.",
-    "Text follows neutrality.md: what the numbers are, no verdicts, no causes. Causes are shown only in the Why? view."
+    "Text follows neutrality.md: what the numbers are, no verdicts, no causes. Causes are shown only in the Why? view.",
+    "night-ghosts revision 2 (2026-11-30): each persona has a Concern (user approval 「需求核准，照建議」); Huang's household text with a child under 2 comes with the task 6 texts."
   ],
   "thresholds": {
     "rentRisk": {
@@ -52,7 +53,8 @@
       "picker": {
         "en": "25, renter in Zhonghe, works in Xinyi",
         "zh-Hant": "25 歲，中和區租屋，在信義區上班"
-      }
+      },
+      "concern": "commute"
     },
     {
       "id": "lin-wanhua",
@@ -79,7 +81,8 @@
       "picker": {
         "en": "72, lives alone, renter in Wanhua",
         "zh-Hant": "72 歲，獨居，萬華區租屋"
-      }
+      },
+      "concern": "elderCare"
     },
     {
       "id": "huang-banqiao",
@@ -106,7 +109,8 @@
       "picker": {
         "en": "Dual-income family of four, renters in Banqiao",
         "zh-Hant": "雙薪四口之家，板橋區租屋"
-      }
+      },
+      "concern": "childcare"
     },
     {
       "id": "kai-tamsui",
@@ -133,7 +137,8 @@
       "picker": {
         "en": "31, renter in Tamsui, works in Neihu",
         "zh-Hant": "31 歲，淡水區租屋，在內湖區上班"
-      }
+      },
+      "concern": "commute"
     },
     {
       "id": "mei-daan",
@@ -160,7 +165,8 @@
       "picker": {
         "en": "34, renter in Da'an, works in Da'an",
         "zh-Hant": "34 歲，大安區租屋，在大安區上班"
-      }
+      },
+      "concern": "rent"
     },
     {
       "id": "hao-sanchong",
@@ -187,7 +193,8 @@
       "picker": {
         "en": "41, single parent, renter in Sanchong",
         "zh-Hant": "41 歲，單親，三重區租屋"
-      }
+      },
+      "concern": "rent"
     }
   ],
   "templates": {
@@ -273,5 +280,12 @@
         "zh-Hant": "{homeDistrict}的其他家戶有不同的結果。行政區資料列出每一季有多少人超過界線。"
       }
     }
+  },
+  "concernBands": {
+    "note": "night-ghosts revision 2 (design approved by the user on 2026-11-30): a Citizen's Outcome is about the same as real history WHEN the difference is below the band, in the unit of the Mission type of the Concern (one shown step of missions.json). Game rule, not a policy target.",
+    "rent": 0.01,
+    "commute": 0.1,
+    "childcare": 0.01,
+    "elderCare": 0.01
   }
 }

@@ -7,8 +7,13 @@ import { localTextProblem, type LocalText } from './character-loader.ts';
 
 export type Lang = 'en' | 'zh-Hant';
 
+/** night-ghosts revision 2: the cost that matters most to a Citizen. */
+export type Concern = 'rent' | 'commute' | 'childcare' | 'elderCare';
+export const CONCERNS: readonly Concern[] = ['rent', 'commute', 'childcare', 'elderCare'];
+
 export interface Persona {
   readonly id: string;
+  readonly concern: Concern;
   readonly name: string;
   readonly homeDistrict: string;
   readonly homeCode: string;
@@ -28,6 +33,8 @@ export interface CitizenFile {
     readonly commuteMonth: { readonly tripsPerDay: number; readonly workdaysPerMonth: number };
   };
   readonly templates: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  /** night-ghosts revision 2: below this difference a Concern's Outcome is "about the same" as real history. */
+  readonly concernBands: Readonly<Record<Concern, number>>;
 }
 
 export interface IncomeSpread {
@@ -96,7 +103,14 @@ export function validateCitizenFile(x: unknown, districtCodes: ReadonlySet<strin
     if (!num(p['dwellingSize']) || (p['dwellingSize'] as number) <= 0) return fail(`${at}.dwellingSize must be positive`);
     const pc = p['incomePercentile'];
     if (!num(pc) || pc <= 0 || pc >= 100) return fail(`${at}.incomePercentile must be between 0 and 100`);
+    if (!(CONCERNS as readonly unknown[]).includes(p['concern'])) return fail(`${at}.concern must be one of ${CONCERNS.join(', ')}`);
   }
+  const covered = new Set((ps as Record<string, unknown>[]).map((p) => p['concern']));
+  const missing = CONCERNS.filter((c) => !covered.has(c));
+  if (missing.length > 0) return fail(`citizens.json: no persona has the concern ${missing.join(', ')}`);
+  const bands = x['concernBands'];
+  if (!isObj(bands)) return fail('citizens.json: concernBands missing');
+  for (const c of CONCERNS) if (!num(bands[c]) || (bands[c] as number) <= 0) return fail(`citizens.json: concernBands.${c} must be positive`);
   const t = x['templates'];
   if (!isObj(t)) return fail('citizens.json: templates missing');
   for (const [group, states] of Object.entries(t)) {

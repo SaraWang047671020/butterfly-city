@@ -27,10 +27,10 @@ Texts are drafted by Claude Code in both languages and shown to the user before 
   - [x] 4.2 `night.ts`: Mission_Ghosts once, in the quarter a Deadline passes unmet
   - [x] 4.3 Tests: never more than 2 open; determinism; no tool field or setting in a Mission; met and not met at the right quarter; Missions never change an Engine result (run with and without)
 
-- [ ] 5. Citizens (revision 2; Requirement 10A)
-  - [ ] 5.1 `citizens.json`: `concern` per persona (Ting and Kai commute, Lin elder care, Huang childcare, Mei and Hao rent), the state bands, Huang's household text with a child under 2; validator update
-  - [ ] 5.2 `src/game/night/citizens.ts`: the Concern state from the Engine results (better, about the same, worse), the seeded Citizen_Line pick, the Citizen's Mission request
-  - [ ] 5.3 Tests: state bands, determinism, a request is a Mission of the Concern's type in the home area, never a third open Mission
+- [x] 5. Citizens (revision 2; Requirement 10A)
+  - [x] 5.1 `citizens.json`: `concern` per persona (Ting and Kai commute, Lin elder care, Huang childcare, Mei and Hao rent), the state bands; validator update (Huang's household text with a child under 2 moved to 6.3, as it is shown text)
+  - [x] 5.2 `src/game/night/citizens.ts`: the Concern state from the Engine results (better, about the same, worse), the seeded Citizen_Line pick, the Citizen's Mission request
+  - [x] 5.3 Tests: state bands, determinism, a request is a Mission of the Concern's type in the home area, never a third open Mission
 
 - [ ] 6. Texts (drafts for the user's approval, both languages)
   - [ ] 6.1 Mission texts: the four types (offer, open, met, not met), the dialog labels, the "tools that move this result here" line
