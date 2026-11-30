@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 5 (draft, 2026-11-30): Scene_Database records, Kind B (3)
+# night-ghosts texts, batch 5 (2026-11-30): Scene_Database records, Kind B (3)
 
-Drafted by Claude Code for task 6.4 after batch 4 was approved (「第四批核准」). Facts, archive items and licences from `data/research/night-ghosts-scenes-disasters-memory-2026-11-24.md`, Part 2 (sources accessed 2026-11-24). The ghosts and their meet, ask, met and notMet lines are batch 2. Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 after batch 4 was approved (「第四批核准」). Facts, archive items and licences from `data/research/night-ghosts-scenes-disasters-memory-2026-11-24.md`, Part 2 (sources accessed 2026-11-24). The ghosts and their meet, ask, met and notMet lines are batch 2. Approved by the user on 2026-11-30 (「第五批核准」), with the three proposals.
 
 Each record holds: the ghost's question at night (invented, labelled 「虛構」), 2 to 4 Investigation steps (a place to go, a sourced fact, an archive item), two endings (invented, by whether the player adds the place to the Heritage_Plan), and the Heritage_Plan text. The steps are facts, not invented; no ending is a verdict.
 
