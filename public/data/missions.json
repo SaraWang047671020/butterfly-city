@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "notes": "night-ghosts revision 2 (design approved by the user on 2026-11-30, 「設計核准」): outcome Missions. Game rules, not policy targets: the Deadlines, the probe budget share, the target shares and the shown steps are design choices of the game. Targets are measured with the Engine by scripts/build-missions.ts (npm run missions) into public/data/mission-table.json. Mission texts approved by the user on 2026-11-30 (texts-batch1.md, task 7.1).",
+  "rule": {
+    "en": "Game rule, not a policy target.",
+    "zh-Hant": "遊戲規則，不是政策目標。"
+  },
+  "budgetShare": 0.015,
+  "targetShares": {
+    "easy": 0.4,
+    "hard": 0.7
+  },
+  "toolShare": 0.1,
+  "types": [
+    {
+      "id": "fewerAbove",
+      "outcome": "ghostPersons",
+      "area": "district",
+      "deadlineQuarters": 6,
+      "step": 10,
+      "unit": "persons",
+      "better": "lower",
+      "sources": [
+        "history:population",
+        "history:rent",
+        "history:householdIncome"
+      ]
+    },
+    {
+      "id": "rentBurden",
+      "outcome": "rentBurden",
+      "area": "district",
+      "deadlineQuarters": 8,
+      "step": 0.01,
+      "unit": "percentage points",
+      "better": "lower",
+      "sources": [
+        "history:rent",
+        "history:householdIncome"
+      ]
+    },
+    {
+      "id": "livingCost",
+      "outcome": "livingCostBurden",
+      "area": "district",
+      "deadlineQuarters": 4,
+      "step": 0.01,
+      "unit": "percentage points",
+      "better": "lower",
+      "sources": [
+        "history:rent",
+        "history:householdIncome",
+        "history:childrenUnder2",
+        "history:residents65Plus"
+      ]
+    },
+    {
+      "id": "metroRiders",
+      "outcome": "mrtEntries",
+      "area": "city",
+      "deadlineQuarters": 4,
+      "step": 0.1,
+      "unit": "percent",
+      "better": "higher",
+      "sources": [
+        "history:mrtEntries"
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "tool": "elderCare",
+      "field": "places",
+      "direction": 1
+    },
+    {
+      "tool": "childcare",
+      "field": "places",
+      "direction": 1
+    },
+    {
+      "tool": "sublease",
+      "field": "unitsMatched",
+      "direction": 1
+    },
+    {
+      "tool": "rentSubsidy",
+      "field": "amount",
+      "direction": 1
+    },
+    {
+      "tool": "commuterPass",
+      "field": "mrtFareChange",
+      "direction": -1
+    },
+    {
+      "tool": "commuterPass",
+      "field": "busFareChange",
+      "direction": -1
+    }
+  ],
+  "texts": {
+    "status": {
+      "zh-Hant": "approved",
+      "en": "approved"
+    },
+    "approval": "texts-batch1.md (「第一批核准」, 2026-11-30)",
+    "titles": {
+      "fewerAbove": {
+        "zh-Hant": "{area}：超過界線的人比真實歷史少 {target} 人",
+        "en": "{area}: {target} fewer people above a line than in real history"
+      },
+      "rentBurden": {
+        "zh-Hant": "{area}：房租負擔比真實歷史低 {target} 個百分點",
+        "en": "{area}: rent burden {target} points below real history"
+      },
+      "livingCost": {
+        "zh-Hant": "{area}：生活開銷負擔比真實歷史低 {target} 個百分點",
+        "en": "{area}: cost-of-living burden {target} points below real history"
+      },
+      "metroRiders": {
+        "zh-Hant": "{area}：捷運進站人次比真實歷史多 {target}%",
+        "en": "{area}: MRT entries {target} % above real history"
+      }
+    },
+    "values": {
+      "fewerAbove": {
+        "better": {
+          "zh-Hant": "比真實歷史少 {value} 人",
+          "en": "{value} fewer than real history"
+        },
+        "worse": {
+          "zh-Hant": "比真實歷史多 {value} 人",
+          "en": "{value} more than real history"
+        }
+      },
+      "rentBurden": {
+        "better": {
+          "zh-Hant": "比真實歷史低 {value} 個百分點",
+          "en": "{value} points below real history"
+        },
+        "worse": {
+          "zh-Hant": "比真實歷史高 {value} 個百分點",
+          "en": "{value} points above real history"
+        }
+      },
+      "livingCost": {
+        "better": {
+          "zh-Hant": "比真實歷史低 {value} 個百分點",
+          "en": "{value} points below real history"
+        },
+        "worse": {
+          "zh-Hant": "比真實歷史高 {value} 個百分點",
+          "en": "{value} points above real history"
+        }
+      },
+      "metroRiders": {
+        "better": {
+          "zh-Hant": "比真實歷史多 {value}%",
+          "en": "{value} % above real history"
+        },
+        "worse": {
+          "zh-Hant": "比真實歷史少 {value}%",
+          "en": "{value} % below real history"
+        }
+      },
+      "same": {
+        "zh-Hant": "和真實歷史相同",
+        "en": "the same as real history"
+      }
+    },
+    "labels": {
+      "offerTitle": {
+        "zh-Hant": "今天的請求",
+        "en": "Today's requests"
+      },
+      "accept": {
+        "zh-Hant": "接下這個任務",
+        "en": "Accept this mission"
+      },
+      "decline": {
+        "zh-Hant": "今天不接",
+        "en": "Not today"
+      },
+      "openTitle": {
+        "zh-Hant": "進行中的任務（最多 2 個）",
+        "en": "Open missions (at most 2)"
+      },
+      "easy": {
+        "zh-Hant": "較容易",
+        "en": "Easier"
+      },
+      "hard": {
+        "zh-Hant": "較難",
+        "en": "Harder"
+      },
+      "deadline": {
+        "zh-Hant": "期限：{deadline}（{n} 季內）",
+        "en": "Deadline: {deadline} (within {n} quarters)"
+      },
+      "open": {
+        "zh-Hant": "現在{now}・還有 {n} 季",
+        "en": "Now {now} · {n} quarters left"
+      },
+      "met": {
+        "zh-Hant": "{quarter} 達成：{now}。",
+        "en": "Met in {quarter}: {now}."
+      },
+      "notMet": {
+        "zh-Hant": "期限 {deadline} 到了，沒有達成：現在{now}，目標是 {target}。",
+        "en": "The deadline {deadline} has passed without the target: now {now}, target {target}."
+      },
+      "tools": {
+        "zh-Hant": "在這裡會影響這個結果的政策：{tools}。要用哪些、調多少，由你決定。",
+        "en": "Policies that move this result here: {tools}. Which to use, and how much, is up to you."
+      },
+      "targetNote": {
+        "zh-Hant": "目標是遊戲用模擬試算出來的：較容易的約是單一政策能做到的四成，較難的約七成。遊戲規則，不是政策目標。",
+        "en": "Targets come from the game's own simulation runs: an easier one is about four tenths of what a single policy can do here, a harder one about seven tenths. Game rule, not a policy target."
+      },
+      "ghostsNote": {
+        "zh-Hant": "期限到了沒有達成，當晚這裡會多 {n} 個任務幽靈，下一天的時間少 30 秒。",
+        "en": "If the deadline passes without the target, {n} mission ghosts appear here that night and the next day is 30 seconds shorter."
+      },
+      "full": {
+        "zh-Hant": "已經有 2 個進行中的任務。其中一個達成或到期後，才會有新的請求。",
+        "en": "Two missions are open. New requests come when one is met or its deadline passes."
+      }
+    }
+  }
+}

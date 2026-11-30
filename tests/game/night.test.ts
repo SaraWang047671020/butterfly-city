@@ -236,9 +236,9 @@ describe('scenes (Requirements 6 to 9)', () => {
 });
 
 describe('Missions never touch the Engine (revision 2, Requirement 4.7)', () => {
-  it('missions.ts and night.ts import nothing of the Engine but quarter arithmetic', async () => {
+  it('missions.ts, night.ts, outcomes.ts and the NightController import nothing of the Engine but quarter arithmetic', async () => {
     const { readFileSync } = await import('node:fs');
-    for (const f of ['src/game/night/missions.ts', 'src/game/night/night.ts']) {
+    for (const f of ['src/game/night/missions.ts', 'src/game/night/night.ts', 'src/game/night/outcomes.ts', 'src/game/night/controller.ts']) {
       const imports = [...readFileSync(f, 'utf8').matchAll(/from '([^']+)'/g)].map((m) => m[1]!);
       for (const i of imports) if (i.includes('simulation/')) expect(i).toMatch(/simulation\/quarter\.ts$/);
     }

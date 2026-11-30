@@ -5,7 +5,8 @@
     "A persona's numbers are never typed here. Each quarter they are computed from simulation output for the persona's districts: rent = district median rent per m2 x dwellingSize; income = the incomePercentile point of the district household income distribution used by the ghost rule; commute = commute matrix minutes from homeDistrict to workDistrict.",
     "Template states use four lines. rentGhostThreshold = ghost.rentThreshold.value and commuteGhostThreshold = ghost.commuteThreshold.value (central Scenario); commuteRiskThreshold = ghost.commuteThreshold.range.low; rentRiskThreshold comes from the thresholds block below, because the 30% line is a display line only and is not an engine parameter. Placeholders in braces are filled by the narrative code; numbers are formatted by the UI.",
     "Text follows neutrality.md: what the numbers are, no verdicts, no causes. Causes are shown only in the Why? view.",
-    "night-ghosts revision 2 (2026-11-30): each persona has a Concern (user approval 「需求核准，照建議」); Huang's household text with a child under 2 comes with the task 6 texts."
+    "night-ghosts revision 2 (2026-11-30): each persona has a Concern (user approval 「需求核准，照建議」); Huang's household text with a child under 2 comes with the task 6 texts.",
+    "night-ghosts task 7.1 (2026-11-30): talk lines per Concern and state, requests (ask, met, notMet) per Concern and Huang’s household with a child under 2, approved by the user in texts-batch1.md (「第一批核准」)."
   ],
   "thresholds": {
     "rentRisk": {
@@ -92,8 +93,8 @@
       },
       "age": 38,
       "household": {
-        "en": "couple with two children, renting",
-        "zh-Hant": "夫妻和兩個小孩，租屋"
+        "en": "couple with two children (the younger under 2), renting",
+        "zh-Hant": "夫妻和兩個小孩（小的未滿 2 歲），租屋"
       },
       "homeDistrict": "Banqiao",
       "homeCode": "65000010",
@@ -103,8 +104,8 @@
       "dwellingSize": 66,
       "incomePercentile": 60,
       "intro": {
-        "en": "The Huangs both work, one in Banqiao and one in Zhongshan. With two children they need a three-room flat, which they rent in Banqiao. They are saving for a home of their own.",
-        "zh-Hant": "黃家夫妻都有工作，一位在板橋區，一位在中山區。家裡有兩個小孩，需要三房的公寓，他們在板橋區租屋，也在存錢買自己的房子。"
+        "en": "The Huangs both work, one in Banqiao and one in Zhongshan. With two children they need a three-room flat, which they rent in Banqiao. They are saving for a home of their own. The younger one is not yet 2, and childcare is one of the family’s largest costs.",
+        "zh-Hant": "黃家夫妻都有工作，一位在板橋區，一位在中山區。家裡有兩個小孩，需要三房的公寓，他們在板橋區租屋，也在存錢買自己的房子。小的那個還不到 2 歲，托育費是家裡很大的一筆開銷。"
       },
       "picker": {
         "en": "Dual-income family of four, renters in Banqiao",
@@ -287,5 +288,197 @@
     "commute": 0.1,
     "childcare": 0.01,
     "elderCare": 0.01
+  },
+  "talk": {
+    "rent": {
+      "better": [
+        {
+          "zh-Hant": "這一季{district}的房租負擔比真實歷史低 {value} 個百分點。多出來的錢，我先存起來。",
+          "en": "This quarter the rent burden in {district} is {value} points below real history. I'm saving what's left over."
+        },
+        {
+          "zh-Hant": "續約的時候，房租漲得沒有我擔心的那麼多。這個月鬆一點。",
+          "en": "When I renewed, the rent went up less than I feared. This month is a little easier."
+        }
+      ],
+      "same": [
+        {
+          "zh-Hant": "{district}的房租負擔和真實歷史差不多。我還是每個月算著過。",
+          "en": "The rent burden in {district} is about the same as in real history. I still count every month."
+        },
+        {
+          "zh-Hant": "房租還是占掉收入的一大塊，跟以前一樣。",
+          "en": "Rent still takes a big part of my income, as before."
+        }
+      ],
+      "worse": [
+        {
+          "zh-Hant": "這一季{district}的房租負擔比真實歷史高 {value} 個百分點。我在想要不要搬遠一點。",
+          "en": "This quarter the rent burden in {district} is {value} points above real history. I'm thinking about moving further out."
+        },
+        {
+          "zh-Hant": "房東說附近的房租都漲了。我把外食改成自己煮。",
+          "en": "My landlord says rents nearby have gone up. I've started cooking at home instead of eating out."
+        }
+      ]
+    },
+    "commute": {
+      "better": [
+        {
+          "zh-Hant": "{city}搭捷運的人比真實歷史多 {value}%。早上的車廂擠一點，但大家都在搭。",
+          "en": "{value} % more people ride the MRT in {city} than in real history. Morning trains are a bit fuller, and everyone is on them."
+        },
+        {
+          "zh-Hant": "越來越多同事改搭捷運上班。",
+          "en": "More of my colleagues take the MRT to work now."
+        }
+      ],
+      "same": [
+        {
+          "zh-Hant": "通勤和以前一樣，每天搭捷運過河。",
+          "en": "My commute is the same as before: the MRT across the river every day."
+        },
+        {
+          "zh-Hant": "捷運上的人和平常差不多。",
+          "en": "The MRT is about as full as usual."
+        }
+      ],
+      "worse": [
+        {
+          "zh-Hant": "{city}搭捷運的人比真實歷史少 {value}%。有些同事改騎機車了。",
+          "en": "{value} % fewer people ride the MRT in {city} than in real history. Some colleagues have switched to scooters."
+        },
+        {
+          "zh-Hant": "車廂空了一點，不過路上的時間沒有變短。",
+          "en": "The trains are a little emptier, but the trip takes no less time."
+        }
+      ]
+    },
+    "childcare": {
+      "better": [
+        {
+          "zh-Hant": "這一季{district}家庭的生活開銷負擔比真實歷史低 {value} 個百分點。每個月的開銷壓力小一點了。",
+          "en": "This quarter the cost-of-living burden of households in {district} is {value} points below real history. The monthly bills weigh a bit less."
+        },
+        {
+          "zh-Hant": "月底記帳的時候，赤字那一欄沒那麼刺眼了。",
+          "en": "When we do the accounts at the end of the month, the red figures stand out less."
+        }
+      ],
+      "same": [
+        {
+          "zh-Hant": "托育費還是家裡最大的開銷之一。",
+          "en": "Childcare is still one of our largest costs."
+        },
+        {
+          "zh-Hant": "跟以前差不多，我們還在排公共托育。",
+          "en": "About the same as before; we are still on the waiting list for public childcare."
+        }
+      ],
+      "worse": [
+        {
+          "zh-Hant": "這一季{district}家庭的生活開銷負擔比真實歷史高 {value} 個百分點。我們在討論誰要減少工作時間來帶孩子。",
+          "en": "This quarter the cost-of-living burden of households in {district} is {value} points above real history. We are talking about which of us should work less to look after the children."
+        },
+        {
+          "zh-Hant": "每個月的開銷又多了一些，托育費還是最大的一筆。",
+          "en": "The monthly bills have grown a little again; childcare is still the largest of them."
+        }
+      ]
+    },
+    "elderCare": {
+      "better": [
+        {
+          "zh-Hant": "這一季{district}的生活開銷負擔比真實歷史低 {value} 個百分點。手頭寬一點，我比較敢請人來幫忙。",
+          "en": "This quarter the cost-of-living burden in {district} is {value} points below real history. With a little more to spare, I feel easier asking for help."
+        },
+        {
+          "zh-Hant": "居家服務的人固定來幫忙，我自己出門比較放心。",
+          "en": "The home-care worker comes regularly now; I feel safer going out on my own."
+        }
+      ],
+      "same": [
+        {
+          "zh-Hant": "照顧的費用和以前差不多，我還是盡量自己來。",
+          "en": "Care costs about the same as before; I still do as much as I can myself."
+        },
+        {
+          "zh-Hant": "日子照舊。膝蓋不太好，買菜要慢慢走。",
+          "en": "Life goes on as before. My knees are not good, so I walk slowly to the market."
+        }
+      ],
+      "worse": [
+        {
+          "zh-Hant": "這一季{district}的生活開銷負擔比真實歷史高 {value} 個百分點。手頭緊一點，請人幫忙只好少請幾次。",
+          "en": "This quarter the cost-of-living burden in {district} is {value} points above real history. Money is tighter, so I ask for help less often."
+        },
+        {
+          "zh-Hant": "我在想，要不要搬去和孩子住。",
+          "en": "I'm wondering whether to move in with my children."
+        }
+      ]
+    }
+  },
+  "requests": {
+    "rent": {
+      "ask": {
+        "zh-Hant": "可以讓{district}的房租負擔在 {deadline} 前比真實歷史低 {target} 個百分點嗎？用什麼方法，由你決定。",
+        "en": "Could the rent burden in {district} be {target} points below real history by {deadline}? How is up to you."
+      },
+      "met": {
+        "zh-Hant": "到 {quarter}，{district}的房租負擔比真實歷史低了 {value} 個百分點。這個月我多存了一點。",
+        "en": "By {quarter}, the rent burden in {district} is {value} points below real history. I saved a little more this month."
+      },
+      "notMet": {
+        "zh-Hant": "{deadline} 到了，{district}的房租負擔{now}。日子還是要過。",
+        "en": "{deadline} has come; the rent burden in {district} is {now}. Life goes on."
+      }
+    },
+    "commute": {
+      "ask": {
+        "zh-Hant": "可以在 {deadline} 前，讓{city}搭捷運的人比真實歷史多 {target}% 嗎？用什麼方法，由你決定。",
+        "en": "Could {target} % more people ride the MRT in {city} than in real history by {deadline}? How is up to you."
+      },
+      "met": {
+        "zh-Hant": "到 {quarter}，{city}搭捷運的人比真實歷史多了 {value}%。車廂裡熟面孔變多了。",
+        "en": "By {quarter}, {value} % more people ride the MRT in {city} than in real history. I see more familiar faces on the train."
+      },
+      "notMet": {
+        "zh-Hant": "{deadline} 到了，{city}搭捷運的人{now}。我還是每天搭同一班車。",
+        "en": "{deadline} has come; MRT riders in {city} are {now}. I still take the same train every day."
+      }
+    },
+    "childcare": {
+      "ask": {
+        "zh-Hant": "可以在 {deadline} 前，讓{district}家庭的生活開銷負擔比真實歷史低 {target} 個百分點嗎？托育費是我們家最大的負擔之一。",
+        "en": "Could the cost-of-living burden of households in {district} be {target} points below real history by {deadline}? Childcare is one of our largest costs."
+      },
+      "met": {
+        "zh-Hant": "到 {quarter}，{district}的生活開銷負擔比真實歷史低了 {value} 個百分點。我們這個月沒有動到存款。",
+        "en": "By {quarter}, the cost-of-living burden in {district} is {value} points below real history. We did not touch our savings this month."
+      },
+      "notMet": {
+        "zh-Hant": "{deadline} 到了，{district}的生活開銷負擔{now}。我們還在想辦法。",
+        "en": "{deadline} has come; the cost-of-living burden in {district} is {now}. We are still working it out."
+      }
+    },
+    "elderCare": {
+      "ask": {
+        "zh-Hant": "可以在 {deadline} 前，讓{district}的生活開銷負擔比真實歷史低 {target} 個百分點嗎？照顧的費用，對我這種一個人住的老人家很重。",
+        "en": "Could the cost-of-living burden in {district} be {target} points below real history by {deadline}? Care costs weigh heavily on someone my age who lives alone."
+      },
+      "met": {
+        "zh-Hant": "到 {quarter}，{district}的生活開銷負擔比真實歷史低了 {value} 個百分點。我這週請人來幫忙打掃了。",
+        "en": "By {quarter}, the cost-of-living burden in {district} is {value} points below real history. I asked someone to help me clean this week."
+      },
+      "notMet": {
+        "zh-Hant": "{deadline} 到了，{district}的生活開銷負擔{now}。我還是慢慢來。",
+        "en": "{deadline} has come; the cost-of-living burden in {district} is {now}. I'm taking it slowly, as always."
+      }
+    }
+  },
+  "textStatus": {
+    "zh-Hant": "approved",
+    "en": "approved"
   }
 }

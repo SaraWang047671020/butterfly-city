@@ -35,7 +35,17 @@ export interface CitizenFile {
   readonly templates: Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** night-ghosts revision 2: below this difference a Concern's Outcome is "about the same" as real history. */
   readonly concernBands: Readonly<Record<Concern, number>>;
+  /** night-ghosts task 7.1: Citizen_Lines by Concern and state (several each, one picked by the seed). */
+  readonly talk: Readonly<Record<Concern, Readonly<Record<ConcernMood, readonly string[]>>>>;
+  /** night-ghosts task 7.1: a Citizen's request, met and not-met lines by Concern. */
+  readonly requests: Readonly<Record<Concern, Readonly<Record<RequestMoment, string>>>>;
 }
+
+/** The state of a Concern's Outcome against real history (night-ghosts revision 2). */
+export type ConcernMood = 'better' | 'same' | 'worse';
+export const CONCERN_MOODS: readonly ConcernMood[] = ['better', 'same', 'worse'];
+export type RequestMoment = 'ask' | 'met' | 'notMet';
+export const REQUEST_MOMENTS: readonly RequestMoment[] = ['ask', 'met', 'notMet'];
 
 export interface IncomeSpread {
   readonly schemaVersion: 1;
@@ -111,6 +121,25 @@ export function validateCitizenFile(x: unknown, districtCodes: ReadonlySet<strin
   const bands = x['concernBands'];
   if (!isObj(bands)) return fail('citizens.json: concernBands missing');
   for (const c of CONCERNS) if (!num(bands[c]) || (bands[c] as number) <= 0) return fail(`citizens.json: concernBands.${c} must be positive`);
+  const talk = x['talk'];
+  const req = x['requests'];
+  if (!isObj(talk) || !isObj(req)) return fail('citizens.json: talk and requests missing');
+  for (const c of CONCERNS) {
+    const byMood = talk[c];
+    if (!isObj(byMood)) return fail(`citizens.json: talk.${c} missing`);
+    for (const m of CONCERN_MOODS) {
+      const lines = byMood[m];
+      if (!Array.isArray(lines) || lines.length === 0) return fail(`citizens.json: talk.${c}.${m} needs at least one line`);
+      for (const [i, l] of lines.entries()) {
+        const tp = localTextProblem(l);
+        if (tp !== null) return fail(`citizens.json: talk.${c}.${m}[${i}]: ${tp}`);
+      }
+    }
+    const r = req[c];
+    if (!isObj(r)) return fail(`citizens.json: requests.${c} missing`);
+    const tp = textsProblem(r, REQUEST_MOMENTS, `citizens.json: requests.${c}`);
+    if (tp !== null) return fail(tp);
+  }
   const t = x['templates'];
   if (!isObj(t)) return fail('citizens.json: templates missing');
   for (const [group, states] of Object.entries(t)) {
@@ -130,7 +159,13 @@ export function validateCitizenFile(x: unknown, districtCodes: ReadonlySet<strin
   const templates = Object.fromEntries(
     Object.entries(t).map(([g, states]) => [g, Object.fromEntries(Object.entries(states as Record<string, unknown>).map(([k, v]) => [k, textIn(v, lang)]))]),
   );
-  return { ok: true, value: { ...x, schemaVersion: 1, personas, templates } as unknown as CitizenFile };
+  const localTalk = Object.fromEntries(
+    CONCERNS.map((c) => [c, Object.fromEntries(CONCERN_MOODS.map((m) => [m, ((talk[c] as Record<string, unknown[]>)[m] ?? []).map((l) => textIn(l, lang))]))]),
+  );
+  const localRequests = Object.fromEntries(
+    CONCERNS.map((c) => [c, Object.fromEntries(REQUEST_MOMENTS.map((m) => [m, textIn((req[c] as Record<string, unknown>)[m], lang)]))]),
+  );
+  return { ok: true, value: { ...x, schemaVersion: 1, personas, templates, talk: localTalk, requests: localRequests } as unknown as CitizenFile };
 }
 
 export function validateIncomeSpread(x: unknown, districtCodes: ReadonlySet<string>): Result<IncomeSpread> {

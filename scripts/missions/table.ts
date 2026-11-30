@@ -17,39 +17,14 @@ import { RULE_REGISTRY } from '../../src/simulation/registry.ts';
 import type { CityName, DistrictCode, QuarterKey } from '../../src/types/data-files.ts';
 import type { PolicySetting, PolicyTimeline, SimState, ToolSetting } from '../../src/types/simulation.ts';
 import type { BacktestInputs } from '../backtest/adapt.ts';
-import type { MissionConfig, MissionTable, MissionType, Probe, ProbeSize, TableEntry } from '../../src/data/night-loader.ts';
+import type { MissionConfig, MissionTable, Probe, ProbeSize, TableEntry } from '../../src/data/night-loader.ts';
+import { response } from '../../src/game/night/outcomes.ts';
 
 export type { MissionConfig, MissionTable } from '../../src/data/night-loader.ts';
 
 const CITIES: readonly CityName[] = ['Taipei', 'New Taipei'];
 
-/** Ghost difference of a district in persons: the Causes of the ghost count other than Baseline and bound. */
-export function ghostPersons(state: SimState, code: DistrictCode, size: number): number {
-  let ghosts = 0;
-  for (const c of state.causes['ghostCount']?.[code]?.causes ?? []) if (c.id !== 'baseline' && c.id !== 'bound') ghosts += c.contribution;
-  return ghosts * size;
-}
-
-/** The Outcome of a Mission type in an area, player minus real, in the better direction (positive is better). */
-export function response(
-  type: MissionType,
-  area: string,
-  player: SimState,
-  real: SimState,
-  districtsOf: (city: string) => readonly DistrictCode[],
-  ghostSize: number,
-): number {
-  const sign = type.better === 'lower' ? -1 : 1;
-  if (type.outcome === 'ghostPersons') return sign * ghostPersons(player, area, ghostSize);
-  if (type.outcome === 'mrtEntries') {
-    const sum = (s: SimState) => districtsOf(area).reduce((a, d) => a + Number(s.values['mrtEntries']?.[d] ?? 0), 0);
-    const r = sum(real);
-    return r > 0 ? sign * ((sum(player) - r) / r) * 100 : 0;
-  }
-  const p = Number(player.values[type.outcome]?.[area]);
-  const r = Number(real.values[type.outcome]?.[area]);
-  return Number.isFinite(p) && Number.isFinite(r) ? sign * (p - r) : 0;
-}
+export { ghostPersons, response } from '../../src/game/night/outcomes.ts';
 
 /** A target: `share` of the best response, rounded down to the step (with a tolerance for binary fractions). */
 export function targetOf(best: number, share: number, step: number): number {

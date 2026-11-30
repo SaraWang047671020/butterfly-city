@@ -1,0 +1,3914 @@
+{
+ "schemaVersion": 1,
+ "notes": [
+  "night-ghosts Scene_Database (task 7.1). Texts approved by the user in texts-batch3.md to texts-batch9.md (2026-11-30); facts, sources and coordinates from data/research/night-ghosts-*-2026-11-24.md. Generated once from the approved batches; edit here from now on.",
+  "Kind A: legend and today, sources; Kind B: question, steps, endings by the Heritage_Plan, heritage; Kind C: night sign, figure, steps, heritage; memorial: one sentence. No Ghost_Line for Kind C or a memorial.",
+  "A source with hideTitle is shown in the game by publisher, date and link with labels.hiddenTitle[reason] instead of its title (user decisions of batches 4 and 9); the full title stays here for the source list.",
+  "Step place names are proper names and are shown in Chinese in both languages. pinSource: nchdb = 文化部文化資產局 open data, metro = 臺北捷運 open data, ttsb = 運安會 report, wikipedia, osm = OpenStreetMap."
+ ],
+ "labels": {
+  "invented": {
+   "zh-Hant": "虛構",
+   "en": "invented"
+  },
+  "flagNote": {
+   "zh-Hant": "這裡也發生過真實的事故或死亡。遊戲只講傳說，不把任何真實的人的死和傳說連在一起。",
+   "en": "Real accidents or deaths have also happened here. The game tells only the legend and never ties the death of any real person to it."
+  },
+  "hiddenTitle": {
+   "death": {
+    "zh-Hant": "新聞報導（標題含對死亡的描述，不在遊戲中顯示）",
+    "en": "news report (headline refers to deaths; not shown in the game)"
+   },
+   "person": {
+    "zh-Hant": "新聞報導（標題含當事人姓名，不在遊戲中顯示）",
+    "en": "news report (headline names a person; not shown in the game)"
+   },
+   "detail": {
+    "zh-Hant": "新聞報導（標題含事故或暴力的細節，不在遊戲中顯示）",
+    "en": "news report (headline describes an accident or violence in detail; not shown in the game)"
+   }
+  },
+  "unreadable": {
+   "zh-Hant": "城市檔案多了一份讀不出的紀錄：{place}。",
+   "en": "The City_Archive has a new record that cannot be read yet: {place}."
+  },
+  "investigate": {
+   "zh-Hant": "調查",
+   "en": "Investigate"
+  },
+  "step": {
+   "zh-Hant": "第 {n} 步，共 {total} 步：到 {place}",
+   "en": "Step {n} of {total}: go to {place}"
+  },
+  "found": {
+   "zh-Hant": "找到了：{item}",
+   "en": "Found: {item}"
+  },
+  "linkOnly": {
+   "zh-Hant": "這份資料只能在典藏單位的網站上看：{holder}",
+   "en": "This item can only be viewed on the holder's website: {holder}"
+  },
+  "heritageAsk": {
+   "zh-Hant": "要把這裡加入你的文化資產計畫嗎？",
+   "en": "Add this place to your Heritage_Plan?"
+  },
+  "heritageYes": {
+   "zh-Hant": "加入計畫",
+   "en": "Add to the plan"
+  },
+  "heritageNo": {
+   "zh-Hant": "先不要",
+   "en": "Not now"
+  },
+  "heritageNote": {
+   "zh-Hant": "文化資產計畫是遊戲裡的選擇，不是真實的文化資產登錄，也不影響模擬結果。",
+   "en": "The Heritage_Plan is a choice in the game, not a real heritage listing, and it does not change the simulation."
+  },
+  "memorial.kind": {
+   "zh-Hant": "紀念點",
+   "en": "Memorial point"
+  },
+  "memorial.note": {
+   "zh-Hant": "紀念點只記下日期、地點和一句事實。",
+   "en": "A memorial point records only the date, the place and one fact."
+  },
+  "memorial.approximate": {
+   "zh-Hant": "位置為約略：{reference}",
+   "en": "Approximate location: {reference}"
+  }
+ },
+ "sources": {
+  "s001": {
+   "title": "促轉會公告 111年2月9日 促轉二字第1115200018號（白色恐怖不義遺址 17處）, 行政院公報 第028卷第027期",
+   "publisher": "行政院公報",
+   "url": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg028027/ch01/type3/gov01/num1/Eg.pdf",
+   "accessed": "2026-11-24"
+  },
+  "s002": {
+   "title": "監察院 調查報告「海山、煤山及海一煤礦三大礦災真相、善款管理、罹難及倖存礦工家庭照護等情案」",
+   "publisher": "監察院",
+   "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/72322",
+   "accessed": "2026-11-24"
+  },
+  "s003": {
+   "title": "監察院 新聞稿, 2025-09-23",
+   "publisher": "監察院",
+   "url": "https://www.cy.gov.tw/News_Content.aspx?n=125&s=34859",
+   "accessed": "2026-11-24"
+  },
+  "s004": {
+   "title": "三芝飛碟屋",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/三芝飛碟屋",
+   "accessed": "2026-11-24"
+  },
+  "s005": {
+   "title": "運將「辛亥隧道見女攔車」隔天車禍昏迷　算命師：劫數難逃 (2022-07-31)",
+   "publisher": "TVBS",
+   "url": "https://news.tvbs.com.tw/life/1863957",
+   "accessed": "2026-11-24",
+   "hideTitle": "detail"
+  },
+  "s006": {
+   "title": "辛亥隧道相關報導（專題頁）",
+   "publisher": "三立新聞網",
+   "url": "https://www.setn.com/klist/36792",
+   "accessed": "2026-11-24"
+  },
+  "s007": {
+   "title": "仙跡岩",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/仙跡岩",
+   "accessed": "2026-11-24"
+  },
+  "s008": {
+   "title": "十八王公廟",
+   "publisher": "交通部觀光署",
+   "url": "https://www.taiwan.net.tw/m1.aspx?id=3511&sNo=0001016",
+   "accessed": "2026-11-24"
+  },
+  "s009": {
+   "title": "石門十八王公廟",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/石門十八王公廟",
+   "accessed": "2026-11-24"
+  },
+  "s010": {
+   "title": "青山宮",
+   "publisher": "交通部觀光署",
+   "url": "https://www.taiwan.net.tw/m1.aspx?id=220&sNo=0001090",
+   "accessed": "2026-11-24"
+  },
+  "s011": {
+   "title": "艋舺青山宮",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/艋舺青山宮",
+   "accessed": "2026-11-24"
+  },
+  "s012": {
+   "title": "芝山岩",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/芝山岩",
+   "accessed": "2026-11-24"
+  },
+  "s013": {
+   "title": "北市最猛鬼樓成「跳樓熱點」 宮廟人士驚爆：有一頭牛精怪",
+   "publisher": "TVBS",
+   "url": "https://news.tvbs.com.tw/life/2622991",
+   "accessed": "2026-11-24",
+   "hideTitle": "death"
+  },
+  "s014": {
+   "title": "《西寧國宅2026拆除》新改建時程規劃曝 市府認：比照一殯曬地半年",
+   "publisher": "NOWnews",
+   "url": "https://www.nownews.com/news/6786784",
+   "accessed": "2026-11-24"
+  },
+  "s015": {
+   "title": "與洛陽停車場分期改建 西寧國宅2025年完成拆除 (2023-07-12)",
+   "publisher": "自由時報",
+   "url": "https://news.ltn.com.tw/news/life/breakingnews/4361552",
+   "accessed": "2026-11-24"
+  },
+  "s016": {
+   "title": "西門紅樓是「八卦+十字架」 他說：因為底下有…",
+   "publisher": "ETtoday",
+   "url": "https://finance.ettoday.net/news/583557",
+   "accessed": "2026-11-24"
+  },
+  "s017": {
+   "title": "百年間多重面貌 西門紅樓的前世今生",
+   "publisher": "聯合新聞網",
+   "url": "https://udn.com/news/story/120910/7754853",
+   "accessed": "2026-11-24"
+  },
+  "s018": {
+   "title": "凶宅地圖／瑞芳台金戲院 荒廢30年陰森氛圍環繞 (2017-07-12)",
+   "publisher": "NOWnews",
+   "url": "https://www.nownews.com/news/2587949",
+   "accessed": "2026-11-24",
+   "hideTitle": "death"
+  },
+  "s019": {
+   "title": "Ruifang Taijin Theater",
+   "publisher": "Spectral Codex",
+   "url": "https://spectralcodex.com/ruifang-taijin-theater/",
+   "accessed": "2026-11-24"
+  },
+  "s020": {
+   "title": "充滿濃霧的死亡公路 暗夜遇老婆婆揮手搭便車 (2018-08-11)",
+   "publisher": "三立新聞網",
+   "url": "https://www.setn.com/news/414988",
+   "accessed": "2026-11-24",
+   "hideTitle": "death"
+  },
+  "s021": {
+   "title": "上路如闖陰陽界... 台灣10大「靈異死亡公路」 (2017-10-26)",
+   "publisher": "TVBS",
+   "url": "https://news.tvbs.com.tw/life/798355",
+   "accessed": "2026-11-24",
+   "hideTitle": "death"
+  },
+  "s022": {
+   "title": "中華路改建商場前的街景-遠觀違建商店鋪",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=MOCCOLLECTIONS&id=144000010449",
+   "accessed": "2026-11-24"
+  },
+  "s023": {
+   "title": "北市中華商場昨擧行落成禮 (1961-04-23)",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=301814",
+   "accessed": "2026-11-24"
+  },
+  "s024": {
+   "title": "中華商場",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?id=300679&indexCode=Culture_Place",
+   "accessed": "2026-11-24"
+  },
+  "s025": {
+   "title": "臺北百年歷史地圖",
+   "publisher": "中央研究院",
+   "url": "https://gis.sinica.edu.tw/taipei",
+   "accessed": "2026-11-24"
+  },
+  "s026": {
+   "title": "舊中華商場",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=online_metadata&id=147148",
+   "accessed": "2026-11-24"
+  },
+  "s027": {
+   "title": "中華商場, 維基百科",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/zh-tw/中華商場",
+   "accessed": "2026-11-24"
+  },
+  "s028": {
+   "title": "寶藏巖聚落(汀州路三段230巷運動場)",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=295845",
+   "accessed": "2026-11-24"
+  },
+  "s029": {
+   "title": "國家文化資產網「寶藏巖聚落」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "http://nchdb.boch.gov.tw/assets/advanceSearch/groupsOfBuildings/20110527000001",
+   "accessed": "2026-11-24"
+  },
+  "s030": {
+   "title": "寶藏巖國際藝術村「關於藝術村」",
+   "publisher": "寶藏巖國際藝術村",
+   "url": "https://www.artistvillage.org/about.php",
+   "accessed": "2026-11-24"
+  },
+  "s031": {
+   "title": "寶藏巖國際藝術村",
+   "publisher": "臺北市政府",
+   "url": "https://culture.gov.taipei/cp.aspx?n=20994098C3459E18",
+   "accessed": "2026-11-24"
+  },
+  "s032": {
+   "title": "寶藏巖聚落, 維基百科",
+   "publisher": "維基百科",
+   "url": "https://zh.wikipedia.org/wiki/寶藏巖聚落",
+   "accessed": "2026-11-24"
+  },
+  "s033": {
+   "title": "寺廟寶藏巖",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=online_metadata&id=601009",
+   "accessed": "2026-11-24"
+  },
+  "s034": {
+   "title": "國家文化資產網「歸綏街文萌樓」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "http://nchdb.boch.gov.tw/assets/advanceSearch/monument/20061220000001",
+   "accessed": "2026-11-24"
+  },
+  "s035": {
+   "title": "市定古蹟歸綏街文萌樓調查研究及保存計畫",
+   "publisher": "臺北市政府",
+   "url": "https://culture.gov.taipei/News_Content.aspx?n=2699A54FC44BC901&sms=C79CCD04698D9177&s=228E6BCE39AEDC24",
+   "accessed": "2026-11-24"
+  },
+  "s036": {
+   "title": "老屋的困局-都更來襲（我們的島）",
+   "publisher": "公共電視",
+   "url": "https://ourisland.pts.org.tw/content/1460",
+   "accessed": "2026-11-24"
+  },
+  "s037": {
+   "title": "國家文化資產網「艋舺龍山寺」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20181206000001",
+   "accessed": "2026-11-24"
+  },
+  "s038": {
+   "title": "國家文化資產網「艋舺清水巖」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19850819000015",
+   "accessed": "2026-11-24"
+  },
+  "s039": {
+   "title": "「台北霞海城隍廟」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19850819000011",
+   "accessed": "2026-11-24"
+  },
+  "s040": {
+   "title": "國家文化資產網 民俗「台北霞海城隍廟五月十三迎城隍」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/folklore/20100726000001",
+   "accessed": "2026-11-24"
+  },
+  "s041": {
+   "title": "國家文化資產網「滬尾礮臺」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19850819000043",
+   "accessed": "2026-11-24"
+  },
+  "s042": {
+   "title": "國家文化資產網「清法戰爭滬尾古戰場城岸遺蹟」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/historicalBuilding/20130130000001",
+   "accessed": "2026-11-24"
+  },
+  "s043": {
+   "title": "國家文化資產網「滬尾湖南勇古墓」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19980829000006",
+   "accessed": "2026-11-24"
+  },
+  "s044": {
+   "title": "國家文化資產網「芝山岩惠濟宮」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19850819000021",
+   "accessed": "2026-11-24"
+  },
+  "s045": {
+   "title": "片倉佳史「芝山巖事件和平井數馬」, nippon.com, 2022-09-16",
+   "publisher": "nippon.com",
+   "url": "https://www.nippon.com/hk/japan-topics/g02191/",
+   "accessed": "2026-11-24"
+  },
+  "s046": {
+   "title": "國家文化資產網「芝山岩考古遺址」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/archaeologicalSite/20250602000001",
+   "accessed": "2026-11-24"
+  },
+  "s047": {
+   "title": "Tracing the footsteps of 228",
+   "publisher": "Taipei Times（自由時報）",
+   "url": "https://news.ltn.com.tw/news/focus/breakingnews/3454279",
+   "accessed": "2026-11-24"
+  },
+  "s048": {
+   "title": "公視「促轉會正式公告首批不義遺址 共25處與228事件有關」",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/519105",
+   "accessed": "2026-11-24"
+  },
+  "s049": {
+   "title": "國家文化資產網「原辰馬商會本町店鋪」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/historicalBuilding/20121029000001",
+   "accessed": "2026-11-24"
+  },
+  "s050": {
+   "title": "國家文化資產網「行政院」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/19980730000003",
+   "accessed": "2026-11-24"
+  },
+  "s051": {
+   "title": "行政院新聞稿「政院揭不義遺址標示」, 2024-02-26",
+   "publisher": "行政院",
+   "url": "https://www.ey.gov.tw/Page/9277F759E41CCD91/4be85f53-f0c4-4d0c-953b-db1a9e28d6d8",
+   "accessed": "2026-11-24"
+  },
+  "s052": {
+   "title": "國家文化資產網「臺北放送局」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20200904000001",
+   "accessed": "2026-11-24"
+  },
+  "s053": {
+   "title": "Remembering Taiwan's Tragic Past (2013-02-28)",
+   "publisher": "Taipei Times",
+   "url": "https://www.taipeitimes.com/News/feat/archives/2013/02/28/2003555884",
+   "accessed": "2026-11-24"
+  },
+  "s054": {
+   "title": "Taipei Times, \"Minister apologizes to April 6 Incident victims\", 2001-01-12",
+   "publisher": "Taipei Times",
+   "url": "https://www.taipeitimes.com/News/local/archives/2001/01/12/0000069434",
+   "accessed": "2026-11-24"
+  },
+  "s055": {
+   "title": "追思四六事件 學生會揭傅斯年、劉真當年加害者面貌 (2020-04-06)",
+   "publisher": "新頭殼",
+   "url": "https://newtalk.tw/news/view/2020-04-06/386677",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s056": {
+   "title": "Taipei Times, Han Cheung, \"Taiwan in Time: From place of worship to palace of hell\", 2021-03-14",
+   "publisher": "Taipei Times",
+   "url": "https://www.taipeitimes.com/News/feat/archives/2021/03/14/2003753793",
+   "accessed": "2026-11-24"
+  },
+  "s057": {
+   "title": "公視「「不義遺址」史蹟點 人權博物館認列45處」, 2020-01-17",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/463335",
+   "accessed": "2026-11-24"
+  },
+  "s058": {
+   "title": "遠見「北市青島東路三號 為何遭政府列為「不義遺址」？」, 2017-12-12",
+   "publisher": "遠見雜誌",
+   "url": "https://www.gvm.com.tw/article/41453",
+   "accessed": "2026-11-24"
+  },
+  "s059": {
+   "title": "國家文化資產網 史蹟「馬場町刑場」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/historicSite/20200306000001",
+   "accessed": "2026-11-24"
+  },
+  "s060": {
+   "title": "監察院 調查報告（公布版）鹿窟事件, 2017",
+   "publisher": "監察院",
+   "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/24716",
+   "accessed": "2026-11-24"
+  },
+  "s061": {
+   "title": "國家文化資產網「戒嚴時期政治受難者墓園」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/culturalLandscape/20160604000001",
+   "accessed": "2026-11-24"
+  },
+  "s062": {
+   "title": "自由時報「促轉會訪安坑刑場 保存不義遺址」, 2019-08-01",
+   "publisher": "自由時報",
+   "url": "https://news.ltn.com.tw/news/politics/breakingnews/2870471",
+   "accessed": "2026-11-24"
+  },
+  "s063": {
+   "title": "解嚴36週年視察「不義遺址」 蔡英文：續推轉型正義 (2023-07-15)",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/646444",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s064": {
+   "title": "國家文化資產網「新店安康接待室」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/monument/20230105000001",
+   "accessed": "2026-11-24"
+  },
+  "s065": {
+   "title": "國家文化資產網「新店二十張景美軍事看守所」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/historicalBuilding/20071212000001",
+   "accessed": "2026-11-24"
+  },
+  "s066": {
+   "title": "中央社「促轉會公布陳文成案四大發現 他殺可能性高」, 2020-05-04",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/aipl/202005040122.aspx",
+   "accessed": "2026-11-24"
+  },
+  "s067": {
+   "title": "公視「經歷十多年努力 陳文成事件紀念廣場今正式啟用」, 2021-02-02",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/511626",
+   "accessed": "2026-11-24"
+  },
+  "s068": {
+   "title": "鄭南榕基金會",
+   "publisher": "鄭南榕基金會",
+   "url": "https://www.nylon.org.tw/",
+   "accessed": "2026-11-24"
+  },
+  "s069": {
+   "title": "響應言論自由日，傳承民主的精神與價值 國家人權博物館推出「自由時代雜誌社」——鄭南榕紀念館3D線上導覽 (2023-04-07)",
+   "publisher": "中央社訊息平台（文化部新聞稿）",
+   "url": "https://www.cna.com.tw/postwrite/chi/338478",
+   "accessed": "2026-11-24"
+  },
+  "s070": {
+   "title": "中央氣象署 颱風資料庫 196314",
+   "publisher": "交通部中央氣象署",
+   "url": "https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=196314",
+   "accessed": "2026-11-24"
+  },
+  "s071": {
+   "title": "國家文化記憶庫「葛樂禮颱風過境本省北部受災」",
+   "publisher": "文化部 國家文化記憶庫",
+   "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Media&id=753880",
+   "accessed": "2026-11-24"
+  },
+  "s072": {
+   "title": "臺北市政府工務局水利工程處「臺北防洪計畫」",
+   "publisher": "臺北市政府工務局水利工程處",
+   "url": "https://heo.gov.taipei/cp.aspx?n=6C905A031153DF13",
+   "accessed": "2026-11-24"
+  },
+  "s073": {
+   "title": "凱米颱風路徑很像！台灣歷年4大「西北颱」釀300死　大台北變汪洋",
+   "publisher": "NOWnews",
+   "url": "https://www.nownews.com/news/6476741",
+   "accessed": "2026-11-24"
+  },
+  "s074": {
+   "title": "Taiwan in Time: Cutting out the river bends (2021-10-24)",
+   "publisher": "Taipei Times",
+   "url": "https://taipeitimes.com/News/feat/archives/2021/10/24/2003766662",
+   "accessed": "2026-11-24"
+  },
+  "s075": {
+   "title": "公視「記憶‧煤鄉｜台灣煤業歷史如何保存？【我們的島】」, 2025-02-26",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/739099",
+   "accessed": "2026-11-24"
+  },
+  "s076": {
+   "title": "中央氣象署 颱風資料庫 200020",
+   "publisher": "交通部中央氣象署",
+   "url": "https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=200020",
+   "accessed": "2026-11-24"
+  },
+  "s077": {
+   "title": "經濟部水利署第十河川分署「治理沿革- 員山子分洪」",
+   "publisher": "經濟部水利署",
+   "url": "https://www.wra.gov.tw/wra10/cp.aspx?n=32140",
+   "accessed": "2026-11-24"
+  },
+  "s078": {
+   "title": "汐止曾是「水世界」！員山子分洪道立大功拯救十年水患 (2025-07-29)",
+   "publisher": "聯合新聞網",
+   "url": "https://udn.com/news/story/120910/8828015",
+   "accessed": "2026-11-24"
+  },
+  "s079": {
+   "title": "中央氣象署 颱風資料庫 200116",
+   "publisher": "交通部中央氣象署",
+   "url": "https://rdc28.cwa.gov.tw/TDB/public/typhoon_detail?typhoon_id=200116",
+   "accessed": "2026-11-24"
+  },
+  "s080": {
+   "title": "TVBS「北捷30週年／納莉颱風慘況觸目驚心！12站一夜沒了　前段長憶最難忘時刻」, 2026-03-28",
+   "publisher": "TVBS",
+   "url": "https://news.tvbs.com.tw/life/3161340",
+   "accessed": "2026-11-24",
+   "hideTitle": "detail"
+  },
+  "s081": {
+   "title": "公視「歷史上的今天》納莉颱風：那一年，台北變成了湖」, 2025-09-16",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/770471",
+   "accessed": "2026-11-24"
+  },
+  "s082": {
+   "title": "「臺北捷運系統防洪設計及措施」, 臺北市政府",
+   "publisher": "臺北市政府",
+   "url": "https://www-ws.gov.taipei/001/Upload/388/relfile/19519/7926622/8d450e91-e2b9-440a-91b4-ec91a1dd2562.pdf",
+   "accessed": "2026-11-24"
+  },
+  "s083": {
+   "title": "國家文化資產網「臺北監獄圍牆遺蹟」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "http://nchdb.boch.gov.tw/assets/advanceSearch/monument/19980325000006",
+   "accessed": "2026-11-24"
+  },
+  "s084": {
+   "title": "韓國抗日英雄趙明河在台逝世92週年 學者憑弔 (2020-10-10)",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/acul/202010100150.aspx",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s085": {
+   "title": "法務部矯正署臺北監獄 新聞稿, 2017-10-02",
+   "publisher": "法務部矯正署臺北監獄",
+   "url": "https://www.tpp.moj.gov.tw/296713/296792/296794/360945",
+   "accessed": "2026-11-24"
+  },
+  "s086": {
+   "title": "國家文化資產網「舊台北監獄尖底明溝」",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "https://nchdb.boch.gov.tw/assets/advanceSearch/historicalBuilding/20231215000001",
+   "accessed": "2026-11-24"
+  },
+  "s087": {
+   "title": "國家文化資產網「新莊樂生療養院」（歷史建築）",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "http://nchdb.boch.gov.tw/assets/advanceSearch/historicalBuilding/20090907000001",
+   "accessed": "2026-11-24"
+  },
+  "s088": {
+   "title": "國家文化資產網「新莊樂生療養院」（文化景觀）",
+   "publisher": "文化部文化資產局 國家文化資產網",
+   "url": "http://nchdb.boch.gov.tw/assets/advanceSearch/culturalLandscape/20090907000002",
+   "accessed": "2026-11-24"
+  },
+  "s089": {
+   "title": "衛生福利部「樂生園區巡禮」",
+   "publisher": "衛生福利部",
+   "url": "https://mohw.gov.tw/cp-16-27851-1.html",
+   "accessed": "2026-11-24"
+  },
+  "s090": {
+   "title": "公視「45年前懸案奪3命 原林義雄宅邸成首座「具轉型正義意涵場址」」, 2025-09-02",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/768497",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s091": {
+   "title": "Pilot error caused TransAsia crash in Taipei: report (2016-07-01)",
+   "publisher": "Taipei Times（自由時報）",
+   "url": "https://news.ltn.com.tw/news/focus/breakingnews/1747619",
+   "accessed": "2026-11-24"
+  },
+  "s092": {
+   "title": "國家運輸安全調查委員會 飛航事故調查報告 ASC-AOR-16-06-001",
+   "publisher": "國家運輸安全調查委員會",
+   "url": "https://www.ttsb.gov.tw/media/3636/asc-aor-16-06-001-ch.pdf",
+   "accessed": "2026-11-24"
+  },
+  "s093": {
+   "title": "監察院 調查報告（八仙樂園粉塵爆炸）",
+   "publisher": "監察院",
+   "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/49870",
+   "accessed": "2026-11-24"
+  },
+  "s094": {
+   "title": "監察院 糾正案文（八仙樂園粉塵爆炸）",
+   "publisher": "監察院",
+   "url": "https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/49869",
+   "accessed": "2026-11-24"
+  },
+  "s095": {
+   "title": "中央社「白曉燕案滿20年 回顧台灣治安最黑暗一頁」, 2017-04-13",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/firstnews/201704130386.aspx",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s096": {
+   "title": "震撼國內重大刑案 白曉燕案20週年 (2017-04-14)",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/355504",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  },
+  "s097": {
+   "title": "公視「北捷隨機殺人案 震撼社會人心惶惶」, 2016-05-11",
+   "publisher": "公共電視",
+   "url": "https://news.pts.org.tw/article/323078",
+   "accessed": "2026-11-24"
+  },
+  "s098": {
+   "title": "江子翠站隨機砍人 4人滿身血 (2014-05-21)",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/firstnews/201405215010.aspx",
+   "accessed": "2026-11-24",
+   "hideTitle": "detail"
+  },
+  "s099": {
+   "title": "4歲女童內湖遭割喉死亡 警制伏凶嫌 (2016-03-28)",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/firstnews/201603280132.aspx",
+   "accessed": "2026-11-24",
+   "hideTitle": "detail"
+  },
+  "s100": {
+   "title": "中央社「內湖女童喪命 民眾獻花與玩偶致意【影】」",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/firstnews/201603280384.aspx",
+   "accessed": "2026-11-24"
+  },
+  "s101": {
+   "title": "中央社「哀悼隨機攻擊案逝者　台鐵：北車耶誕樹熄燈3天」",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/ahel/202512200162.aspx",
+   "accessed": "2026-11-24"
+  },
+  "s102": {
+   "title": "中央社 2025-12-20 報導",
+   "publisher": "中央社",
+   "url": "https://www.cna.com.tw/news/asoc/202512200003.aspx",
+   "accessed": "2026-11-24",
+   "hideTitle": "person"
+  }
+ },
+ "scenes": [
+  {
+   "id": "5.1",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "三芝飛碟屋",
+    "en": "Sanzhi UFO Houses"
+   },
+   "lat": 25.26096,
+   "lon": 121.47768,
+   "pinSource": "wikipedia",
+   "district": "65000210",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說這裡的意外，是因為蓋房子時驚動了地下的龍，也有人說這裡以前是荷蘭士兵的墓地。外國媒體曾叫它「鬼城」。",
+    "en": "It is said the accidents here came from a dragon disturbed under the ground when the houses were built; others said the land was once a cemetery of Dutch soldiers. Foreign media called it a \"ghost town\"."
+   },
+   "today": {
+    "zh-Hant": "1980 年代蓋的度假村，因為財務問題沒有完工就荒廢，2008 年底開始拆除。現在是路邊的一塊空地。",
+    "en": "A resort built in the 1980s and abandoned unfinished after financial problems; demolition began at the end of 2008. Today it is an empty lot beside the road."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s004"
+    }
+   ],
+   "ghost": {
+    "lines": "5.1",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.2",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "辛亥隧道",
+    "en": "Xinhai Tunnel"
+   },
+   "lat": 25.01159,
+   "lon": 121.55546,
+   "pinSource": "wikipedia",
+   "district": "63000080",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說從 1990 年代起就有一個傳說：深夜有位女乘客在隧道口招計程車。後來還有電影以這個傳說為題材。",
+    "en": "It is said, in a legend told since the 1990s, that late at night a woman hails taxis at the tunnel mouth. A film was later made from the legend."
+   },
+   "today": {
+    "zh-Hant": "辛亥路上的道路隧道，連接大安區和文山區，每天都有車通行。",
+    "en": "A road tunnel on Xinhai Road between Da'an and Wenshan, used by traffic every day."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s005"
+    },
+    {
+     "source": "s006"
+    }
+   ],
+   "ghost": {
+    "lines": "5.2",
+    "theme": "transit"
+   }
+  },
+  {
+   "id": "5.3.4",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "仙跡岩",
+    "en": "Xianji Rock"
+   },
+   "lat": 24.99261,
+   "lon": 121.54853,
+   "pinSource": "wikipedia",
+   "district": "63000080",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說呂洞賓在這裡和吃人的蟾蜍精打鬥，一腳踩下去，在岩石上留下腳印；被打敗的蟾蜍變成了蟾蜍山。",
+    "en": "It is said the immortal Lü Dongbin fought a toad demon that preyed on people here, and stamped so hard that he left his footprint in the rock; the defeated toad became Toad Mountain."
+   },
+   "today": {
+    "zh-Hant": "景美山上的砂岩露頭，有一個像腳印的凹痕和一座呂洞賓廟，步道開放登山。腳印的故事是 1945 年以後才成形的。",
+    "en": "A sandstone outcrop on Jingmei Hill with a foot-shaped hollow and a temple of Lü Dongbin, on public hiking trails. The footprint story took shape after 1945."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s007"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.4",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.6",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "石門十八王公廟",
+    "en": "Temple of the Eighteen Lords"
+   },
+   "lat": 25.29192,
+   "lon": 121.58637,
+   "pinSource": "wikipedia",
+   "district": "65000220",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說有 17 個從唐山來的人在海上遇難，他們忠心的狗跳進墓穴陪葬，村民就把十八位合葬在一起。信眾會奉上香菸，因為聽說王公們喜歡抽菸；地方上還傳說，夜裡「黑狗王公」會出來走走。",
+    "en": "It is said that 17 men from the mainland died in a shipwreck and their loyal dog jumped into their grave, so the villagers buried all eighteen together. Devotees offer cigarettes, because the lords are said to like tobacco, and a local story says the \"black dog lord\" walks out at night."
+   },
+   "today": {
+    "zh-Hant": "乾華十八王公廟，以前以深夜參拜出名，1970 年代曾因興建核一廠遷葬。傳說的版本很多，遇難的人沒有名字。",
+    "en": "The Qianhua Temple of the Eighteen Lords, once famous for late-night worship, was caught up in grave relocation for the No. 1 nuclear plant in the 1970s. The versions of the legend differ, and the shipwrecked men have no names."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s008"
+    },
+    {
+     "source": "s009"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.6",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.7",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "艋舺青山宮",
+    "en": "Bangka Qingshan Temple"
+   },
+   "lat": 25.03982,
+   "lon": 121.4995,
+   "pinSource": "osm",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說靈安尊王的神像經過這條街時突然重得抬不動，就在這裡供奉，後來瘟疫也停了。老一輩說，夜裡聽得到謝范將軍巡街的鐵鍊聲。",
+    "en": "It is said the statue of Lord Lingan grew too heavy to carry as it passed this street, so it was enshrined here, and the plague ended. Older residents said the iron chains of Generals Xie and Fan could be heard patrolling at night."
+   },
+   "today": {
+    "zh-Hant": "1854 到 1859 年間建成，是臺北市定古蹟。每年農曆 10 月 20 日到 23 日的「暗訪暨遶境」，2010 年登錄為民俗文化資產。",
+    "en": "Built between 1854 and 1859, a Taipei City monument. Its night patrol and procession, held each year from the 20th to the 23rd of the 10th lunar month, was registered as folk heritage in 2010."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s010"
+    },
+    {
+     "source": "s011"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.7",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.13",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "芝山岩 同歸所",
+    "en": "Tongguisuo, Zhishanyan"
+   },
+   "lat": 25.10314,
+   "lon": 121.53261,
+   "pinSource": "osm",
+   "district": "63000110",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說芝山岩一直被當地人視為神聖的山。山上的同歸所，合葬著兩百多年前動亂中沒有人認領的遺骨。",
+    "en": "It is said the people here have long held Zhishan Hill to be sacred. Its Tongguisuo holds, buried together, the bones of the unclaimed dead of the conflicts of more than two centuries ago."
+   },
+   "today": {
+    "zh-Hant": "同歸所（大墓公）在芝山岩環狀步道上，芝山岩也是史前遺址和惠濟宮所在。合葬的是林爽文事件和 1859 年漳泉械鬥中無人認領的遺骨。",
+    "en": "The Tongguisuo (Damugong) stands on the Zhishanyan loop trail; the hill is also a prehistoric site and the home of Huiji Temple. It holds the unclaimed bones of the Lin Shuangwen uprising and the 1859 Zhang–Quan feud."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s012"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.13",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.19",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "錦新大樓",
+    "en": "Jinxin Building"
+   },
+   "lat": 25.06002,
+   "lon": 121.52717,
+   "pinSource": "osm",
+   "district": "63000040",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "網路上叫它「台北第一凶宅」，每年鬼月，它的鬼故事都會再流傳一次。",
+    "en": "Online it is called \"Taipei's number one haunted building\", and its ghost stories go round again every Ghost Month."
+   },
+   "today": {
+    "zh-Hant": "中山北路二段上的 14 層住宅大樓，前身是時代大飯店。是私人住宅，只能從街上看。",
+    "en": "A 14-storey apartment block on Zhongshan North Road Section 2, formerly the Times Hotel. It is a private home to its residents and can be seen only from the street."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s013"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.19",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.20",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "西寧國宅",
+    "en": "Xining Public Housing"
+   },
+   "lat": 25.04816,
+   "lon": 121.50691,
+   "pinSource": "osm",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "因為中庭陰暗、照不到光，這棟樓被叫做「猛鬼大樓」，關於它的傳言很多。",
+    "en": "Its dim inner courtyard, which the sun does not reach, earned it the nickname \"the haunted building\", and many rumours go with it."
+   },
+   "today": {
+    "zh-Hant": "1982 年完工的國宅，下層是西寧市場。因為海砂屋的結構問題，市府計畫拆除，改建為社會住宅（目標 2032 年）。",
+    "en": "A public-housing block finished in 1982, with Xining Market on its lower floors. Because of sea-sand structural problems, the city plans to demolish it and rebuild it as social housing (target 2032)."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s014"
+    },
+    {
+     "source": "s015"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.20",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.21",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "西門紅樓",
+    "en": "Ximen Red House"
+   },
+   "lat": 25.04202,
+   "lon": 121.50685,
+   "pinSource": "wikipedia",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說紅樓蓋成八卦加十字的形狀，是為了鎮住底下的舊墳。",
+    "en": "It is said the Red House was built as an octagon with a cross to press down the old graves beneath it."
+   },
+   "today": {
+    "zh-Hant": "1908 年建成的西門市場，由近藤十郎設計；清代這一帶確實有零散的墳墓，但八卦加十字是為了鎮墳的說法，沒有文件支持。現在是文化展演場所，開放參觀。",
+    "en": "Built in 1908 as the Ximen Market, designed by Kondō Jūrō. The area did hold scattered graves in the Qing period, but no document supports the story that the octagon and cross were meant to press them down. Today it is an arts venue open to the public."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s016"
+    },
+    {
+     "source": "s017"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.21",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.22",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "水湳洞 台金戲院",
+    "en": "Taikin Theater"
+   },
+   "lat": 25.12228,
+   "lon": 121.86177,
+   "pinSource": "osm",
+   "district": "65000120",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說放電影的時候，布幕上會透出人影。",
+    "en": "It is said that while a film was showing, figures could be seen through the screen."
+   },
+   "today": {
+    "zh-Hant": "臺灣金屬鑛業公司為礦工蓋的戲院，在俯瞰陰陽海的山坡平台上，礦場停工後閒置了 30 多年，不開放參觀。",
+    "en": "A cinema the Taiwan Metal Mining Company built for its miners, on a hillside terrace above the Yin-Yang Sea; idle for more than 30 years since the mines closed, and not open to visitors."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s018"
+    },
+    {
+     "source": "s019"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.22",
+    "theme": null
+   }
+  },
+  {
+   "id": "5.3.23",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "北宜公路",
+    "en": "Beiyi Highway"
+   },
+   "lat": 24.87215,
+   "lon": 121.76329,
+   "pinSource": "osm",
+   "district": "65000200",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "聽說夜裡騎車經過，可能會遇到路邊的老婆婆問你的名字和住址；鬼月時，既不要回答，也不要不理她。沿路撒紙錢也是這條路的傳說之一。",
+    "en": "It is said a night rider may meet an old woman by the road who asks his name and address, and that in Ghost Month one should neither answer her nor ignore her. Scattering paper money along the road is part of the lore too."
+   },
+   "today": {
+    "zh-Hant": "台 9 線，全長 58 公里的山路，彎多、常起霧。著名的九彎十八拐大多在宜蘭頭城；遊戲的位置是新北市境內最後一段山路，坪林石𥕢里。",
+    "en": "Provincial Highway 9, a 58 km mountain road with many bends and frequent fog. Most of the famous hairpins lie in Toucheng, Yilan; the game's point is the last mountain stretch inside New Taipei, at Shicao in Pinglin."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s020"
+    },
+    {
+     "source": "s021"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.23",
+    "theme": "transit"
+   }
+  },
+  {
+   "id": "5.3.24",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "陽金公路",
+    "en": "Yangjin Highway"
+   },
+   "lat": 25.17781,
+   "lon": 121.56379,
+   "pinSource": "osm",
+   "district": "63000110",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "網路上的討論，常把它列為台灣「最靈異的公路」之一。",
+    "en": "Online discussions often rank it among Taiwan's \"most haunted roads\"."
+   },
+   "today": {
+    "zh-Hant": "台 2 甲線，翻過陽明山的山路，常起霧、視線差。傳說沒有指出特定地點，遊戲把它放在高處起霧路段上的馬槽橋，這是遊戲的選擇。",
+    "en": "Provincial Highway 2A, a mountain road over Yangmingshan, often foggy with poor visibility. The legend names no exact spot; the game places it at Macao Bridge on the high, foggy stretch, which is the game's own choice."
+   },
+   "flag": true,
+   "sources": [
+    {
+     "source": "s021"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.24",
+    "theme": "transit"
+   }
+  },
+  {
+   "id": "5.3.25",
+   "kind": "A",
+   "name": {
+    "zh-Hant": "淡金公路",
+    "en": "Danjin Highway"
+   },
+   "lat": 25.26191,
+   "lon": 121.4873,
+   "pinSource": "osm",
+   "district": "65000210",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch4.md, 2026-11-30",
+   "legend": {
+    "zh-Hant": "網路上把它列為「靈異公路」之一，有遊魂的故事。",
+    "en": "Online it is ranked among the \"haunted roads\", with stories of wandering spirits."
+   },
+   "today": {
+    "zh-Hant": "台 2 線濱海公路，1992 年拓寬，車速快、彎道急。遊戲的位置是離三芝飛碟屋舊址最近的一段。",
+    "en": "Provincial Highway 2, a coastal road widened in 1992, with fast traffic and sharp bends. The game's point is the stretch closest to the former UFO houses site."
+   },
+   "flag": false,
+   "sources": [
+    {
+     "source": "s021"
+    }
+   ],
+   "ghost": {
+    "lines": "5.3.25",
+    "theme": "transit"
+   }
+  },
+  {
+   "id": "4.3",
+   "kind": "B",
+   "name": {
+    "zh-Hant": "中華商場",
+    "en": "Chunghwa Market"
+   },
+   "lat": 25.04367,
+   "lon": 121.50891,
+   "pinSource": "osm",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch5.md, 2026-11-30",
+   "question": {
+    "zh-Hant": "我的店還在嗎？我記得是第三棟，二樓。",
+    "en": "Is my shop still there? I remember: the third building, first floor up."
+   },
+   "steps": [
+    {
+     "place": "中華路一段",
+     "fact": {
+      "zh-Hant": "1949 年以後，中華路鐵道旁搭起竹子和木頭的臨時棚屋，慢慢變成一大片違建，後來改建成商場。",
+      "en": "After 1949, temporary bamboo and wooden shelters along the railway on Zhonghua Road grew into a large unauthorised settlement, later replaced by the market."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "中華路改建商場前的街景-遠觀違建商店鋪",
+        "en": "中華路改建商場前的街景-遠觀違建商店鋪"
+       },
+       "note": "1950s photo; link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s022"
+      }
+     ]
+    },
+    {
+     "place": "中華路一段",
+     "fact": {
+      "zh-Hant": "1960 年動工，1961 年 4 月 22 日舉行落成典禮：八棟相連的三層樓，約 1,644 個攤商，每間大約 2 坪。",
+      "en": "Building began in 1960 and the opening ceremony was held on 22 April 1961: eight connected three-storey buildings with about 1,644 tenants of about 2 ping (6.6 m²) each."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "北市中華商場昨擧行落成禮",
+        "en": "北市中華商場昨擧行落成禮"
+       },
+       "note": "1961-04-23; image, CC BY 3.0 TW+",
+       "show": "image",
+       "license": "CC BY 3.0 TW+"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s023"
+      },
+      {
+       "source": "s024"
+      }
+     ]
+    },
+    {
+     "place": "中華路一段",
+     "fact": {
+      "zh-Hant": "商場裡賣古董、郵票、舶來品和電器，也有算命攤。",
+      "en": "The market sold antiques, stamps, imported goods and electronics, and there were fortune tellers."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "中華商場",
+        "en": "中華商場"
+       },
+       "note": "place entry, text CC BY 3.0 TW+",
+       "show": "link",
+       "license": "CC BY 3.0 TW+"
+      },
+      {
+       "title": {
+        "zh-Hant": "臺北百年歷史地圖：1957 年街道圖，1965、1974、1980 年航照",
+        "en": "Taipei historical maps: the 1957 street map and the 1965, 1974 and 1980 aerial photos"
+       },
+       "note": "link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s024"
+      },
+      {
+       "source": "s025"
+      }
+     ]
+    },
+    {
+     "place": "西門站",
+     "fact": {
+      "zh-Hant": "1992 年，為了捷運工程和都市計畫拆除，原址變成林蔭大道。維基百科記載拆除期間是 10 月 20 日到 30 日，一棟一棟拆。",
+      "en": "It was demolished in 1992 for MRT construction and urban planning, and the site became a tree-lined boulevard. Wikipedia gives the demolition as 20 to 30 October, building by building."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "舊中華商場",
+        "en": "舊中華商場"
+       },
+       "note": "photo set; link card, some photos view-only",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s026"
+      },
+      {
+       "source": "s027"
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "inPlan": {
+     "zh-Hant": "八棟樓不在了，可是會有人記得它們在這裡。我可以休息了。",
+     "en": "The eight buildings are gone, but someone will remember they stood here. I can rest now."
+    },
+    "notInPlan": {
+     "zh-Hant": "路還是這條路。我再站一會兒，看看來來往往的人。",
+     "en": "The road is still the same road. I'll stand here a little longer and watch people go by."
+    }
+   },
+   "heritage": {
+    "zh-Hant": "中華商場（1961–1992）已加入你的文化資產計畫：中華路一段多了一塊小牌子，寫著八棟樓的名字和年份。",
+    "en": "The Chunghwa Market (1961–1992) is in your Heritage_Plan: a small plaque on Zhonghua Road Section 1 gives the eight buildings and their years."
+   },
+   "ghost": {
+    "lines": "4.3",
+    "theme": "rent",
+    "name": {
+     "zh-Hant": "老店主",
+     "en": "the old shopkeeper"
+    }
+   }
+  },
+  {
+   "id": "4.5",
+   "kind": "B",
+   "name": {
+    "zh-Hant": "寶藏巖聚落",
+    "en": "Treasure Hill"
+   },
+   "lat": 25.01092,
+   "lon": 121.53225,
+   "pinSource": "nchdb",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch5.md, 2026-11-30",
+   "question": {
+    "zh-Hant": "我的房子還在嗎？門口那棵樹，是我種的。",
+    "en": "Is my house still there? I planted the tree by the door."
+   },
+   "steps": [
+    {
+     "place": "寶藏巖聚落",
+     "fact": {
+      "zh-Hant": "1960、70 年代，主要是退伍軍人在新店溪旁小觀音山的山坡上自己蓋房子，慢慢形成聚落。入口的營舍是附近唯一留下的軍事建築。",
+      "en": "In the 1960s and 70s, mostly retired soldiers built their own houses on the slope of Xiaoguanyin Hill by the Xindian River, and a settlement grew. The barracks at the entrance are the only military building left nearby."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "寶藏巖聚落(汀州路三段230巷運動場)",
+        "en": "寶藏巖聚落(汀州路三段230巷運動場)"
+       },
+       "note": "record dated 1971; image, CC0",
+       "show": "image",
+       "license": "CC0"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s028"
+      },
+      {
+       "source": "s029"
+      },
+      {
+       "source": "s030"
+      }
+     ]
+    },
+    {
+     "place": "寶藏巖",
+     "fact": {
+      "zh-Hant": "1980 年 7 月，市府把這一帶從水源保護地改劃為公園預定地，房子面臨拆除，之後有保存運動。2001 年拆除了 40 多間房子，其餘保留下來。",
+      "en": "In July 1980 the city rezoned the area from water-source protection land to a planned park, which put the houses at risk of demolition, and preservation campaigns followed. In 2001 more than 40 houses were demolished; the rest were kept."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "寺廟寶藏巖",
+        "en": "寺廟寶藏巖"
+       },
+       "note": "link card, view-only",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s031"
+      },
+      {
+       "source": "s032"
+      },
+      {
+       "source": "s033"
+      }
+     ]
+    },
+    {
+     "place": "寶藏巖聚落",
+     "fact": {
+      "zh-Hant": "2004 年登錄為歷史建築，是臺北第一個以這種方式登錄的聚落；2011 年登錄為聚落，2018 年登錄為聚落建築群。2006 年底開始修繕，2010 年 10 月 2 日藝術村開幕，藝術家和原住戶一起住在這裡（「藝居共生」）。",
+      "en": "Registered as a historic building in 2004, the first settlement in Taipei listed this way; registered as a settlement in 2011 and as a group of buildings in 2018. Repairs began at the end of 2006, and the artist village opened on 2 October 2010, with artists and original residents living together."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "寶藏巖聚落",
+        "en": "寶藏巖聚落"
+       },
+       "note": "listing record; government open data",
+       "show": "link",
+       "license": "government open data"
+      },
+      {
+       "title": {
+        "zh-Hant": "臺北百年歷史地圖：1974 年航照",
+        "en": "Taipei historical maps: the 1974 aerial photo"
+       },
+       "note": "link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s029"
+      },
+      {
+       "source": "s031"
+      },
+      {
+       "source": "s025"
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "inPlan": {
+     "zh-Hant": "房子留下來了，人也還在。今晚的風很涼。",
+     "en": "The houses stayed, and the people are still here. The breeze is cool tonight."
+    },
+    "notInPlan": {
+     "zh-Hant": "山上的燈還亮著，這樣就好。",
+     "en": "The lights up the hill are still on. That's enough for me."
+    }
+   },
+   "heritage": {
+    "zh-Hant": "寶藏巖聚落已加入你的文化資產計畫：城市地圖上，山坡的房子在夜裡亮著小小的燈。",
+    "en": "Treasure Hill is in your Heritage_Plan: on the city map, the hillside houses show small lights at night."
+   },
+   "ghost": {
+    "lines": "4.5",
+    "theme": "rent",
+    "name": {
+     "zh-Hant": "山坡上蓋房子的老伯",
+     "en": "the old man who built on the hillside"
+    }
+   }
+  },
+  {
+   "id": "4.6",
+   "kind": "B",
+   "name": {
+    "zh-Hant": "歸綏街文萌樓",
+    "en": "Wen Meng Lou"
+   },
+   "lat": 25.05842,
+   "lon": 121.51478,
+   "pinSource": "nchdb",
+   "district": "63000060",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch5.md, 2026-11-30",
+   "question": {
+    "zh-Hant": "這條街以前的人，後來都去哪裡了？",
+    "en": "Where did the people who used to live on this street go?"
+   },
+   "steps": [
+    {
+     "place": "文萌樓",
+     "fact": {
+      "zh-Hant": "1930、40 年代的街屋，有巴洛克風格的裝飾和黃綠色的磁磚。官方記錄說，它從 1941 年起是公娼館，屋內的隔間還保留當時的用途。",
+      "en": "A shophouse of the 1930s–40s with Baroque-style details and yellow-green tiles. The official record says it was a licensed brothel from 1941, and its interior partitions still show that use."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "歸綏街文萌樓",
+        "en": "歸綏街文萌樓"
+       },
+       "note": "designation record; government open data",
+       "show": "link",
+       "license": "government open data"
+      },
+      {
+       "title": {
+        "zh-Hant": "臺北百年歷史地圖：1935 臺北市街圖",
+        "en": "Taipei historical maps: the 1935 street map"
+       },
+       "note": "link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s034"
+      },
+      {
+       "source": "s025"
+      }
+     ]
+    },
+    {
+     "place": "文萌樓",
+     "fact": {
+      "zh-Hant": "1997 年臺北市廢除公娼，這棟樓成為公娼自救會抗爭的據點；2001 年 3 月，緩衝期結束，臺北最後的公娼館關閉。官方記錄把它描述為河港城市性產業記憶的一部分，也是反對廢除公娼運動的中心。",
+      "en": "Taipei abolished licensed prostitution in 1997, and the building became the base of the licensed sex workers' protests. In March 2001, after a transition period, Taipei's last licensed brothels closed. The official record describes it as part of the memory of the river-port city's sex industry and as a centre of the movement against the abolition."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "市定古蹟歸綏街文萌樓調查研究及保存計畫",
+        "en": "市定古蹟歸綏街文萌樓調查研究及保存計畫"
+       },
+       "note": "2008 survey report; link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s035"
+      },
+      {
+       "source": "s034"
+      }
+     ]
+    },
+    {
+     "place": "文萌樓",
+     "fact": {
+      "zh-Hant": "2006 年 12 月 20 日指定為市定古蹟。2011 年建物產權易手，之後有訴訟。",
+      "en": "Designated a city monument on 20 December 2006. The building changed hands in 2011, and a lawsuit followed."
+     },
+     "items": [
+      {
+       "title": {
+        "zh-Hant": "老屋的困局-都更來襲",
+        "en": "老屋的困局-都更來襲"
+       },
+       "note": "我們的島, 2014; link card",
+       "show": "link"
+      }
+     ],
+     "sources": [
+      {
+       "source": "s034"
+      },
+      {
+       "source": "s036"
+      }
+     ]
+    }
+   ],
+   "endings": {
+    "inPlan": {
+     "zh-Hant": "這條街的事，會有人記下來。好的、難的，都記下來。",
+     "en": "Someone will write down what happened on this street, the good and the hard alike."
+    },
+    "notInPlan": {
+     "zh-Hant": "街上的人會自己記得。我也還記得。",
+     "en": "The people of the street will remember on their own. I still remember too."
+    }
+   },
+   "heritage": {
+    "zh-Hant": "歸綏街文萌樓已加入你的文化資產計畫：城市檔案裡多了這棟樓的記錄和它的出處。",
+    "en": "Wen Meng Lou on Guisui Street is in your Heritage_Plan: the City_Archive now holds its record and sources."
+   },
+   "ghost": {
+    "lines": "4.6",
+    "theme": "rent",
+    "name": {
+     "zh-Hant": "歸綏街的老鄰居",
+     "en": "the old neighbour of Guisui Street"
+    }
+   }
+  },
+  {
+   "id": "1.1",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "頂下郊拚",
+    "en": "The Dingxia Jiao clash"
+   },
+   "lat": 25.03678,
+   "lon": 121.49993,
+   "pinSource": "nchdb",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，廟前有個身影，靠近時就散去；一瞬間，看見舊時艋舺的碼頭和河上的船。",
+    "en": "At night a figure stands before the temple and fades as you come near; for a moment, the old wharves of Bangka and boats on the river."
+   },
+   "steps": [
+    {
+     "place": "艋舺龍山寺",
+     "fact": {
+      "zh-Hant": "艋舺是清代的河港市街，住著泉州三邑和同安的移民，廟宇和各「郊」（商業公會）的事務關係密切。",
+      "en": "Bangka was a Qing-era river-port town settled by migrants from Sanyi and Tong'an in Quanzhou; its temples were bound up with the affairs of the merchant guilds (jiao)."
+     },
+     "sources": [
+      {
+       "source": "s037"
+      }
+     ]
+    },
+    {
+     "place": "艋舺龍山寺",
+     "fact": {
+      "zh-Hant": "1853 年（咸豐 3 年），為了爭奪艋舺碼頭和它的稅收，發生「頂下郊拚」：三邑人攻打同安人的據點，同安人退到大稻埕。",
+      "en": "In 1853 the Dingxia Jiao clash broke out over control of the Bangka wharves and their levies: the Sanyi side attacked the Tong'an stronghold, and the Tong'an people withdrew to Dadaocheng."
+     },
+     "sources": [
+      {
+       "source": "s037"
+      }
+     ]
+    },
+    {
+     "place": "艋舺清水巖",
+     "fact": {
+      "zh-Hant": "1787 年建的清水巖在這場衝突中被毀，1867 年重建；八甲莊的霞海城隍廟也燒毀了，信徒把神像從火裡搶出來，帶到大稻埕。",
+      "en": "The Qingshui Temple, built in 1787, was destroyed in the fighting and rebuilt in 1867. The Xiahai City God temple at Bajiazhuang burned too; believers carried the statue out of the fire to Dadaocheng."
+     },
+     "sources": [
+      {
+       "source": "s038"
+      },
+      {
+       "source": "s039"
+      }
+     ]
+    },
+    {
+     "place": "台北霞海城隍廟",
+     "fact": {
+      "zh-Hant": "大稻埕的城隍廟供奉「三十八義勇公」，記載是護送神像時遇襲身亡的人。1859 年廟在現址建成，「五月十三迎城隍」是登錄的民俗。今天兩邊的廟都還有香火。",
+      "en": "The Dadaocheng temple honours the \"38 righteous braves\", recorded as those killed in an attack while escorting the statue. The temple was built on its present site in 1859, and its procession on the 13th of the 5th lunar month is registered folk heritage. The temples of both sides are active today."
+     },
+     "sources": [
+      {
+       "source": "s039"
+      },
+      {
+       "source": "s040"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "頂下郊拚的三座廟已加入你的文化資產計畫：城市地圖上，萬華和大稻埕之間多了一條細細的光線。",
+    "en": "The three temples of the Dingxia Jiao clash are in your Heritage_Plan: on the city map, a thin line of light joins Wanhua and Dadaocheng."
+   }
+  },
+  {
+   "id": "1.2",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "滬尾之役",
+    "en": "The Battle of Tamsui"
+   },
+   "lat": 25.1877,
+   "lon": 121.41881,
+   "pinSource": "nchdb",
+   "district": "65000100",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，沙崙的土牆邊有個身影望著海，靠近時就散去；一瞬間，看見河口的木船和浮標。",
+    "en": "At night a figure by the earthworks at Shalun looks out to sea and fades as you come near; for a moment, boats and buoys at the river mouth."
+   },
+   "steps": [
+    {
+     "place": "滬尾礮臺",
+     "fact": {
+      "zh-Hant": "淡水是北臺灣的主要港口，也是進入臺北府城的河口門戶；清軍在沙崙、中崙、油車口都設了砲台。",
+      "en": "Tamsui was northern Taiwan's main port and the river gateway to the walled city of Taipei; Qing forces had batteries at Shalun, Zhonglun and Youchekou."
+     },
+     "sources": [
+      {
+       "source": "s041"
+      }
+     ]
+    },
+    {
+     "place": "沙崙 城岸遺蹟",
+     "fact": {
+      "zh-Hant": "1884 年，守軍在河口最窄的地方沉下裝滿石頭的船，布下水雷、浮標和網，並在沙崙堆起約 4 公尺高的沙土城岸。",
+      "en": "In 1884 the defenders sank stone-filled boats at the narrowest point of the river mouth, laid mines, buoys and nets, and piled sand-earth walls about 4 m high at Shalun."
+     },
+     "sources": [
+      {
+       "source": "s042"
+      }
+     ]
+    },
+    {
+     "place": "沙崙 城岸遺蹟",
+     "fact": {
+      "zh-Hant": "1884 年 10 月，法國軍艦進攻滬尾。文化資產記錄說雙方在這裡激戰，傷亡很重；官方記錄沒有傷亡人數。",
+      "en": "In October 1884 French warships attacked Tamsui. The heritage record says both sides fought hard here with heavy losses; the official record gives no number."
+     },
+     "sources": [
+      {
+       "source": "s042"
+      }
+     ]
+    },
+    {
+     "place": "滬尾湖南勇古墓",
+     "fact": {
+      "zh-Hant": "戰前的 1881 年，有 6 位擢勝營（湖南兵）士兵在淡水過世，葬在這裡；他們的名字記在官方的文化資產記錄裡。",
+      "en": "In 1881, before the war, six soldiers of the Zhuosheng battalion (troops from Hunan) died in Tamsui and were buried here; their names are in the official heritage record."
+     },
+     "sources": [
+      {
+       "source": "s043"
+      }
+     ]
+    },
+    {
+     "place": "滬尾礮臺",
+     "fact": {
+      "zh-Hant": "戰後重新設防，滬尾礮臺（門額「北門鎖鑰」）約 1889 年完工，從沒有打過仗，現在是開放參觀的古蹟。城岸被道路切成四段。",
+      "en": "The coast was refortified after the war. The Hobe Fort (gate inscription \"Key to the Northern Gate\") was finished around 1889, never saw combat, and is now an open monument. Roads cut the earthworks into four segments."
+     },
+     "sources": [
+      {
+       "source": "s041"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "滬尾之役的城岸遺蹟已加入你的文化資產計畫：城市地圖上，沙崙的土牆旁多了一塊小牌子。",
+    "en": "The Battle of Tamsui earthworks are in your Heritage_Plan: a small plaque appears by the walls at Shalun on the city map."
+   }
+  },
+  {
+   "id": "1.3",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "芝山巖事件",
+    "en": "The Zhishanyan Incident"
+   },
+   "lat": 25.103,
+   "lon": 121.53072,
+   "pinSource": "nchdb",
+   "district": "63000110",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見山上的廟裡擺著學堂的桌椅。",
+    "en": "At night, for a moment, school desks inside the hilltop temple."
+   },
+   "steps": [
+    {
+     "place": "芝山岩惠濟宮",
+     "fact": {
+      "zh-Hant": "惠濟宮建於 1752 到 1764 年，清代在這裡辦過義學；日治初期，這裡設了國語傳習所（教日語的學校）。",
+      "en": "Huiji Temple was built between 1752 and 1764 and housed a charity school in the Qing era; early in Japanese rule a Japanese-language school was set up here."
+     },
+     "sources": [
+      {
+       "source": "s044"
+      }
+     ]
+    },
+    {
+     "place": "芝山岩惠濟宮",
+     "fact": {
+      "zh-Hant": "1896 年 1 月 1 日，6 名日籍教育人員在這裡被武裝人士襲擊身亡。",
+      "en": "On 1 January 1896 six Japanese education staff were attacked and killed here by an armed group."
+     },
+     "sources": [
+      {
+       "source": "s045"
+      }
+     ]
+    },
+    {
+     "place": "六氏先生墓",
+     "fact": {
+      "zh-Hant": "這段歷史有不同的解讀：殖民政府把 6 人稱為殉職者；戰後的敘事則把事件看作抗日。官方記錄提到當地人對學堂的不滿（「鄉人仇之」）。",
+      "en": "This history is read in different ways: the colonial government presented the six as martyrs, while postwar accounts saw the event as resistance to Japanese rule. The official record mentions local resentment of the school."
+     },
+     "sources": [
+      {
+       "source": "s044"
+      },
+      {
+       "source": "s045"
+      }
+     ]
+    },
+    {
+     "place": "芝山岩",
+     "fact": {
+      "zh-Hant": "這座山現在是芝山公園，有國定的芝山岩考古遺址。記錄說它 1933 年被指定為史蹟，1993 年設立文化史蹟公園。",
+      "en": "The hill is now Zhishan Park, with a nationally designated archaeological site. The record says it was designated a historic site in 1933, and a cultural-history park was set up in 1993."
+     },
+     "sources": [
+      {
+       "source": "s046"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "芝山岩已加入你的文化資產計畫：城市檔案裡，這座山的兩種讀法並排放著。",
+    "en": "Zhishanyan is in your Heritage_Plan: in the City_Archive the two readings of the hill stand side by side."
+   }
+  },
+  {
+   "id": "1.4",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "緝菸血案 天馬茶房",
+    "en": "The Tianma Tea House seizure"
+   },
+   "lat": 25.054,
+   "lon": 121.51208,
+   "pinSource": "osm",
+   "district": "63000060",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見太平町的街燈和茶房的招牌。",
+    "en": "At night, for a moment, the street lamps of Taiheichō and the tea-house sign."
+   },
+   "steps": [
+    {
+     "place": "原天馬茶房前",
+     "fact": {
+      "zh-Hant": "大稻埕南京西路（當時的太平町）上的茶房。原建築 2005 年拆除，現在是掛著茶房招牌的一般公寓大樓。",
+      "en": "A tea house on Nanjing West Road (then Taiheichō) in Dadaocheng. The original building was demolished in 2005; today an ordinary apartment block carries the tea-house sign."
+     },
+     "sources": [
+      {
+       "source": "s047"
+      }
+     ]
+    },
+    {
+     "place": "原天馬茶房前",
+     "fact": {
+      "zh-Hant": "1947 年 2 月 27 日晚上，專賣局查緝員和警察向一位賣菸的老婦人查扣私菸並打傷她；混亂中，一位旁觀的民眾中槍身亡。",
+      "en": "On the evening of 27 February 1947, Monopoly Bureau agents and police seized contraband cigarettes from an elderly woman vendor and struck her; in the commotion a bystander was shot and killed."
+     },
+     "sources": [
+      {
+       "source": "s047"
+      }
+     ]
+    },
+    {
+     "place": "二二八事件引爆地紀念碑",
+     "fact": {
+      "zh-Hant": "促轉會把「天馬茶房」列入第一批與二二八事件有關的 25 處不義遺址；舊址東邊有中英文的「二二八事件引爆地」紀念碑。",
+      "en": "The Transitional Justice Commission listed the Tianma Tea House among its first 25 sites of injustice tied to the 228 Incident; a Chinese and English plaque marking the flash point of the 228 Incident stands just east of the site."
+     },
+     "sources": [
+      {
+       "source": "s048"
+      },
+      {
+       "source": "s047"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "天馬茶房舊址已加入你的文化資產計畫：城市地圖上，紀念碑旁多了一盞小燈。",
+    "en": "The former Tianma Tea House is in your Heritage_Plan: a small light appears by the plaque on the city map."
+   }
+  },
+  {
+   "id": "1.5",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "專賣局臺北分局",
+    "en": "The Monopoly Bureau Taipei branch"
+   },
+   "lat": 25.04562,
+   "lon": 121.51336,
+   "pinSource": "nchdb",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見 1929 年的街屋立面，門口的街上冒著煙。",
+    "en": "At night, for a moment, the 1929 shop front, with smoke rising in the street outside."
+   },
+   "steps": [
+    {
+     "place": "原辰馬商會本町店鋪",
+     "fact": {
+      "zh-Hant": "1929 年建成，1935 年成為辰馬商會的本町店鋪；1945 年後收歸公有，1968 年起是彰化銀行臺北分行。",
+      "en": "Built in 1929 and in 1935 the Honmachi shop of the Tatsuuma company; state property after 1945, and the Taipei branch of Chang Hwa Bank since 1968."
+     },
+     "sources": [
+      {
+       "source": "s049"
+      }
+     ]
+    },
+    {
+     "place": "原辰馬商會本町店鋪",
+     "fact": {
+      "zh-Hant": "1947 年二二八事件時，這裡是專賣局的分局，被抗議群眾包圍；這是它被登錄為文化資產的理由之一。",
+      "en": "In the 1947 228 Incident the building was a Monopoly Bureau branch and was surrounded by protesting crowds; this is one of the reasons for its listing."
+     },
+     "sources": [
+      {
+       "source": "s049"
+      }
+     ]
+    },
+    {
+     "place": "重慶南路一段",
+     "fact": {
+      "zh-Hant": "1947 年 2 月 28 日，多數職員已經離開，抗議者把辦公室裡的東西搬到街上燒掉，再往南走。",
+      "en": "On 28 February 1947, with most staff gone, protesters carried things out of the office and burned them in the street, then moved south."
+     },
+     "sources": [
+      {
+       "source": "s047"
+      }
+     ]
+    },
+    {
+     "place": "原辰馬商會本町店鋪",
+     "fact": {
+      "zh-Hant": "現在是營業中的銀行，2012 年登錄為歷史建築。",
+      "en": "Today it is a working bank, listed as a historic building in 2012."
+     },
+     "sources": [
+      {
+       "source": "s049"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "原專賣局臺北分局已加入你的文化資產計畫：城市檔案裡多了這棟樓 1947 年的記錄。",
+    "en": "The former Monopoly Bureau branch is in your Heritage_Plan: the City_Archive holds the building's record of 1947."
+   }
+  },
+  {
+   "id": "1.6",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "長官公署前",
+    "en": "Before the Office of the Governor-General"
+   },
+   "lat": 25.04576,
+   "lon": 121.52012,
+   "pinSource": "nchdb",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見 1941 年的市役所和空蕩的廣場。",
+    "en": "At night, for a moment, the city hall of 1941 and its empty square."
+   },
+   "steps": [
+    {
+     "place": "行政院",
+     "fact": {
+      "zh-Hant": "原本是 1941 年完工的臺北市役所；戰後成為臺灣省行政長官公署，是全島最高的行政機關。",
+      "en": "Built as the Taihoku city hall, finished in 1941; after the war it became the Office of the Governor-General of Taiwan Province, the island's highest administrative office."
+     },
+     "sources": [
+      {
+       "source": "s050"
+      }
+     ]
+    },
+    {
+     "place": "行政院前廣場",
+     "fact": {
+      "zh-Hant": "1947 年二二八事件時，公署的衛兵用機槍向門前的群眾掃射，造成死傷；官方記錄沒有死傷人數。1947 年 5 月，公署改組為臺灣省政府。",
+      "en": "In the 1947 228 Incident the office's guards fired machine guns at the crowd before the building, killing and wounding people; the official record gives no number. In May 1947 the office was reorganised as the Taiwan Provincial Government."
+     },
+     "sources": [
+      {
+       "source": "s050"
+      }
+     ]
+    },
+    {
+     "place": "行政院前廣場",
+     "fact": {
+      "zh-Hant": "2022 年以「臺灣省行政長官公署暨廣場」列為不義遺址；2024 年 2 月 26 日行政院設置 3 面標示牌，寫著日期、地點、經過和口述證言，並有連到不義遺址資料庫的 QR code。",
+      "en": "Listed as a site of injustice in 2022 as \"the Office of the Governor-General and its square\"; on 26 February 2024 the Executive Yuan put up three markers with the date, place, an account and oral testimony, and a QR code to the database of sites of injustice."
+     },
+     "sources": [
+      {
+       "source": "s051"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "長官公署前的廣場已加入你的文化資產計畫：城市地圖上，三面標示牌的位置亮著小燈。",
+    "en": "The square before the former Office of the Governor-General is in your Heritage_Plan: small lights mark its three markers on the city map."
+   }
+  },
+  {
+   "id": "1.7",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "臺灣廣播電臺",
+    "en": "The Taiwan Broadcasting Station"
+   },
+   "lat": 25.04038,
+   "lon": 121.51561,
+   "pinSource": "nchdb",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，公園裡的放送亭傳出一陣雜訊，一瞬間看見沒有人的麥克風。",
+    "en": "At night, a burst of static from the loudspeaker pavilion in the park, and for a moment an empty microphone."
+   },
+   "steps": [
+    {
+     "place": "臺北放送局",
+     "fact": {
+      "zh-Hant": "1930 年代建成，由栗山俊一設計；1945 年 8 月 15 日的終戰廣播，就是從這裡的放送亭傳出來的。",
+      "en": "Built in the 1930s to a design by Kuriyama Shun'ichi; its loudspeaker pavilion carried the surrender broadcast of 15 August 1945."
+     },
+     "sources": [
+      {
+       "source": "s052"
+      }
+     ]
+    },
+    {
+     "place": "臺北放送局",
+     "fact": {
+      "zh-Hant": "二二八事件時，黨政軍人士用這座電臺宣布政策，民意代表也用它報告事件的處理情形。",
+      "en": "During the 228 Incident the station was used by party, government and military figures to announce policy, and by people's representatives to report on how the incident was being handled."
+     },
+     "sources": [
+      {
+       "source": "s052"
+      }
+     ]
+    },
+    {
+     "place": "臺北二二八紀念館",
+     "fact": {
+      "zh-Hant": "1997 年 2 月 28 日成為臺北二二八紀念館；2020 年指定為市定古蹟。",
+      "en": "It opened as the Taipei 228 Memorial Museum on 28 February 1997 and was designated a city monument in 2020."
+     },
+     "sources": [
+      {
+       "source": "s053"
+      },
+      {
+       "source": "s052"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "臺北放送局已加入你的文化資產計畫：城市地圖上，放送亭在夜裡亮著。",
+    "en": "The Taipei Broadcasting Station is in your Heritage_Plan: the loudspeaker pavilion is lit at night on the city map."
+   }
+  },
+  {
+   "id": "1.8",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "四六事件",
+    "en": "The April 6 Incident"
+   },
+   "lat": 25.02591,
+   "lon": 121.52749,
+   "pinSource": "wikipedia",
+   "district": "63000030",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，宿舍窗口有個身影，靠近時就散去；一瞬間，看見 1949 年的宿舍燈光。",
+    "en": "At night a figure at a dormitory window fades as you come near; for a moment, the dormitory lights of 1949."
+   },
+   "steps": [
+    {
+     "place": "臺灣師範大學",
+     "fact": {
+      "zh-Hant": "1949 年，臺灣大學和臺灣省立師範學院是臺北主要的兩所大學。",
+      "en": "In 1949 National Taiwan University and the Taiwan Provincial Normal College were the two main universities in Taipei."
+     },
+     "sources": [
+      {
+       "source": "s054"
+      }
+     ]
+    },
+    {
+     "place": "臺灣師範大學",
+     "fact": {
+      "zh-Hant": "1949 年 3 月，兩名學生共騎一輛腳踏車被警察攔下，兩校學生發起抗議；4 月 5 日深夜到 6 日，軍警進入宿舍逮捕學生。被捕的人數，各來源說法不一。",
+      "en": "In March 1949 two students riding one bicycle were stopped by police, and students of both schools protested. In the night of 5 to 6 April 1949 military police entered the dormitories and arrested students. Sources give different numbers of arrests."
+     },
+     "sources": [
+      {
+       "source": "s055"
+      },
+      {
+       "source": "s054"
+      }
+     ]
+    },
+    {
+     "place": "臺灣大學",
+     "fact": {
+      "zh-Hant": "2001 年 1 月，教育部長正式向受難者和家屬道歉；兩校校長表示會把事件寫進校史。",
+      "en": "In January 2001 the Minister of Education formally apologised to the victims and their families; both university presidents said the incident would be written into their school histories."
+     },
+     "sources": [
+      {
+       "source": "s054"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "四六事件已加入你的文化資產計畫：城市地圖上，兩所大學之間多了一條細細的光線。",
+    "en": "The April 6 Incident is in your Heritage_Plan: a thin line of light joins the two universities on the city map."
+   }
+  },
+  {
+   "id": "1.9",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "東本願寺",
+    "en": "The former Higashi Honganji temple"
+   },
+   "lat": 25.04534,
+   "lon": 121.50638,
+   "pinSource": "osm",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch6.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，大樓前有個身影，靠近時就散去；一瞬間，看見 1936 年印度風格的寺院大殿。",
+    "en": "At night a figure before the building fades as you come near; for a moment, the Indian-style temple hall of 1936."
+   },
+   "steps": [
+    {
+     "place": "獅子林商業大樓",
+     "fact": {
+      "zh-Hant": "這裡原本是日本淨土真宗的東本願寺臺北別院；1930 年火災後，1936 年蓋了印度風格的大殿。",
+      "en": "This was the Taipei branch temple of the Japanese Higashi Honganji (Jōdo Shinshū); after a fire in 1930, an Indian-style main hall was built in 1936."
+     },
+     "sources": [
+      {
+       "source": "s056"
+      }
+     ]
+    },
+    {
+     "place": "獅子林商業大樓",
+     "fact": {
+      "zh-Hant": "1946 年軍方接管這棟建築，到 1967 年都用來拘留和偵訊，主要是政治犯。被拘留的總人數沒有找到資料。",
+      "en": "The military took over the building in 1946 and used it until 1967 for detention and interrogation, mostly of political prisoners. No total of those held was found."
+     },
+     "sources": [
+      {
+       "source": "s056"
+      }
+     ]
+    },
+    {
+     "place": "獅子林商業大樓",
+     "fact": {
+      "zh-Hant": "寺院後來拆除，原址的獅子林商業大樓 1976 年完工。2020 年，國家人權博物館把「台北東本願寺」列入 45 處白色恐怖歷史現場之一。",
+      "en": "The temple was later demolished; the Lion Forest commercial building on the site was finished in 1976. In 2020 the National Human Rights Museum listed the \"Taipei Higashi Honganji\" among 45 historical sites of the White Terror."
+     },
+     "sources": [
+      {
+       "source": "s056"
+      },
+      {
+       "source": "s057"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "東本願寺舊址已加入你的文化資產計畫：城市地圖上，大樓前多了一塊小牌子。",
+    "en": "The former Higashi Honganji is in your Heritage_Plan: a small plaque appears before the building on the city map."
+   }
+  },
+  {
+   "id": "1.10",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "青島東路三號",
+    "en": "No. 3 Qingdao East Road"
+   },
+   "lat": 25.04468,
+   "lon": 121.52256,
+   "pinSource": "osm",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，街角有個身影，靠近時就散去；一瞬間，看見舊營區的圍牆。",
+    "en": "At night a figure on the street corner fades as you come near; for a moment, the walls of the old compound."
+   },
+   "steps": [
+    {
+     "place": "青島東路街角",
+     "fact": {
+      "zh-Hant": "這裡原本是日軍的倉庫營區，戰後成為軍法處營區；1947 年國防部臺灣軍人監獄設在這裡，1952 年遷到新店安坑。",
+      "en": "A former Japanese army warehouse compound that became the military-law compound after the war; the Ministry of National Defense's Taiwan Military Prison was set up here in 1947 and moved to Ankeng, Xindian, in 1952."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "pp.19–20"
+      }
+     ]
+    },
+    {
+     "place": "青島東路街角",
+     "fact": {
+      "zh-Hant": "臺灣警備總司令部軍法處和它的看守所，一直在這裡到 1967、1968 年，之後遷到新店景美。1950 年，等待軍法審判的政治案件被告被關在這裡。",
+      "en": "The military-law office of the Taiwan Garrison Command and its detention centre stayed here until 1967–68, then moved to Jingmei, Xindian. In 1950 it held political-case defendants awaiting military trial."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "pp.19, 26"
+      },
+      {
+       "source": "s058"
+      }
+     ]
+    },
+    {
+     "place": "青島東路街角",
+     "fact": {
+      "zh-Hant": "原址現在是飯店和商業用地，沒有找到標示。它在文化部和人權館盤點的 45 處白色恐怖歷史現場之中，但不在 2022 年公告的 17 處不義遺址裡。",
+      "en": "The site is now hotel and commercial land, and no marker was found. It is among the 45 White Terror sites inventoried by the Ministry of Culture and the Human Rights Museum, but not among the 17 sites of injustice announced in 2022."
+     },
+     "sources": [
+      {
+       "source": "s058"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "青島東路三號已加入你的文化資產計畫：城市地圖上，街角多了一塊小牌子。",
+    "en": "No. 3 Qingdao East Road is in your Heritage_Plan: a small plaque appears on the street corner on the city map."
+   }
+  },
+  {
+   "id": "1.11",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "馬場町刑場",
+    "en": "The Machangding execution ground"
+   },
+   "lat": 25.01914,
+   "lon": 121.50406,
+   "pinSource": "nchdb",
+   "district": "63000070",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，紀念土丘旁有個身影，靠近時就散去；一瞬間，看見河邊空曠的練兵場。",
+    "en": "At night a figure beside the memorial mound fades as you come near; for a moment, the open drill ground by the river."
+   },
+   "steps": [
+    {
+     "place": "馬場町紀念公園",
+     "fact": {
+      "zh-Hant": "1909 年日軍在這裡設「臺北練兵場」，練步兵和騎馬；1922 年改名「馬場町」，後來也當過機場。",
+      "en": "In 1909 the Japanese army made this the Taihoku drill ground, for infantry and riding; it was renamed Babachō in 1922 and later also served as an airfield."
+     },
+     "sources": [
+      {
+       "source": "s059"
+      },
+      {
+       "source": "s001",
+       "page": "p.58"
+      }
+     ]
+    },
+    {
+     "place": "馬場町紀念公園",
+     "fact": {
+      "zh-Hant": "1940 年代末到 1950 年代初，這裡是政治案件的主要刑場，1950 年前後用得最多，大約 1954 年停用。在這裡被處決的人數「難以考證」。",
+      "en": "From the late 1940s to the early 1950s this was the main execution ground for political cases, used most around 1950, and out of use by about 1954. The number executed here \"cannot be established\"."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.58"
+      },
+      {
+       "source": "s059"
+      }
+     ]
+    },
+    {
+     "place": "紀念土丘",
+     "fact": {
+      "zh-Hant": "2000 年整建為馬場町紀念公園，有紀念土丘和碑文；2020 年登錄為臺北市史蹟，2022 年 2 月 9 日公告為不義遺址。",
+      "en": "Rebuilt in 2000 as Machangding Memorial Park, with a memorial mound and inscription; registered as a Taipei historic site in 2020 and announced as a site of injustice on 9 February 2022."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.58"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "馬場町已加入你的文化資產計畫：城市地圖上，河邊的土丘在夜裡亮著一盞小燈。",
+    "en": "Machangding is in your Heritage_Plan: a small light shines on the riverside mound at night on the city map."
+   }
+  },
+  {
+   "id": "1.12",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "鹿窟事件",
+    "en": "The Luku Incident"
+   },
+   "lat": 25.03017,
+   "lon": 121.66581,
+   "pinSource": "osm",
+   "district": "65000190",
+   "city": "New Taipei",
+   "districtFrom": "address",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，山路上有個身影，靠近時就散去；一瞬間，看見山坳裡礦工和農家的燈火。",
+    "en": "At night a figure on the mountain road fades as you come near; for a moment, the lamps of miners' and farmers' homes in the hollow."
+   },
+   "steps": [
+    {
+     "place": "鹿窟事件紀念碑",
+     "fact": {
+      "zh-Hant": "鹿窟和附近的小村落在石碇山區，大多是礦工和農家。",
+      "en": "Luku and the hamlets nearby lie in the Shiding hills; most households were miners and farmers."
+     },
+     "sources": [
+      {
+       "source": "s060"
+      }
+     ]
+    },
+    {
+     "place": "鹿窟事件紀念碑",
+     "fact": {
+      "zh-Hant": "1952 年 12 月 28 日夜裡起，保密局、保安司令部、軍隊和警察包圍鹿窟山區；兵力的估計從 3,800 人（國防部）到一萬多人（民間）。光明寺被當作指揮和偵訊的地方，部隊在 1953 年 1 月 19 日撤離。",
+      "en": "From the night of 28 December 1952, the Bureau of Secrecy, the Security Command, troops and police surrounded the Luku hills; estimates of the force run from 3,800 (Ministry of National Defense) to over 10,000 (civilian accounts). Guangming Temple served as the command and interrogation post, and the troops withdrew on 19 January 1953."
+     },
+     "sources": [
+      {
+       "source": "s060"
+      }
+     ]
+    },
+    {
+     "place": "鹿窟事件紀念碑",
+     "fact": {
+      "zh-Hant": "報告引用的官方文件記載，1952 年 12 月 30 日有 896 人被拘留，其中 711 人被放回礦場或村裡，183 人被繼續偵訊；231 人移送，93 人被判刑，其中 28 人死刑。其他整理說 35 人死刑，是因為算進了相關的案件，報告說明了差別。",
+      "en": "Official documents cited by the report record 896 people held on 30 December 1952: 711 released to the mines or villages and 183 questioned further; 231 were referred, and 93 convicted, 28 of them sentenced to death. Other compilations give 35 death sentences because they include related cases; the report explains the difference."
+     },
+     "sources": [
+      {
+       "source": "s060"
+      }
+     ]
+    },
+    {
+     "place": "鹿窟事件紀念碑",
+     "fact": {
+      "zh-Hant": "監察院認定有嚴重的違失，包括刑求和不公平的審判，並要求補償措施。汐碇路、碇南路和舊莊街交會處有紀念公園和兩座紀念碑。",
+      "en": "The Control Yuan found serious misconduct, including torture and unfair trials, and asked for compensation measures. A memorial park with two monuments stands where Xiding Road, Dingnan Road and Jiuzhuang Street meet."
+     },
+     "sources": [
+      {
+       "source": "s060"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "鹿窟已加入你的文化資產計畫：城市地圖上，山坳裡亮起幾盞小燈。",
+    "en": "Luku is in your Heritage_Plan: a few small lights come on in the hollow on the city map."
+   }
+  },
+  {
+   "id": "1.13",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "六張犁政治受難者墓區",
+    "en": "The Liuzhangli burial ground"
+   },
+   "lat": 25.02181,
+   "lon": 121.56011,
+   "pinSource": "nchdb",
+   "district": "63000020",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，山坡的小路上有個身影，靠近時就散去；一瞬間，看見長滿草的山坡和小小的墓石，字看不清楚。",
+    "en": "At night a figure on the hillside path fades as you come near; for a moment, an overgrown slope with small grave stones whose writing cannot be read."
+   },
+   "steps": [
+    {
+     "place": "戒嚴時期政治受難者墓園",
+     "fact": {
+      "zh-Hant": "1949 年，六張犁墓地委託民間經營，改名極樂公墓。",
+      "en": "In 1949 the Liuzhangli burial area was contracted to a private operator and renamed Jile Cemetery."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.63"
+      }
+     ]
+    },
+    {
+     "place": "戒嚴時期政治受難者墓園",
+     "fact": {
+      "zh-Hant": "1940 年代末到 1960 年代，被處決的政治案件被告沒有家屬認領時，就葬在這裡，1950 到 1954 年最多。沒有人認領，常常是因為通知沒有送到、家屬付不起領回的費用，或是不敢出面。",
+      "en": "From the late 1940s to the 1960s, executed political-case defendants were buried here when no family claimed them, most often in 1950–54. Often no one came because the notice never reached the family, they could not pay the fee to claim the body, or they were afraid to come forward."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.63"
+      },
+      {
+       "source": "s061"
+      }
+     ]
+    },
+    {
+     "place": "戒嚴時期政治受難者墓園",
+     "fact": {
+      "zh-Hant": "公告記載至少 287 位政治受難者葬在這裡；文化資產記錄寫「兩百餘座」墓。完整的名單到現在還不完整。",
+      "en": "The gazette records at least 287 political prisoners buried here; the heritage record speaks of \"over two hundred\" graves. The full list is still incomplete."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.63"
+      },
+      {
+       "source": "s061"
+      }
+     ]
+    },
+    {
+     "place": "紀念公園入口",
+     "fact": {
+      "zh-Hant": "1993 年，一位尋找親人的家屬重新找到這些墓。臺北市 1996 年成立白色恐怖調查委員會，2002 年完成紀念公園和紀念碑；2016 年登錄為文化景觀，2022 年公告為不義遺址。",
+      "en": "In 1993 a relative searching for a family member found the graves again. Taipei set up a White Terror investigation committee in 1996 and finished a memorial park and stele in 2002; the site was registered as a cultural landscape in 2016 and announced as a site of injustice in 2022."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.63"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "六張犁墓區已加入你的文化資產計畫：城市地圖上，山坡的步道旁多了一盞安靜的燈。",
+    "en": "The Liuzhangli burial ground is in your Heritage_Plan: a quiet light appears by the hillside path on the city map."
+   }
+  },
+  {
+   "id": "1.14",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "安坑刑場",
+    "en": "The Ankeng execution ground"
+   },
+   "lat": 24.96114,
+   "lon": 121.52128,
+   "pinSource": "osm",
+   "district": "65000060",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，山坡上有個身影，靠近時就散去；一瞬間，看見舊路牌上寫著「刑場路」。",
+    "en": "At night a figure on the hillside fades as you come near; for a moment, an old road sign reading \"Execution Ground Road\"."
+   },
+   "steps": [
+    {
+     "place": "安華路",
+     "fact": {
+      "zh-Hant": "這裡是新店軍人監獄旁山坡上的刑場；現在的安華路，以前叫刑場路。正確的位置沒有官方記錄，遊戲只能說「大約在這附近」。",
+      "en": "An execution ground on the hillside next to the Xindian military prison; today's Anhua Road was once called Execution Ground Road. No official record gives the exact spot, so the game can only say \"about here\"."
+     },
+     "sources": [
+      {
+       "source": "s062"
+      }
+     ]
+    },
+    {
+     "place": "安華路",
+     "fact": {
+      "zh-Hant": "大約從 1954 年開始使用，1988 年前後改由一般監獄執行，用了約 34 年。在這裡被處決的人數，沒有找到資料。",
+      "en": "In use from about 1954 until around 1988, when civilian prisons took over: about 34 years. No total of those executed here was found."
+     },
+     "sources": [
+      {
+       "source": "s062"
+      }
+     ]
+    },
+    {
+     "place": "新店第三公墓",
+     "fact": {
+      "zh-Hant": "現在是公墓用地。2019 年促轉會和新北市殯葬單位來這裡確認範圍；它不在 2022 年公告的 17 處不義遺址裡。",
+      "en": "Today it is cemetery land. In 2019 the Transitional Justice Commission came with New Taipei's funeral office to define its extent; it is not among the 17 sites of injustice announced in 2022."
+     },
+     "sources": [
+      {
+       "source": "s062"
+      },
+      {
+       "source": "s001",
+       "page": "p.1"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "安坑刑場已加入你的文化資產計畫：城市地圖上，安華路旁多了一塊寫著「大約在這附近」的小牌子。",
+    "en": "The Ankeng execution ground is in your Heritage_Plan: a small plaque reading \"about here\" appears on Anhua Road on the city map."
+   }
+  },
+  {
+   "id": "1.15",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "新店軍人監獄",
+    "en": "The Xindian Military Prison"
+   },
+   "lat": 24.95741,
+   "lon": 121.52234,
+   "pinSource": "osm",
+   "district": "65000060",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，高牆外有個身影，靠近時就散去；一瞬間，從高處看見五棟放射狀的舍房。",
+    "en": "At night a figure outside the high wall fades as you come near; for a moment, the five radial cell blocks seen from above."
+   },
+   "steps": [
+    {
+     "place": "監獄外牆",
+     "fact": {
+      "zh-Hant": "國防部臺灣軍人監獄 1947 年成立於青島東路，1952 年遷到新店安坑，1973 年改名國防部新店監獄，2005 年關閉；部分也當作軍法處看守所的安坑分所。",
+      "en": "The Taiwan Military Prison was founded in 1947 on Qingdao East Road, moved to Ankeng, Xindian, in 1952, was renamed the Xindian Prison of the Ministry of National Defense in 1973 and closed in 2005; part of it also served as the Ankeng branch of the military-law detention centre."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.19"
+      }
+     ]
+    },
+    {
+     "place": "監獄外牆",
+     "fact": {
+      "zh-Hant": "1952 到 1987 年，這裡關押政治犯；在 1962 年泰源監獄啟用前，它是全臺唯一的軍人監獄。公告記載過度擁擠、虐待、環境惡劣和強迫勞動。",
+      "en": "Political prisoners were held here from 1952 to 1987; until Taiyuan prison opened in 1962 it was the island's only military prison. The gazette records overcrowding, abuse, poor conditions and forced labour."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "pp.19–20"
+      }
+     ]
+    },
+    {
+     "place": "監獄外牆",
+     "fact": {
+      "zh-Hant": "仁、義、禮、智、信五棟放射狀舍房，總共約可容納 2,400 人，仁、智兩棟關政治案件的受刑人。關過的總人數沒有找到資料。",
+      "en": "Five radial cell blocks, named Ren, Yi, Li, Zhi and Xin, held about 2,400 in all; Ren and Zhi held political-case prisoners. No total of prisoners was found."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.20"
+      }
+     ]
+    },
+    {
+     "place": "監獄外牆",
+     "fact": {
+      "zh-Hant": "2006 年起是法務部矯正署新店戒治所，仍在使用，不開放參觀；2022 年 2 月 9 日公告為不義遺址。",
+      "en": "Since 2006 it has been the Agency of Corrections' Xindian centre (新店戒治所), still in use and not open to visitors; announced as a site of injustice on 9 February 2022."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.20"
+      },
+      {
+       "source": "s063"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "新店軍人監獄已加入你的文化資產計畫：城市檔案裡多了這座監獄的記錄；它仍在使用，地圖只標在牆外。",
+    "en": "The Xindian Military Prison is in your Heritage_Plan: the City_Archive holds its record; it is still in use, so the map marks only the outside of the wall."
+   }
+  },
+  {
+   "id": "1.16",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "安康接待室",
+    "en": "The Ankang Reception Centre"
+   },
+   "lat": 24.94971,
+   "lon": 121.49058,
+   "pinSource": "nchdb",
+   "district": "65000060",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，門口有個身影，靠近時就散去；一瞬間，看見一排空的房間，門都開著。",
+    "en": "At night a figure at the gate fades as you come near; for a moment, a row of empty rooms with their doors open."
+   },
+   "steps": [
+    {
+     "place": "新店安康接待室",
+     "fact": {
+      "zh-Hant": "1973 年建成，1974 年 1 月啟用，是調查局偵訊和羈押重大政治與刑事案件嫌疑人的主要地點。",
+      "en": "Built in 1973 and in use from January 1974, it was the Investigation Bureau's main site for questioning and holding suspects in major political and criminal cases."
+     },
+     "sources": [
+      {
+       "source": "s064"
+      }
+     ]
+    },
+    {
+     "place": "新店安康接待室",
+     "fact": {
+      "zh-Hant": "1974 到 1987 年由調查局使用，名義上屬於警總。1979 年美麗島事件，第一個偵訊小組就設在這裡，後來送軍法審判的 8 位被告中，有 7 位在這裡被偵訊。",
+      "en": "Used from 1974 to 1987 by the Investigation Bureau, nominally under the Garrison Command. In the 1979 Formosa Incident the first interrogation team was based here, and 7 of the 8 defendants later sent to military trial were questioned here."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.14"
+      }
+     ]
+    },
+    {
+     "place": "新店安康接待室",
+     "fact": {
+      "zh-Hant": "公告收集的證言描述：被羈押的人和家人、律師隔絕，受到嚴厲的對待，環境很差。被羈押的總人數沒有找到資料。",
+      "en": "Testimonies collected in the gazette describe detainees cut off from family and lawyers, harsh treatment and poor conditions. No total of detainees was found."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.14"
+      }
+     ]
+    },
+    {
+     "place": "新店安康接待室",
+     "fact": {
+      "zh-Hant": "現在屬於國家人權博物館白色恐怖景美紀念園區，只接受預約導覽；2022 年 2 月 9 日公告為不義遺址，2022 年 12 月 29 日指定為古蹟。",
+      "en": "Today it is part of the National Human Rights Museum's Jing-Mei White Terror Memorial Park, open by booked guided tour only; announced as a site of injustice on 9 February 2022 and designated a monument on 29 December 2022."
+     },
+     "sources": [
+      {
+       "source": "s064"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "安康接待室已加入你的文化資產計畫：城市地圖上，這裡亮著一盞小燈，旁邊寫著「預約導覽」。",
+    "en": "The Ankang Reception Centre is in your Heritage_Plan: a small light shines here on the city map, marked \"guided tours by booking\"."
+   }
+  },
+  {
+   "id": "1.17",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "景美看守所",
+    "en": "The Jing-Mei Detention Centre"
+   },
+   "lat": 24.98793,
+   "lon": 121.53337,
+   "pinSource": "nchdb",
+   "district": "65000060",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，中庭有個身影，靠近時就散去；一瞬間，看見 1968 年剛蓋好的仁愛樓。",
+    "en": "At night a figure in the courtyard fades as you come near; for a moment, the Ren'ai block as it was when it opened in 1968."
+   },
+   "steps": [
+    {
+     "place": "白色恐怖景美紀念園區",
+     "fact": {
+      "zh-Hant": "1957 年這裡是軍法學校；1967、1968 年臺灣警備總司令部軍法處從青島東路遷來，1968 年 10 月新的仁愛樓看守所啟用。",
+      "en": "In 1957 this was the military-law school; in 1967–68 the Garrison Command's military-law office moved here from Qingdao East Road, and the new Ren'ai detention block opened in October 1968."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "pp.25–26"
+      }
+     ]
+    },
+    {
+     "place": "白色恐怖景美紀念園區",
+     "fact": {
+      "zh-Hant": "1967 到 1992 年，警總和國防部軍法局在這裡羈押、審判和關押政治案件的嫌疑人；1980 年美麗島事件的軍法審判就在這裡舉行。公告記載擁擠的牢房、監視和被迫的自白。被關過的總人數沒有找到資料。",
+      "en": "From 1967 to 1992 the Garrison Command and the military-law bureau of the Ministry of National Defense held, tried and imprisoned political-case suspects here; the 1980 Formosa military trial took place here. The gazette records cramped cells, surveillance and coerced confessions. No total of those held was found."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.25"
+      },
+      {
+       "source": "s065"
+      }
+     ]
+    },
+    {
+     "place": "白色恐怖景美紀念園區",
+     "fact": {
+      "zh-Hant": "2002 年決定保存，2007 年由文建會接管並登錄為歷史建築，2018 年成為國家人權博物館的一部分，2022 年公告為不義遺址。園區開放參觀，有受難者親自帶的導覽。",
+      "en": "Preservation was decided in 2002; the Council for Cultural Affairs took it over and it was listed as a historic building in 2007; it became part of the National Human Rights Museum in 2018 and was announced as a site of injustice in 2022. The park is open to visitors, with tours led by survivors."
+     },
+     "sources": [
+      {
+       "source": "s001",
+       "page": "p.26"
+      },
+      {
+       "source": "s065"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "景美看守所已加入你的文化資產計畫：城市地圖上，仁愛樓的窗口在夜裡亮著。",
+    "en": "The Jing-Mei Detention Centre is in your Heritage_Plan: the windows of the Ren'ai block are lit at night on the city map."
+   }
+  },
+  {
+   "id": "1.19",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "陳文成事件",
+    "en": "The Chen Wen-chen Incident"
+   },
+   "lat": 25.01784,
+   "lon": 121.5397,
+   "pinSource": "osm",
+   "district": "63000030",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見 1981 年研究圖書館後面的草地，空無一人。",
+    "en": "At night, for a moment, the lawn behind the research library as it was in 1981, empty."
+   },
+   "steps": [
+    {
+     "place": "陳文成事件紀念廣場",
+     "fact": {
+      "zh-Hant": "這裡原本是臺大研究圖書館左後方的一片草地。",
+      "en": "This was a lawn behind the left side of the NTU research library."
+     },
+     "sources": [
+      {
+       "source": "s066"
+      }
+     ]
+    },
+    {
+     "place": "陳文成事件紀念廣場",
+     "fact": {
+      "zh-Hant": "1981 年 7 月 2 日早上，一位在美國任教、回臺訪問的學者被警備總司令部從家中帶走「約談」；隔天 7 月 3 日早上，他被發現死在這片草地上。",
+      "en": "On the morning of 2 July 1981, a visiting scholar who taught in the United States was taken from his home by the Garrison Command \"for a talk\"; the next morning, 3 July 1981, he was found dead on this lawn."
+     },
+     "sources": [
+      {
+       "source": "s066"
+      }
+     ]
+    },
+    {
+     "place": "陳文成事件紀念廣場",
+     "fact": {
+      "zh-Hant": "2020 年促轉會的報告指出四點：他和親屬受到嚴密監控；沒有證據顯示他離開過警總的控制；草地不是他死亡的地方，他殺的可能性遠高於自殺或意外；警總介入調查、阻礙家屬追查真相。這是委員會的調查結論，不是法院判決；死因在司法上仍未確定。",
+      "en": "The commission's report of 2020 found four things: he and his relatives were closely watched; no evidence shows he ever left the Garrison Command's control; the lawn was not where he died, and homicide is far more likely than suicide or accident; the Garrison Command interfered with the investigation and obstructed the family's search for the truth. These are a commission's findings, not a court ruling; the cause of death remains unresolved in court."
+     },
+     "sources": [
+      {
+       "source": "s066"
+      }
+     ]
+    },
+    {
+     "place": "陳文成事件紀念廣場",
+     "fact": {
+      "zh-Hant": "從 2012 年起，學生和校友持續推動；臺大在 2021 年 2 月 2 日啟用紀念廣場。臺大表示，校內關於這個事件的檔案很少。",
+      "en": "After student and alumni efforts from 2012, NTU opened the memorial square on 2 February 2021. NTU says its own archives on the case are scarce."
+     },
+     "sources": [
+      {
+       "source": "s067"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "陳文成事件紀念廣場已加入你的文化資產計畫：城市地圖上，圖書館後面的草地亮著一盞小燈。",
+    "en": "The Chen Wen-chen memorial square is in your Heritage_Plan: a small light shines on the lawn behind the library on the city map."
+   }
+  },
+  {
+   "id": "1.21",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "鄭南榕紀念館",
+    "en": "The Nylon Cheng Liberty Museum"
+   },
+   "lat": 25.06167,
+   "lon": 121.54556,
+   "pinSource": "wikipedia",
+   "district": "63000010",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch7.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見辦公室桌上一疊疊的雜誌，和巷口「自由巷」的路牌。",
+    "en": "At night, for a moment, stacks of magazines on the office desks and the \"Freedom Lane\" sign at the end of the alley."
+   },
+   "steps": [
+    {
+     "place": "鄭南榕紀念館",
+     "fact": {
+      "zh-Hant": "這裡是 1984 年創刊的週刊《自由時代》的辦公室；5 年 8 個月裡出了 302 期，多次被查禁，也多次改名。",
+      "en": "This was the office of Freedom Era, a weekly founded in 1984; it published 302 issues in 5 years and 8 months and was banned and renamed many times."
+     },
+     "sources": [
+      {
+       "source": "s068"
+      }
+     ]
+    },
+    {
+     "place": "鄭南榕紀念館",
+     "fact": {
+      "zh-Hant": "雜誌刊出一份「臺灣共和國」憲法草案後，創辦人被控叛亂。他在辦公室裡待了 71 天；1989 年 4 月 7 日警方進入時，他自焚身亡。",
+      "en": "After the magazine printed a draft constitution for a \"Republic of Taiwan\", its founder was charged with sedition. He stayed inside the office for 71 days; on 7 April 1989, as police came in, he set himself on fire and died."
+     },
+     "sources": [
+      {
+       "source": "s068"
+      }
+     ]
+    },
+    {
+     "place": "自由巷",
+     "fact": {
+      "zh-Hant": "1999 年 12 月 10 日紀念館在原址開幕，保留了總編輯室；2012 年臺北市把這條巷子標為「自由巷」；2016 年起，4 月 7 日是國家的言論自由日。",
+      "en": "The museum opened on the site on 10 December 1999 and keeps the editor's room; Taipei marked the lane \"Freedom Lane\" in 2012, and since 2016 the 7th of April has been the national Freedom of Speech Day."
+     },
+     "sources": [
+      {
+       "source": "s068"
+      },
+      {
+       "source": "s069"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "鄭南榕紀念館已加入你的文化資產計畫：城市地圖上，自由巷的路牌在夜裡亮著。",
+    "en": "The Nylon Cheng Liberty Museum is in your Heritage_Plan: the Freedom Lane sign is lit at night on the city map."
+   }
+  },
+  {
+   "id": "2.1",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "葛樂禮颱風水災",
+    "en": "The Typhoon Gloria floods, 1963"
+   },
+   "lat": 25.05797,
+   "lon": 121.51152,
+   "pinSource": "osm",
+   "district": "63000060",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，街屋騎樓下有個身影，靠近時就散去；一瞬間，看見街道泡在水裡，牆上留著水痕。",
+    "en": "At night a figure under the arcade fades as you come near; for a moment, the street under water and water lines on the shophouse walls."
+   },
+   "steps": [
+    {
+     "place": "延平北路二段",
+     "fact": {
+      "zh-Hant": "葛樂禮（GLORIA）是 1963 年第 14 號颱風，1963 年 9 月 11 日影響臺灣；氣象署的記錄說，中北部嚴重淹水，有人死亡和失蹤。",
+      "en": "Gloria was typhoon No. 14 of 1963 and struck Taiwan on 11 September 1963; the weather administration's record notes severe flooding in central and northern Taiwan, with deaths and missing persons."
+     },
+     "sources": [
+      {
+       "source": "s070"
+      }
+     ]
+    },
+    {
+     "place": "延平北路二段",
+     "fact": {
+      "zh-Hant": "當年的影片記錄臺北下了最多 450 毫米的雨，延平北路、成都路淹水，低窪的大同區和雙園區淹了好幾尺深；石門水庫 9 月 11 日清晨 5 點 45 分開始洩洪。",
+      "en": "A film of the time records up to 450 mm of rain in Taipei, Yanping North Road and Chengdu Road flooded, and the low-lying Datong and Shuangyuan districts several feet under water; the Shimen Reservoir began releasing water at 5:45 on the morning of 11 September."
+     },
+     "sources": [
+      {
+       "source": "s071"
+      }
+     ]
+    },
+    {
+     "place": "延平北路二段",
+     "fact": {
+      "zh-Hant": "臺北市水利處說，葛樂禮時淡水河流域多處淹水，三重、蘆洲成了「水鄉澤國」。死亡人數沒有找到官方統計；新聞的說法從約 200 人到 224 人都有。",
+      "en": "Taipei's Hydraulic Engineering Office says many parts of the Tamsui River basin flooded during Gloria, and Sanchong and Luzhou were \"a land of water\". No official count of the dead was found; news reports range from about 200 to 224."
+     },
+     "sources": [
+      {
+       "source": "s072"
+      },
+      {
+       "source": "s073"
+      },
+      {
+       "source": "s074"
+      }
+     ]
+    },
+    {
+     "place": "延平北路二段",
+     "fact": {
+      "zh-Hant": "臺北的防洪歷史把葛樂禮列為「臺北地區防洪計畫」的原因之一。沒有找到 1963 年的紀念碑或水位標示。",
+      "en": "Taipei's flood-control history counts Gloria among the floods behind the Taipei flood-control plan. No memorial or flood marker of 1963 was found."
+     },
+     "sources": [
+      {
+       "source": "s072"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "葛樂禮的記憶已加入你的文化資產計畫：城市地圖上，延平北路的牆上多了一條淡淡的水位線。",
+    "en": "The memory of Gloria is in your Heritage_Plan: a faint water line appears on the walls of Yanping North Road on the city map."
+   }
+  },
+  {
+   "id": "2.2",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "海山煤礦災變",
+    "en": "The Haishan mine disaster, 1984"
+   },
+   "lat": 24.95632,
+   "lon": 121.42916,
+   "pinSource": "osm",
+   "district": "65000130",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，路的盡頭有個戴著礦工帽燈的身影，靠近時就散去；一瞬間，看見坑口和運煤的軌道。",
+    "en": "At night a figure with a miner's lamp at the end of the road fades as you come near; for a moment, a pit mouth and the coal-cart rails."
+   },
+   "steps": [
+    {
+     "place": "永寧路",
+     "fact": {
+      "zh-Hant": "海山煤礦公司經營建安坑、媽祖坑和建福坑，礦區橫跨土城和部分三峽。坑口的正確位置沒有找到，遊戲只能說「大約在這附近」。",
+      "en": "The Haishan Coal Mining Company worked the Jian'an, Mazu and Jianfu pits, in an area spanning Tucheng and part of Sanxia. The exact pit mouth was not found, so the game can only say \"about here\"."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "永寧路",
+     "fact": {
+      "zh-Hant": "1984 年 6 月 20 日，建安坑內發生煤塵爆炸。（監察院報告的摘要和新聞稿寫 6 月 10 日，報告的詳細章節寫 6 月 20 日。）",
+      "en": "On 20 June 1984 a coal-dust explosion occurred inside the Jian'an pit. (The Control Yuan's summary and press release give 10 June; the detailed section of the report gives 20 June.)"
+     },
+     "sources": [
+      {
+       "source": "s002"
+      },
+      {
+       "source": "s003"
+      }
+     ]
+    },
+    {
+     "place": "永寧路",
+     "fact": {
+      "zh-Hant": "74 位礦工罹難。原本的調查記錄 3 人受傷，後來臺北縣的報告說 43 人住院。官方調查認定是人為疏失。",
+      "en": "74 miners died. The original investigation recorded 3 injured; a later Taipei County report cited 43 in hospital. The official investigation found human error."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "永寧路",
+     "fact": {
+      "zh-Hant": "調查報告將近 40 年沒有主動公開，2025 年 6 月 10 日，地礦中心在監察院調查後公布全文。監察院在 2025 年要求保存礦業史料、為受影響的家庭做口述歷史，並舉辦紀念。公視報導說，舊址還保留著罹難礦工的牌位。",
+      "en": "The investigation report was not made public for nearly 40 years; on 10 June 2025, after the Control Yuan's inquiry, the Geological Survey and Mining Management Agency published it in full. In 2025 the Control Yuan asked for the mining records to be kept, oral histories of the affected families to be funded and commemorations to be held. PTS reports that memorial tablets of the miners survive at the old site."
+     },
+     "sources": [
+      {
+       "source": "s003"
+      },
+      {
+       "source": "s075"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "海山煤礦已加入你的文化資產計畫：城市地圖上，永寧路的盡頭亮著一盞礦工燈。",
+    "en": "The Haishan mine is in your Heritage_Plan: a miner's lamp shines at the end of Yongning Road on the city map."
+   }
+  },
+  {
+   "id": "2.3",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "煤山煤礦災變",
+    "en": "The Meishan mine fire, 1984"
+   },
+   "lat": 25.12538,
+   "lon": 121.8623,
+   "pinSource": "osm",
+   "district": "65000120",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，山坡上有個戴著礦工帽燈的身影，靠近時就散去；一瞬間，看見斜坑的入口。",
+    "en": "At night a figure with a miner's lamp on the hillside fades as you come near; for a moment, the mouth of an inclined shaft."
+   },
+   "steps": [
+    {
+     "place": "水湳洞",
+     "fact": {
+      "zh-Hant": "煤山煤礦由碧山煤礦合併改名而成，礦區在瑞芳鎮庚子寮、九份、水南洞一帶。礦場的正確位置沒有找到。",
+      "en": "The Meishan mine was formed when the Bishan mine merged and was renamed; its mining area lay around Gengziliao, Jiufen and Shuinandong in Ruifang. The exact site was not found."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "水湳洞",
+     "fact": {
+      "zh-Hant": "1984 年 7 月 10 日中午 12 點 40 分左右，又斜坑發生坑內火災，125 人受困；救援持續 8 天 8 夜，到 7 月 18 日結束。",
+      "en": "Around 12:40 on 10 July 1984 a fire broke out underground in the You inclined shaft, trapping 125 people; the rescue went on for 8 days and nights and ended on 18 July."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "水湳洞",
+     "fact": {
+      "zh-Hant": "103 人罹難，22 人受傷。調查認定起火原因是電氣故障，災變屬於人為疏失；南非的專家曾來協助。",
+      "en": "103 died and 22 were injured. The investigation traced the fire to an electrical fault and recorded the disaster as human error; experts from South Africa assisted."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      },
+      {
+       "source": "s003"
+      }
+     ]
+    },
+    {
+     "place": "水湳洞",
+     "fact": {
+      "zh-Hant": "監察院 2025 年的調查要求保存這段歷史並舉辦紀念。沒有找到紀念碑。",
+      "en": "The Control Yuan's findings of 2025 ask for this history to be kept and commemorated. No memorial was found."
+     },
+     "sources": [
+      {
+       "source": "s003"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "煤山煤礦已加入你的文化資產計畫：城市地圖上，水湳洞的山坡亮著一盞礦工燈。",
+    "en": "The Meishan mine is in your Heritage_Plan: a miner's lamp shines on the hillside of Shuinandong on the city map."
+   }
+  },
+  {
+   "id": "2.4",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "海一煤礦災變",
+    "en": "The Haiyi mine explosion, 1984"
+   },
+   "lat": 24.93375,
+   "lon": 121.40723,
+   "pinSource": "osm",
+   "district": "65000090",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，溪邊有個戴著礦工帽燈的身影，靠近時就散去；一瞬間，看見礦工宿舍的燈。",
+    "en": "At night a figure with a miner's lamp by the stream fades as you come near; for a moment, the lights of the miners' quarters."
+   },
+   "steps": [
+    {
+     "place": "溪東里",
+     "fact": {
+      "zh-Hant": "海一煤礦 1964 年由附近的礦場合併而成，平常約有 260 位礦工，礦區在三峽鎮成福里、溪東南里一帶。它常和土城的海山煤礦搞混，但地點在三峽。",
+      "en": "The Haiyi mine was formed in 1964 from a merger of nearby mines and usually employed about 260 miners; its area lay around Chengfu and Xidong-Xinan in Sanxia. It is often confused with the Haishan mine in Tucheng, but it is in Sanxia."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "溪東里",
+     "fact": {
+      "zh-Hant": "1984 年 12 月 5 日中午 12 點 50 分左右發生煤塵爆炸；以當時的技術，無法確定起火源。",
+      "en": "Around 12:50 on 5 December 1984 a coal-dust explosion occurred; the ignition source could not be determined with the technology of the time."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      },
+      {
+       "source": "s003"
+      }
+     ]
+    },
+    {
+     "place": "溪東里",
+     "fact": {
+      "zh-Hant": "93 人罹難（原本的報告記錄 1 人失蹤，後來的機關記錄算在罹難者裡）。原三峽鎮公所辦了「送愛心到海一」的募款，並成立善款管理委員會。",
+      "en": "93 died (the original report listed one person as missing, whom later agency records count among the dead). The former Sanxia township office ran the \"Love for Haiyi\" donation drive and set up a committee to manage the funds."
+     },
+     "sources": [
+      {
+       "source": "s002"
+      }
+     ]
+    },
+    {
+     "place": "溪東里",
+     "fact": {
+      "zh-Hant": "監察院 2025 年的建議包括紀念這場礦災；沒有找到紀念的地點。",
+      "en": "The Control Yuan's recommendations of 2025 include commemorating the disaster; no memorial site was found."
+     },
+     "sources": [
+      {
+       "source": "s003"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "海一煤礦已加入你的文化資產計畫：城市地圖上，三峽的溪邊亮著一盞礦工燈。",
+    "en": "The Haiyi mine is in your Heritage_Plan: a miner's lamp shines by the stream in Sanxia on the city map."
+   }
+  },
+  {
+   "id": "2.11",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "象神颱風 汐止水災",
+    "en": "The Typhoon Xangsane floods in Xizhi, 2000"
+   },
+   "lat": 25.06416,
+   "lon": 121.65875,
+   "pinSource": "osm",
+   "district": "65000110",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，基隆河堤上有個身影，靠近時就散去；一瞬間，看見整條街淹在水裡。",
+    "en": "At night a figure on the Keelung River embankment fades as you come near; for a moment, a whole street under water."
+   },
+   "steps": [
+    {
+     "place": "汐止",
+     "fact": {
+      "zh-Hant": "象神（XANGSANE）是 2000 年第 20 號颱風，2000 年 11 月 1 日影響臺灣；外圍環流和鋒面帶來豪雨，汐止、臺北市、基隆和宜蘭部分地區嚴重淹水。氣象署記錄全臺共 64 人死亡。",
+      "en": "Xangsane was typhoon No. 20 of 2000 and struck Taiwan on 1 November 2000; heavy rain from its outer circulation and a front flooded parts of Xizhi, Taipei City, Keelung and Yilan. The weather administration records 64 dead in all of Taiwan."
+     },
+     "sources": [
+      {
+       "source": "s076"
+      }
+     ]
+    },
+    {
+     "place": "基隆河堤",
+     "fact": {
+      "zh-Hant": "基隆河沿岸約 465 公頃淹水，包括臺北的文山、內湖、南港，臺北縣的瑞芳、汐止，基隆的暖暖、七堵；這份記錄寫基隆河流域 59 人死亡，和全臺的數字不同。汐止單獨的死亡人數沒有找到。",
+      "en": "About 465 ha flooded along the Keelung River, including Wenshan, Neihu and Nangang in Taipei, Ruifang and Xizhi in Taipei County, and Nuannuan and Qidu in Keelung; this record gives 59 dead in the Keelung River basin, which differs from the national total. No figure for Xizhi alone was found."
+     },
+     "sources": [
+      {
+       "source": "s077"
+      }
+     ]
+    },
+    {
+     "place": "汐止",
+     "fact": {
+      "zh-Hant": "報導說汐止大約三分之二的市區淹水（這個比例沒有在官方文件裡確認）。",
+      "en": "Reports say about two-thirds of urban Xizhi flooded (the share was not confirmed in an official document)."
+     },
+     "sources": [
+      {
+       "source": "s078"
+      }
+     ]
+    },
+    {
+     "place": "基隆河堤",
+     "fact": {
+      "zh-Hant": "象神直接促成員山子分洪工程：2001 年 5 月 11 日行政院核定，2002 年 6 月 24 日開工，2004 年 9 月 11 日第一次分洪，2005 年 10 月 28 日完工。",
+      "en": "Xangsane led directly to the Yuanshanzi flood diversion: approved by the Executive Yuan on 11 May 2001, begun on 24 June 2002, first used on 11 September 2004 and finished on 28 October 2005."
+     },
+     "sources": [
+      {
+       "source": "s077"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "象神的記憶已加入你的文化資產計畫：城市地圖上，汐止的河堤多了一條淡淡的水位線。",
+    "en": "The memory of Xangsane is in your Heritage_Plan: a faint water line appears on the Xizhi embankment on the city map."
+   }
+  },
+  {
+   "id": "2.12",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "納莉颱風 捷運淹水",
+    "en": "Typhoon Nari and the flooded MRT, 2001"
+   },
+   "lat": 25.04634,
+   "lon": 121.51788,
+   "pinSource": "metro",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見捷運月臺淹在水裡，電扶梯停著。",
+    "en": "At night, for a moment, the MRT platform under water and the escalators stopped."
+   },
+   "steps": [
+    {
+     "place": "臺北車站",
+     "fact": {
+      "zh-Hant": "納莉（NARI）是 2001 年第 16 號颱風，2001 年 9 月 16 日晚上 9 點 40 分左右在三貂角和頭城之間登陸，在臺灣停留約 49 小時。氣象署記錄臺北捷運和臺北車站淹水。",
+      "en": "Nari was typhoon No. 16 of 2001; it made landfall around 21:40 on 16 September 2001 between Cape Santiago and Toucheng and stayed over Taiwan for about 49 hours. The weather administration records the flooding of the Taipei MRT and Taipei Main Station."
+     },
+     "sources": [
+      {
+       "source": "s079"
+      }
+     ]
+    },
+    {
+     "place": "臺北車站",
+     "fact": {
+      "zh-Hant": "16 個地下捷運站、南港機廠和行控中心淹水。水從兩條路進到臺北車站：板南線從昆陽過來，淡水線從松山經過共用的鐵路隧道過來。全線在 2001 年 12 月 15 日恢復通車。",
+      "en": "16 underground MRT stations, the Nangang depot and the operations control centre flooded. Water reached Taipei Main Station by two routes: along the Bannan line from Kunyang, and through the shared railway tunnel from Songshan on the Tamsui line. The whole network reopened on 15 December 2001."
+     },
+     "sources": [
+      {
+       "source": "s080"
+      }
+     ]
+    },
+    {
+     "place": "臺北車站",
+     "fact": {
+      "zh-Hant": "全臺有 94 人死亡、10 人失蹤。沒有找到捷運站內有人死亡的記錄。",
+      "en": "94 people died and 10 were missing in all of Taiwan. No record of a death inside the MRT stations was found."
+     },
+     "sources": [
+      {
+       "source": "s079"
+      },
+      {
+       "source": "s081"
+      }
+     ]
+    },
+    {
+     "place": "臺北車站",
+     "fact": {
+      "zh-Hant": "納莉之後，臺北捷運把防洪標準的出水高度從 50 公分提高到 110 公分，設計時用納莉的淹水高度檢核，並加裝防水門和全斷面的防洪閘門。",
+      "en": "After Nari, the Taipei MRT raised the freeboard of its flood standard from 50 cm to 110 cm, checks its designs against Nari's flood levels, and added watertight doors and full-section flood gates."
+     },
+     "sources": [
+      {
+       "source": "s082"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "納莉的記憶已加入你的文化資產計畫：城市地圖上，臺北車站多了一條 2001 年的水位線。",
+    "en": "The memory of Nari is in your Heritage_Plan: a water line of 2001 appears at Taipei Main Station on the city map."
+   }
+  },
+  {
+   "id": "4.1",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "臺北監獄圍牆遺蹟",
+    "en": "The Taihoku Prison walls"
+   },
+   "lat": 25.03207,
+   "lon": 121.52618,
+   "pinSource": "nchdb",
+   "district": "63000030",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": true,
+   "nightSign": {
+    "zh-Hant": "夜裡，石牆邊有個身影，靠近時就散去；一瞬間，看見放射狀的監獄建築。",
+    "en": "At night a figure by the stone wall fades as you come near; for a moment, the radial prison buildings."
+   },
+   "steps": [
+    {
+     "place": "臺北監獄圍牆遺蹟",
+     "fact": {
+      "zh-Hant": "日治時期 1910 年代前後建成，採放射狀配置；圍牆大多用拆下來的臺北府城城牆石材（安山岩、唭哩岸石）砌成。",
+      "en": "Built around the 1910s under Japanese rule on a radial plan; its walls were largely built of stone from the demolished walls of the Qing city of Taipei (andesite and Kilian stone)."
+     },
+     "sources": [
+      {
+       "source": "s083"
+      }
+     ]
+    },
+    {
+     "place": "臺北監獄圍牆遺蹟",
+     "fact": {
+      "zh-Hant": "1998 年 3 月 25 日臺北市指定為古蹟，2014 年修正範圍；指定理由提到它是近代司法史的見證，也和反抗日本統治而入獄的人有關。1928 年，一位韓國獨立運動人士在這座監獄被處決。",
+      "en": "Taipei designated the wall a monument on 25 March 1998 and revised its boundary in 2014; the designation cites its value as evidence of modern judicial history and its link to people imprisoned for resisting Japanese rule. In 1928 a Korean independence activist was executed in this prison."
+     },
+     "sources": [
+      {
+       "source": "s083"
+      },
+      {
+       "source": "s084"
+      }
+     ]
+    },
+    {
+     "place": "舊台北監獄尖底明溝",
+     "fact": {
+      "zh-Hant": "監獄原本在愛國東路，1963 年遷到龜山現址。現在留下的圍牆是市定古蹟；挖出來的排水溝 2023 年登錄為歷史建築。",
+      "en": "The prison stood on Aiguo East Road until it moved to its present site in Guishan in 1963. The remaining walls are a city monument; an excavated drainage ditch was listed as a historic building in 2023."
+     },
+     "sources": [
+      {
+       "source": "s085"
+      },
+      {
+       "source": "s086"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "臺北監獄圍牆已加入你的文化資產計畫：城市地圖上，石牆在夜裡亮著淡淡的光。",
+    "en": "The Taihoku Prison walls are in your Heritage_Plan: the stone walls glow faintly at night on the city map."
+   }
+  },
+  {
+   "id": "4.2",
+   "kind": "C",
+   "name": {
+    "zh-Hant": "樂生療養院",
+    "en": "Losheng Sanatorium"
+   },
+   "lat": 25.02221,
+   "lon": 121.40923,
+   "pinSource": "nchdb",
+   "district": "65000050",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch8.md, 2026-11-30",
+   "figure": false,
+   "nightSign": {
+    "zh-Hant": "夜裡，一瞬間看見山坡上一排排的舊院舍，和早年圍在外面的鐵絲網。",
+    "en": "At night, for a moment, the rows of old wards on the slope and the barbed wire that once enclosed them."
+   },
+   "steps": [
+    {
+     "place": "樂生療養院",
+     "fact": {
+      "zh-Hant": "1930 年依日本政府的強制政策設立，是隔離漢生病（舊稱痲瘋病）病人的機構；這裡是病人一輩子的家，有行政、醫療、住宿、宗教、市場、餐廳和浴室等建築，早年四周圍著鐵絲網。",
+      "en": "Founded in 1930 under a compulsory Japanese government policy as an isolation institution for people with Hansen's disease; it was a lifelong home, with buildings for administration, care, housing, worship, a market, dining and baths, and early on it was enclosed by barbed wire."
+     },
+     "sources": [
+      {
+       "source": "s087"
+      }
+     ]
+    },
+    {
+     "place": "樂生療養院",
+     "fact": {
+      "zh-Hant": "1954 年院內超收，用美援擴建；到 1985 年有 56 棟病舍、970 張床。1994 到 2007 年的抗爭之後，保留了 49 棟建築。",
+      "en": "By 1954 it was over capacity and was expanded with US aid; by 1985 it had 56 wards and 970 beds. After protests from 1994 to 2007, 49 buildings were kept."
+     },
+     "sources": [
+      {
+       "source": "s087"
+      }
+     ]
+    },
+    {
+     "place": "樂生療養院",
+     "fact": {
+      "zh-Hant": "指定理由說，有一千多位病人在這裡生活、終老；登錄的 2009 年，仍有一、兩百位病人住在這裡。",
+      "en": "The listing text says more than a thousand patients lived out their lives here; when it was listed in 2009, one to two hundred patients still lived there."
+     },
+     "sources": [
+      {
+       "source": "s088"
+      }
+     ]
+    },
+    {
+     "place": "樂生療養院",
+     "fact": {
+      "zh-Hant": "2008 年 8 月 13 日《漢生病病患人權保障及補償條例》施行；2009 年 2 月 12 日，行政院長代表政府向所有漢生病病人和家屬公開道歉。2009 年 9 月 7 日登錄為文化景觀和歷史建築。現在仍是醫院，也有院民住在這裡。",
+      "en": "The Act on the Protection of Human Rights and Compensation of Hansen's Disease Patients took effect on 13 August 2008; on 12 February 2009 the Premier apologised publicly on behalf of the government to all Hansen's disease patients and their families. On 7 September 2009 it was listed as a cultural landscape and a historic building. It is still a hospital, and residents still live there."
+     },
+     "sources": [
+      {
+       "source": "s089"
+      },
+      {
+       "source": "s088"
+      }
+     ]
+    }
+   ],
+   "heritage": {
+    "zh-Hant": "樂生療養院已加入你的文化資產計畫：城市地圖上，山坡的院舍亮著安靜的燈；這裡仍有人住，地圖只標在園區外。",
+    "en": "Losheng Sanatorium is in your Heritage_Plan: the wards on the slope show quiet lights on the city map; people still live here, so the map marks only the edge of the grounds."
+   }
+  },
+  {
+   "id": "1.18",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "1980 年 2 月 28 日・信義路三段（今義光教會）",
+    "en": "28 February 1980 · Xinyi Road Section 3 (now Gikong Church)"
+   },
+   "lat": 25.03512,
+   "lon": 121.53459,
+   "pinSource": "osm",
+   "district": "63000030",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "sentence": {
+    "zh-Hant": "1980 年 2 月 28 日，一位當時被羈押的省議員，家中三位家人在這棟房子裡遇害、一人重傷，案件至今未破；這裡現在是義光教會。",
+    "en": "On 28 February 1980, three members of the family of a then-detained provincial assemblyman were killed in this house and one was badly injured; the case remains unsolved, and the house is now Gikong Church."
+   },
+   "sources": [
+    {
+     "source": "s090"
+    }
+   ]
+  },
+  {
+   "id": "2.14",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "2015 年 2 月 4 日・基隆河",
+    "en": "4 February 2015 · Keelung River"
+   },
+   "lat": 25.06294,
+   "lon": 121.61669,
+   "pinSource": "ttsb",
+   "district": "63000090",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "from": "2015Q1",
+   "sentence": {
+    "zh-Hant": "2015 年 2 月 4 日，復興航空 GE235 班機從松山機場起飛後不久墜入基隆河，機上 58 人中 43 人罹難、15 人生還。",
+    "en": "On 4 February 2015, TransAsia flight GE235 came down in the Keelung River shortly after take-off from Songshan Airport; 43 of the 58 people on board died and 15 survived."
+   },
+   "sources": [
+    {
+     "source": "s091"
+    },
+    {
+     "source": "s092"
+    }
+   ]
+  },
+  {
+   "id": "2.15",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "2015 年 6 月 27 日・八里",
+    "en": "27 June 2015 · Bali"
+   },
+   "lat": 25.14442,
+   "lon": 121.3893,
+   "pinSource": "osm",
+   "district": "65000230",
+   "city": "New Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "from": "2015Q2",
+   "sentence": {
+    "zh-Hant": "2015 年 6 月 27 日，八仙樂園租借給活動的「快樂大堡礁」區，在彩色派對中發生粉塵爆炸；監察院之後提出調查報告，並糾正中央觀光主管機關和新北市政府。",
+    "en": "On 27 June 2015 a dust explosion occurred during a colour-powder party in the rented \"Happy Great Barrier Reef\" area of Formosa Fun Coast; the Control Yuan later issued an investigation report and a correction against the national tourism authority and New Taipei City."
+   },
+   "sources": [
+    {
+     "source": "s093"
+    },
+    {
+     "source": "s094"
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "1997 年 4 月・泰山 中港大排",
+    "en": "April 1997 · Zhonggang drainage channel, Taishan"
+   },
+   "lat": 25.05835,
+   "lon": 121.45191,
+   "pinSource": "osm",
+   "district": "65000050",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "approximateRef": {
+    "zh-Hant": "中港大排",
+    "en": "Zhonggang drainage channel"
+   },
+   "sentence": {
+    "zh-Hant": "1997 年 4 月 28 日，一起綁架案的被害人在中港大排被警方尋獲；這起案件常被形容為臺灣治安史上最嚴重的刑案之一。",
+    "en": "On 28 April 1997 police recovered the victim of a kidnapping at the Zhonggang drainage channel; the case is widely described as one of the most serious crimes in Taiwan's history."
+   },
+   "sources": [
+    {
+     "source": "s095"
+    },
+    {
+     "source": "s096"
+    }
+   ]
+  },
+  {
+   "id": "3.5",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "2014 年 5 月 21 日・板南線 龍山寺至江子翠",
+    "en": "21 May 2014 · Bannan line, Longshan Temple to Jiangzicui"
+   },
+   "lat": 25.0303,
+   "lon": 121.47191,
+   "pinSource": "metro",
+   "district": "65000010",
+   "city": "New Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "approximateRef": {
+    "zh-Hant": "江子翠站",
+    "en": "Jiangzicui station"
+   },
+   "sentence": {
+    "zh-Hant": "2014 年 5 月 21 日下午，板南線列車在龍山寺和江子翠之間發生隨機攻擊，4 人死亡；受傷人數的報導從 22 到 24 人不等。",
+    "en": "On the afternoon of 21 May 2014 a random attack on a Bannan line train between Longshan Temple and Jiangzicui killed 4 people; reported injury counts range from 22 to 24."
+   },
+   "sources": [
+    {
+     "source": "s097"
+    },
+    {
+     "source": "s098"
+    }
+   ]
+  },
+  {
+   "id": "3.7",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "2016 年 3 月 28 日・內湖 環山路一段",
+    "en": "28 March 2016 · Huanshan Road Section 1, Neihu"
+   },
+   "lat": 25.08234,
+   "lon": 121.56665,
+   "pinSource": "metro",
+   "district": "63000100",
+   "city": "Taipei",
+   "approximate": true,
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "from": "2016Q1",
+   "approximateRef": {
+    "zh-Hant": "西湖站",
+    "en": "Xihu station"
+   },
+   "sentence": {
+    "zh-Hant": "2016 年 3 月 28 日，一名幼童在環山路一段遭到隨機攻擊身亡；居民在現場留下了鮮花、玩偶和蠟燭。",
+    "en": "On 28 March 2016 a young child was killed in a random attack on Huanshan Road Section 1; residents left flowers, toys and candles at the site."
+   },
+   "sources": [
+    {
+     "source": "s099"
+    },
+    {
+     "source": "s100"
+    }
+   ]
+  },
+  {
+   "id": "3.8",
+   "kind": "memorial",
+   "name": {
+    "zh-Hant": "2025 年 12 月 19 日・臺北車站、中山商圈",
+    "en": "19 December 2025 · Taipei Main Station and Zhongshan"
+   },
+   "lat": 25.04608,
+   "lon": 121.51864,
+   "pinSource": "metro",
+   "district": "63000050",
+   "city": "Taipei",
+   "status": {
+    "zh-Hant": "approved",
+    "en": "approved"
+   },
+   "approval": "texts-batch9.md, 2026-11-30",
+   "from": "2025Q4",
+   "sentence": {
+    "zh-Hant": "2025 年 12 月 19 日傍晚，臺北車站和中山商圈發生隨機攻擊，造成多人死傷；隔天台鐵熄滅臺北車站大廳的耶誕樹 3 天致哀。",
+    "en": "On the evening of 19 December 2025, random attacks at Taipei Main Station and in the Zhongshan shopping area killed and injured several people; the next day the railway turned off the Christmas tree in the station hall for 3 days in mourning."
+   },
+   "sources": [
+    {
+     "source": "s101"
+    },
+    {
+     "source": "s102"
+    }
+   ]
+  }
+ ]
+}
