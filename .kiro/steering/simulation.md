@@ -52,7 +52,8 @@ fileMatchPattern: 'src/simulation/**'
 
 ## Ghosts
 
-- A resident becomes a ghost when rent burden or commute time crosses a cited threshold, or when they are displaced.
+- A resident becomes a ghost when rent burden or commute time crosses a cited threshold, when the household's cost of living (rent, childcare, elder care and transport) crosses the stated line, or when they are displaced (more-policies, approved by the user on 2026-11-25).
+- The groups do not count a resident twice: the cost-of-living group excludes residents already above the rent line, and its overlap with the commute group is removed by independence, as the rent-commute overlap is (`living-ghosts.ts`, `ghosts.ts`).
 - Ghost counts per district are derived only from simulation output, never set by UI code.
 - Ghost counts are non-negative integers.
 

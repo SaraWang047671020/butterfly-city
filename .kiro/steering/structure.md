@@ -15,7 +15,8 @@ butterflycity/
 │   ├── raw/                   # downloaded open data (large files gitignored)
 │   ├── config/                # small committed tables (holding tax rates, commuter pass products, sublease phases, backtest cases,
 │   │                          #   Character_File characters.json, citizens.json, model-limits.json, banned-term lists; housing-tools:
-│   │                          #   policy-limits.json (Documented_Limits), low-use-housing.json, params-fixed.json rows)
+│   │                          #   policy-limits.json (Documented_Limits), low-use-housing.json, params-fixed.json rows; more-policies:
+│   │                          #   more-policies-track.csv, the real fare, childcare, care and renewal series)
 │   ├── SOURCES.md             # source, year, and license for every field
 │   └── DOWNLOAD.md            # how to obtain raw files that are not committed
 ├── scripts/                   # local Node scripts: data/raw -> public/data
@@ -39,12 +40,15 @@ butterflycity/
 │   ├── data/                  # fetch + validate public/data JSON
 │   ├── simulation/            # pure simulation engine (see simulation.md)
 │   │   ├── engine.ts          # step(state, policies, events, params) -> next state
-│   │   ├── rules/             # one file per rule (five tools since housing-tools: social housing, sublease, rent subsidy,
-│   │   │                      #   holding tax, commuter pass; then the indicator rules)
+│   │   ├── rules/             # one file per rule (eight tools since more-policies: social housing, sublease, rent subsidy,
+│   │   │                      #   holding tax, urban renewal, fares and the commuter pass, childcare, elder care; then the
+│   │   │                      #   indicator rules, among them the cost-of-living burden)
+│   │   ├── care.ts            # district facts shared by the childcare, elder care and cost-of-living rules (more-policies)
 │   │   ├── budget.ts          # allocation and budget validation
 │   │   ├── lag.ts             # delayed policy effects pipeline
 │   │   ├── migration.ts       # inter-district population movement
 │   │   ├── ghosts.ts          # thresholds -> ghosts per district
+│   │   ├── living-ghosts.ts   # the cost-of-living group of the ghost count (more-policies)
 │   │   └── explain.ts         # cause breakdown for "Why?" views
 │   ├── game/                  # turn flow, fast-forward stops, policy timeline
 │   │   ├── core/              # session, turns, edit checks, display conversions, view building
