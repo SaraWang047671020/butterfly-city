@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 3 (draft, 2026-11-30): the Scene_Database list
+# night-ghosts texts, batch 3 (2026-11-30): the Scene_Database list
 
-Drafted by Claude Code for task 6.4 (Requirement 1.2: the user approves the list of places with their Ghost_Kind or Memorial_Point before the record texts are written). The 50 places are the user's choices of 2026-11-24 (`decisions.md`): 39 events of `data/research/night-ghosts-dark-history-2026-11-24.md` and 11 folklore places of `night-ghosts-folklore-2026-11-24.md`, with 5.1 and 5.2. Facts, coordinates and sources are in the three scene files of 2026-11-24 (`night-ghosts-scenes-political`, `-disasters-memory`, `-folklore-coords`). Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 (Requirement 1.2: the user approves the list of places with their Ghost_Kind or Memorial_Point before the record texts are written). The 50 places are the user's choices of 2026-11-24 (`decisions.md`): 39 events of `data/research/night-ghosts-dark-history-2026-11-24.md` and 11 folklore places of `night-ghosts-folklore-2026-11-24.md`, with 5.1 and 5.2. Facts, coordinates and sources are in the three scene files of 2026-11-24 (`night-ghosts-scenes-political`, `-disasters-memory`, `-folklore-coords`). Approved by the user on 2026-11-30 (「第三批核准」), with the four proposals.
 
 Counts: Kind A 13, Kind B 3, Kind C 27, Memorial_Point 7.
 
