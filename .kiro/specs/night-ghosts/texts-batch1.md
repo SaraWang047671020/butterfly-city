@@ -1,6 +1,6 @@
 # night-ghosts texts, batch 1 (draft, 2026-11-30): Missions, Citizens, Huang's household
 
-Drafted by Claude Code for task 6 (6.1, 6.3); awaiting the user's approval. Self-review: no banned terms; no praise or blame of the player; lines that read the cost-of-living burden do not claim which cost changed (it can move through rent, childcare, care or fares). Placeholders are filled from the game state only:
+Drafted by Claude Code for task 6 (6.1, 6.3); approved by the user on 2026-11-30 (「第一批核准」). Self-review: no banned terms; no praise or blame of the player; lines that read the cost-of-living burden do not claim which cost changed (it can move through rent, childcare, care or fares). Placeholders are filled from the game state only:
 `{area}` district or city name, `{district}`, `{city}`, `{target}`, `{value}` (a difference from real history, always shown as a positive number with the word for its direction), `{now}`, `{deadline}`, `{quarter}`, `{n}`, `{tools}`, `{name}`.
 
 ## 1. Mission titles (one per type)
