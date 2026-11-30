@@ -81,7 +81,7 @@ describe('briefItemText', () => {
 
   it('words people above a line compared with real history', () => {
     const more = briefItemText({ kind: 'people', district: 'a', districtName: 'Wanhua', persons: 40, change: 30 });
-    expect(more.text).toBe('In Wanhua, about 40 more people than in real history are above a rent or commute line.');
+    expect(more.text).toBe('In Wanhua, about 40 more people than in real history are above a rent, commute or cost-of-living line.');
     expect(more.detail).toBe('Change since last quarter: +30 people');
     expect(briefItemText({ kind: 'people', district: 'a', districtName: 'Wanhua', persons: -20, change: -20 }).text).toContain('20 fewer people');
   });

@@ -29,8 +29,23 @@ interface CityCosts {
   readonly transport: number;
 }
 
-/** Real monthly costs per household type of a city in a quarter (childcare, care, transport). */
+const COSTS_CACHE = new WeakMap<RuleContext, Map<string, CityCosts | null>>();
+
+/** Real monthly costs per household type of a city in a quarter (childcare, care, transport); kept per RuleContext. */
 export function realCityCosts(ctx: RuleContext, city: CityName, quarter: QuarterKey, idx: number): CityCosts | null {
+  let byKey = COSTS_CACHE.get(ctx);
+  if (byKey === undefined) {
+    byKey = new Map();
+    COSTS_CACHE.set(ctx, byKey);
+  }
+  const key = `${city}|${quarter}|${idx}`;
+  if (byKey.has(key)) return byKey.get(key) ?? null;
+  const out = computeCityCosts(ctx, city, quarter, idx);
+  byKey.set(key, out);
+  return out;
+}
+
+function computeCityCosts(ctx: RuleContext, city: CityName, quarter: QuarterKey, idx: number): CityCosts | null {
   const facts = careFacts(ctx, city, idx);
   if (facts === null) return null;
   const p = ctx.params;

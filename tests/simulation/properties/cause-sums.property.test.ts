@@ -16,6 +16,7 @@ const GHOST_GROUPS = [
   'ghost-rent-spillover',
   'ghost-rent-subsidy',
   'ghost-rent-sublease',
+  'ghost-living',
   'ghost-commute',
   'ghost-overlap',
   'ghost-displaced',

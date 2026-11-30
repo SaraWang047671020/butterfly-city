@@ -6,10 +6,15 @@ import { finish } from '../../../src/simulation/explain.ts';
 import { scenarioTable } from '../../../src/simulation/params.ts';
 import { ghostCountRule, ghostCountValue } from '../../../src/simulation/rules/ghost-count.ts';
 import type { GhostGroupContribution, ParameterTable, QuarterWork } from '../../../src/types/simulation.ts';
-import { buildBaseline, buildParams } from '../fixtures/index.ts';
+import { buildBaseline, buildParams as fixtureParams, scalar } from '../fixtures/index.ts';
 import { NO_LINKS, buildWork, toolEffects } from '../fixtures/work.ts';
 
 const D = '63000010';
+
+// The rent and commute arithmetic below is hand-worked without the cost-of-living group L (more-policies): its line
+// is set out of reach here. Group L has its own tests in tests/simulation/living-ghosts.test.ts.
+const buildParams = (): ParameterTable =>
+  fixtureParams({ overrides: { 'ghost.livingCostThreshold': scalar(1_000_000, { unit: 'percent of income' }) } });
 
 // Fixture parameters: size 1000, shareRent 0.15, shareCommuteWithin 0.7 (so bC = 0.3), shareBoth 0.03,
 // sensitivityRent 0.02. Population 100,000 with commute time at its Derived_Baseline value.
@@ -59,23 +64,24 @@ describe('ghost count rule', () => {
     expect(breakdown.causes.every((c) => c.contribution === 0)).toBe(true);
   });
 
-  it('has Baseline, the seven group Causes in order and the Bound_Adjustment, all 0 at zero differences', () => {
+  it('has Baseline, the eight group Causes in order and the Bound_Adjustment, all 0 at zero differences', () => {
     const { value, breakdown } = run(work(buildParams(), 100_000, [ZERO_GROUP]));
     expect(value).toBe(42);
-    expect(breakdown.causes).toHaveLength(9);
+    expect(breakdown.causes).toHaveLength(10);
     expect(breakdown.causes.map((c) => c.id)).toEqual([
       'baseline',
       'ghost-rent-housed',
       'ghost-rent-spillover',
       'ghost-rent-subsidy',
       'ghost-rent-sublease',
+      'ghost-living',
       'ghost-commute',
       'ghost-overlap',
       'ghost-displaced',
       'bound',
     ]);
     expect(breakdown.causes[0]?.contribution).toBe(42);
-    expect(breakdown.causes.slice(1).map((c) => c.contribution)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
+    expect(breakdown.causes.slice(1).map((c) => c.contribution)).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0]);
   });
 
   it('moves the rent-group and overlap Causes for a hand-worked rent difference', () => {
@@ -92,20 +98,21 @@ describe('ghost count rule', () => {
     const { value, breakdown } = run(work(buildParams(), 100_000, [group]));
     expect(value).toBe(41);
     expect(breakdown.causes[1]?.contribution).toBeCloseTo(-0.06, 9);
-    expect(breakdown.causes[6]?.contribution).toBeCloseTo(0.018, 9);
+    expect(breakdown.causes[7]?.contribution).toBeCloseTo(0.018, 9);
     // Bound_Adjustment = 41 - (42 - 0.06 + 0.018) = -0.958.
     expect(breakdown.causes.at(-1)?.contribution).toBeCloseTo(-0.958, 9);
   });
 
   it('counts displaced residents as D / Ghost_Size', () => {
     const w = buildWork({
+      params: buildParams(),
       baseline: buildBaseline({ population: () => 100_000 }),
       values: { population: { [D]: 100_000 } },
       effects: toolEffects(),
       migration: { net: { [D]: -2000 }, displaced: { [D]: 2000 }, movedIn: { [D]: 0 }, exits: 0 },
     });
     const { value, breakdown } = run(w);
-    expect(breakdown.causes[7]?.contribution).toBe(2);
+    expect(breakdown.causes[8]?.contribution).toBe(2);
     expect(value).toBe(44);
   });
 

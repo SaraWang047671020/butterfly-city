@@ -120,6 +120,7 @@ export type GhostGroupId =
   | 'ghost-rent-spillover'
   | 'ghost-rent-subsidy'
   | 'ghost-rent-sublease'
+  | 'ghost-living'
   | 'ghost-commute'
   | 'ghost-overlap'
   | 'ghost-displaced';

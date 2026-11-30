@@ -6,7 +6,7 @@
 import { quarterAt, quarterIndex } from '../../simulation/quarter.ts';
 import type { QuarterKey } from '../../types/data-files.ts';
 import { hashSeed, mulberry32 } from '../random.ts';
-import type { Benefit, LifeState } from './life-state.ts';
+import { isCareBenefit, type Benefit, type HousingBenefit, type LifeState } from './life-state.ts';
 
 export type City = 'Taipei' | 'New Taipei';
 export type Track = 'player' | 'real';
@@ -66,8 +66,8 @@ export function valueAtYear(table: ByYear, year: number): number | null {
   return a + ((b - a) * (year - before)) / (after - before);
 }
 
-/** The real odds of a benefit in a city and year: the published value of the year, else the stated fallback. */
-export function realOdds(s: ApplicationSupply, benefit: Benefit, city: City, year: number): number {
+/** The real odds of a housing benefit in a city and year: the published value of the year, else the stated fallback. */
+export function realOdds(s: ApplicationSupply, benefit: HousingBenefit, city: City, year: number): number {
   const t = s[benefit].realOdds[city];
   return t.byYear[String(year)] ?? t.fallback;
 }
@@ -119,6 +119,8 @@ const isSingle = (state: LifeState): boolean => !state.members.some((m) => m.kin
 /** Eligibility of the household for a benefit in `quarter` (Requirement 3.1; values in the Application_Supply_File). */
 export function eligibility(s: ApplicationSupply, benefit: Benefit, h: Household, quarter: QuarterKey): Eligibility {
   if (h.incomeMonth === null) return { ok: false, rule: 'noIncome' };
+  // more-policies: public childcare and long-term care have no income limit in the game (places are allotted by draw).
+  if (isCareBenefit(benefit)) return { ok: true };
   const year = yearOf(quarter);
   if (benefit === 'socialHousing' || benefit === 'sublease') {
     if (benefit === 'socialHousing' && h.state.tenure === 'social') return { ok: false, rule: 'tenure' };

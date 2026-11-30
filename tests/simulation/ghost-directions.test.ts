@@ -38,6 +38,8 @@ const params = buildParams({
     'ghost.shareBoth': scalar(0.04, { unit: 'share' }),
     'ghost.sensitivityRent': scalar(0.01, { unit: 'share per percentage point' }),
     [`commute.jobShare.${D}`]: scalar(1, { unit: 'share' }),
+    // Hand-worked without the cost-of-living group L (more-policies; its own tests in living-ghosts.test.ts).
+    'ghost.livingCostThreshold': scalar(1_000_000, { unit: 'percent of income' }),
   },
 });
 

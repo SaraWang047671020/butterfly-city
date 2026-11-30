@@ -65,7 +65,7 @@ export interface MissionWorld {
   policy(tool: MissionTool, field: string, area: string, quarter: QuarterKey, track: Track): number | null;
   /** MRT entries of a district in a quarter on a track. */
   mrtEntries(code: string, quarter: QuarterKey, track: Track): number | null;
-  /** People above a rent or commute line compared with real history (player − real), in a computed quarter. */
+  /** People above a rent, commute or cost-of-living line compared with real history (player − real), in a computed quarter. */
   ghostDiff(code: string, quarter: QuarterKey): number | null;
   population(code: string, quarter: QuarterKey): number | null;
 }

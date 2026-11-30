@@ -1,7 +1,7 @@
 // Brief_Items of the Quarter_Brief (play-loop Requirement 6.2). Pure. The candidates are the completions of
 // Construction_Entries, the Major_Events and, per district, (a) for each simulated Map_Indicator the change since the
 // previous quarter of the difference from real history, scored by that change divided by the indicator's outer change
-// bound, and (b) the change of the number of people above a rent or commute line compared with real history (the
+// bound, and (b) the change of the number of people above a rent, commute or cost-of-living line compared with real history (the
 // Ghost difference in persons), scored by that change divided by PEOPLE_CHANGE_BOUND. (b) was added on 2026-11-23
 // because a rent subsidy change often moves rent burden by less than the 0.1 point the brief can show.
 // Completions and Major_Events come first, then the other candidates by score, then by name; at most 3.
@@ -26,7 +26,7 @@ export type BriefCandidate =
       readonly value: number;
     }
   | {
-      /** People above a rent or commute line, difference from real history in persons (rounded), now and before. */
+      /** People above a rent, commute or cost-of-living line, difference from real history in persons (rounded), now and before. */
       readonly kind: 'people';
       readonly district: DistrictCode;
       readonly districtName: string;

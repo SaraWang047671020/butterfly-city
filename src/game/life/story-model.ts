@@ -8,13 +8,11 @@ import type { QuarterKey } from '../../types/data-files.ts';
 import type { EventOption, LifeEventDef } from '../../data/life-text-loader.ts';
 import {
   eligibility,
-  realOdds,
   subleaseEnds,
   subleaseQuarters,
   subsidyMultiplier,
   tenancyEnds,
   tenancyQuarters,
-  trackOdds,
   valueAtYear,
   incomeMultiple,
   type ApplicationSupply,
@@ -24,12 +22,12 @@ import {
   type Track,
 } from './applications.ts';
 import { jobOffer, pickEvent, type LifeEventId, type PastEvent } from './events.ts';
-import { personalLedger, type PersonalLedger } from './ledger.ts';
+import { personalLedger, type LivingCosts, type PersonalLedger } from './ledger.ts';
 import { applyDecision, benefitOf, type Benefit, type Character, type LifeDecision, type LifeEntry, type LifeState, type Look, type Member, type PronounId } from './life-state.ts';
 import type { CharacterNumbers } from './numbers.ts';
 import type { DecadeRow, DecadeSummary, QuarterStoryInput } from './story.ts';
 import { decadeSummary } from './story.ts';
-import { resolveTracks, TRACKS, type ApplicationOutcome, type ResolvedTracks, type SupplyView } from './tracks.ts';
+import { applicationOdds, resolveTracks, TRACKS, type ApplicationOutcome, type ResolvedTracks, type SupplyView } from './tracks.ts';
 
 /** What the story model reads from the game: built by the LifeController from the session and the Data_Files. */
 export interface WorldPort {
@@ -43,7 +41,11 @@ export interface WorldPort {
   social(code: string, qi: number, track: Track): { readonly completions: number; readonly stock: number };
   districtsOf(city: City): readonly string[];
   /** A Policy_Tool value of a city in a quarter on a track (the player's timeline or the Real_Policy_Track). */
-  policy(tool: 'rentSubsidy' | 'commuterPass' | 'sublease', field: string, city: City, quarter: QuarterKey, track: Track): number | null;
+  policy(tool: 'rentSubsidy' | 'commuterPass' | 'sublease' | 'childcare' | 'elderCare', field: string, city: City, quarter: QuarterKey, track: Track): number | null;
+  /** more-policies: children under 2 (childcarePlace) or residents who need care (carePlace) of a city; 0 when unknown. */
+  demand(benefit: Benefit, city: City, quarter: QuarterKey): number;
+  /** more-policies: the monthly living costs of a track in a city and quarter; null when a value is missing. */
+  costs(city: City, quarter: QuarterKey, track: Track): LivingCosts | null;
   /** The commuter pass price of a city in a quarter (Parameter_Table); null or 0 when none is sold. */
   passPrice(city: City, quarter: QuarterKey): number | null;
   cityOf(code: string): City | null;
@@ -145,10 +147,19 @@ function supplyView(i: StoryInputs): SupplyView {
   const rsSupply = (city: City, q: QuarterKey, t: Track): number => w.policy('rentSubsidy', 'households', city, q, t) ?? 0;
   const slSupply = (city: City, q: QuarterKey, t: Track): number => w.policy('sublease', 'unitsMatched', city, q, t) ?? 0;
   const supplyOf = (b: Benefit, city: City, q: QuarterKey, t: Track): number =>
-    b === 'socialHousing' ? shSupply(city, prevQ(q), t) : b === 'sublease' ? slSupply(city, q, t) : rsSupply(city, q, t);
+    b === 'socialHousing'
+      ? shSupply(city, prevQ(q), t)
+      : b === 'sublease'
+        ? slSupply(city, q, t)
+        : b === 'childcarePlace'
+          ? (w.policy('childcare', 'places', city, q, t) ?? 0)
+          : b === 'carePlace'
+            ? (w.policy('elderCare', 'places', city, q, t) ?? 0)
+            : rsSupply(city, q, t);
   const means = new Map<string, number>();
   return {
     supply: supplyOf,
+    demand: (b, city, q) => w.demand(b, city, q),
     meanSupplyReal(b, city) {
       const key = `${b}:${city}`;
       let m = means.get(key);
@@ -198,6 +209,7 @@ function ledgerOf(i: StoryInputs, state: LifeState, q: QuarterKey, t: Track): Pe
     supply: i.supply,
     subsidyAmount: city === null ? null : w.policy('rentSubsidy', 'amount', city, q, t),
     passNet: price === null || price <= 0 ? null : price - (sub ?? 0),
+    costs: city === null ? null : w.costs(city, q, t),
   });
 }
 
@@ -210,6 +222,16 @@ function household(i: StoryInputs, state: LifeState, q: QuarterKey): Household |
 function lastOf(timeline: readonly LifeEntry[], before: QuarterKey, kinds: readonly LifeDecision['kind'][]): LifeEntry | undefined {
   const qi = quarterIndex(before);
   return [...timeline].reverse().find((e) => quarterIndex(e.quarter) <= qi && kinds.includes(e.decision.kind));
+}
+
+/** more-policies: an option that joins a member and applies in the same quarter (`effect.apply`). */
+const applyAlso = (e: EventOption['effect']): LifeDecision[] =>
+  e['apply'] === undefined ? [] : [{ kind: 'apply', benefit: benefitOf(e['apply']) }];
+
+/** The Benefit an option applies for: `apply` options, and the join options with `effect.apply`; null otherwise. */
+export function appliedBenefit(o: EventOption): Benefit | null {
+  if (o.effect.kind === 'apply') return benefitOf(o.effect['benefit']);
+  return o.effect['apply'] === undefined ? null : benefitOf(o.effect['apply']);
 }
 
 /** The decisions of an option with its payload; null WHEN the payload it needs is missing. */
@@ -237,9 +259,15 @@ export function decisionsOf(option: EventOption, state: LifeState, payload: Choi
     case 'marry':
       return [{ kind: 'marry' }];
     case 'parentJoins':
-      return [{ kind: 'parentJoins', look: payload.look ?? self(state)?.look ?? { body: 'b', hair: 'short', colour: 'slate' }, pronouns: payload.pronouns ?? 'they' }];
+      return [
+        { kind: 'parentJoins', look: payload.look ?? self(state)?.look ?? { body: 'b', hair: 'short', colour: 'slate' }, pronouns: payload.pronouns ?? 'they' },
+        ...applyAlso(e),
+      ];
     case 'childJoins':
-      return [{ kind: 'childJoins', look: payload.look ?? self(state)?.look ?? { body: 'b', hair: 'short', colour: 'teal' }, pronouns: payload.pronouns ?? 'they' }];
+      return [
+        { kind: 'childJoins', look: payload.look ?? self(state)?.look ?? { body: 'b', hair: 'short', colour: 'teal' }, pronouns: payload.pronouns ?? 'they' },
+        ...applyAlso(e),
+      ];
     case 'partnerEditor':
       return payload.partner === undefined ? null : [{ kind: 'partnerIn', partner: payload.partner }];
   }
@@ -268,6 +296,19 @@ export function buildStoryModel(i: StoryInputs): StoryModel {
   const rows: Record<Track, DecadeRow[]> = { player: [], real: [] };
   for (const q of w.computed) for (const t of TRACKS) rows[t].push({ quarter: q, state: stateAt(t, q), ledger: ledgerOf(i, stateAt(t, q), q, t) });
 
+  // more-policies: the amounts the childcare and care result texts name.
+  const careFeesOf = (o: ApplicationOutcome | null, q: QuarterKey): QuarterStoryInput['careFees'] => {
+    if (o === null || (o.benefit !== 'childcarePlace' && o.benefit !== 'carePlace')) return null;
+    const cp = w.costs(o.city, q, 'player');
+    const cr = w.costs(o.city, q, 'real');
+    const copay = (c: LivingCosts | null): number | null => (c === null ? null : Math.max(0, c.copayShare - c.topUp / 100) * c.careValue);
+    return {
+      feePublic: cp === null ? null : Math.max(0, cp.publicFee - cp.allowance),
+      feePrivate: cr === null ? null : Math.max(0, cr.privateFee - cr.allowance),
+      copay: { player: copay(cp), real: copay(cr) },
+      privateCost: cp === null ? null : cp.carePrivate,
+    };
+  };
   const inputs = w.computed.map((q, k) => {
     const states = { player: rows.player[k]!.state, real: rows.real[k]!.state };
     const ledgers = { player: rows.player[k]!.ledger, real: rows.real[k]!.ledger };
@@ -294,6 +335,7 @@ export function buildStoryModel(i: StoryInputs): StoryModel {
             ? i.supply.sublease.rentShare
             : null,
       size: w.numbers(states.player, q, 'player').size,
+      careFees: careFeesOf(outcome, q),
     };
   });
 
@@ -396,12 +438,10 @@ function pendingEvent(
     if (e.kind === 'marry' && !w.marriageAllowed(state, planning)) block = 'law';
     const decisions = needsPayload(option) ? null : decisionsOf(option, state, {}, offer);
     let odds: OptionView['odds'] = null;
-    if (e.kind === 'apply' && city !== null) {
-      const b: Benefit = benefitOf(e['benefit']);
-      const supply = { player: view.supply(b, city, planning, 'player'), real: view.supply(b, city, planning, 'real') };
-      const real = realOdds(i.supply, b, city, year);
-      const mean = view.meanSupplyReal(b, city);
-      odds = { benefit: b, supply, odds: { player: trackOdds(real, supply.player, supply.real, mean), real: trackOdds(real, supply.real, supply.real, mean) } };
+    const applied = appliedBenefit(option);
+    if (applied !== null && city !== null) {
+      const a = applicationOdds(i.supply, view, applied, city, planning);
+      odds = { benefit: applied, supply: a.supply, odds: a.odds };
     }
     return {
       id: option.id,

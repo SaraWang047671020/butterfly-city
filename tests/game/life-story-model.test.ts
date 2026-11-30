@@ -45,6 +45,8 @@ function world(o: WorldOpts): WorldPort {
   return {
     computed,
     planning: o.computed >= 44 ? null : quarterAt(o.computed),
+    demand: () => 0,
+    costs: () => null,
     numbers: (state: LifeState): CharacterNumbers => {
       const income = o.income ?? 40000;
       const rent = state.tenure === 'family' ? 0 : (o.rent ?? 15000);

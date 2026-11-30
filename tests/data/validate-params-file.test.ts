@@ -39,18 +39,18 @@ const clone = (): Json => JSON.parse(JSON.stringify(real));
 const rules = (x: unknown, c: ValidationContext = ctx): string[] => validateParamsFile(x, c).map((e) => e.rule);
 
 describe('the committed params.json', () => {
-  it('has 295 ids and source types 156 / 98 / 41', () => {
-    expect(ids).toHaveLength(295);
+  it('has 297 ids and source types 156 / 99 / 42', () => {
+    expect(ids).toHaveLength(297);
     const counts = { 1: 0, 2: 0, 3: 0 };
     for (const id of ids) counts[typeOf(id)] += 1;
-    expect(counts).toEqual({ 1: 156, 2: 98, 3: 41 });
-    expect(EXPECTED_SOURCE_TYPE_COUNTS).toEqual({ 1: 156, 2: 98, 3: 41 });
+    expect(counts).toEqual({ 1: 156, 2: 99, 3: 42 });
+    expect(EXPECTED_SOURCE_TYPE_COUNTS).toEqual({ 1: 156, 2: 99, 3: 42 });
   });
 
-  it('has status counts 96 verified, 135 secondary, 64 gap', () => {
+  it('has status counts 96 verified, 136 secondary, 65 gap', () => {
     const status: Record<string, number> = {};
     for (const e of Object.values<Json>(real.parameters)) status[e.status] = (status[e.status] ?? 0) + 1;
-    expect(status).toEqual({ verified: 96, secondary: 135, gap: 64 });
+    expect(status).toEqual({ verified: 96, secondary: 136, gap: 65 });
   });
 
   it('passes the validator with no error', () => {
@@ -132,7 +132,7 @@ describe('validateParamsFile, one defect each', () => {
     expect(rules(real, { ...ctx, sourceTypes: st })).toContain('source-type');
   });
 
-  it('reports a source type count that differs from 156 / 98 / 41', () => {
+  it('reports a source type count that differs from 156 / 99 / 42', () => {
     const type2 = ids.find((id) => typeOf(id) === 2) as string;
     const st = { ...sourceTypes, [type2]: 1 as const };
     const errs = validateParamsFile(real, { ...ctx, sourceTypes: st });

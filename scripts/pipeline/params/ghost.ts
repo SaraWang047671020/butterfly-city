@@ -60,6 +60,8 @@ export interface RentGhostInput {
 export interface RentGhostResult {
   readonly shareRent: ScalarParameter;
   readonly sensitivityRent: ScalarParameter;
+  /** more-policies: `ghost.incomeSpread`, the population-weighted mean of sigma_d (group L of the ghost count). */
+  readonly incomeSpread: ScalarParameter;
 }
 
 function meanOf(values: readonly number[]): number {
@@ -92,6 +94,7 @@ export function rentGhostParams(input: RentGhostInput): RentGhostResult {
   const shareTerms: number[] = [];
   const renterTerms: number[] = [];
   const sensTerms: number[] = [];
+  const sigmaTerms: number[] = [];
   for (const d of input.districts) {
     if (d.householdIncome.length !== 4 || d.rent.length !== 4) {
       throw new DataError('ghost-rent-quarters', d.districtCode, ['householdIncome and rent need the four quarters of 2023']);
@@ -111,6 +114,7 @@ export function rentGhostParams(input: RentGhostInput): RentGhostResult {
     shareTerms.push(renters * tail50);
     renterTerms.push(renters);
     sensTerms.push(renters * (tail49 - tail50));
+    sigmaTerms.push(d.population * sigma);
   }
   const shareRent = stableSum(shareTerms) / stableSum(popTerms);
   const sensitivityRent = stableSum(sensTerms) / stableSum(renterTerms);
@@ -154,7 +158,26 @@ export function rentGhostParams(input: RentGhostInput): RentGhostResult {
     const issues = checkParameterEntry(id, entry);
     if (issues.length > 0) throw new DataError('ghost-entry-invalid', id, issues.map((i) => i.problem));
   }
-  return { shareRent: shareEntry, sensitivityRent: sensEntry };
+  const spread = stableSum(sigmaTerms) / stableSum(popTerms);
+  const spreadEntry: ScalarParameter = {
+    kind: 'scalar',
+    value: spread,
+    unit: 'log-normal scale of household income',
+    status: 'secondary',
+    source: FIA_CITATION,
+    estimated: {
+      method: [
+        'ghost.incomeSpread = sum over the 41 districts of population x sigma_d, divided by the total population; sigma_d = (ln Q3 - ln Q1) / (2 x 0.6745) from the FIA quartiles of income year 2023, as for ghost.shareRent.',
+        'Used for the cost-of-living group of the ghost count (more-policies): one spread for every district, so the group needs no per-district parameter; the district spreads lie around it.',
+        ...assumptions,
+      ].join(' '),
+    },
+  };
+  for (const [id, entry] of [['ghost.incomeSpread', spreadEntry]] as const) {
+    const issues = checkParameterEntry(id, entry);
+    if (issues.length > 0) throw new DataError('ghost-entry-invalid', id, issues.map((i) => i.problem));
+  }
+  return { shareRent: shareEntry, sensitivityRent: sensEntry, incomeSpread: spreadEntry };
 }
 
 // ---------------------------------------------------------------------------------------------

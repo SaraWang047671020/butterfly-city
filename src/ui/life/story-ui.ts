@@ -128,14 +128,25 @@ function oddsBars(doc: Document, b: Bars, rule: string | null): HTMLElement {
     const fill = el(doc, 'div', 'ls-bar__fill', bar);
     fill.style.width = share(b.odds[t]);
     const track = t === 'player' ? L.yourCity : L.realHistory;
-    let label = fillTemplate(b.benefit === 'socialHousing' ? L.supplySocialHousing : b.benefit === 'sublease' ? L.supplySublease : L.supplyRentSubsidy, {
+    const supplyTpl =
+      b.benefit === 'socialHousing'
+        ? L.supplySocialHousing
+        : b.benefit === 'sublease'
+          ? L.supplySublease
+          : b.benefit === 'childcarePlace'
+            ? L.supplyChildcarePlace
+            : b.benefit === 'carePlace'
+              ? L.supplyCarePlace
+              : L.supplyRentSubsidy;
+    let label = fillTemplate(supplyTpl, {
       track,
       supply: formatNumber(Math.round(b.supply[t]), 0),
       odds: formatNumber(b.odds[t] * 100, 1),
     });
     if (b.success !== null) {
-      const yes = b.benefit === 'socialHousing' ? L.allocated : b.benefit === 'sublease' ? L.matched : L.approved;
-      const no = b.benefit === 'socialHousing' ? L.notAllocated : b.benefit === 'sublease' ? L.notMatched : L.notApproved;
+      const care = b.benefit === 'childcarePlace' ? 'place' : b.benefit === 'carePlace' ? 'grant' : null;
+      const yes = care === 'place' ? L.gotPlace : care === 'grant' ? L.granted : b.benefit === 'socialHousing' ? L.allocated : b.benefit === 'sublease' ? L.matched : L.approved;
+      const no = care === 'place' ? L.noPlace : care === 'grant' ? L.notGranted : b.benefit === 'socialHousing' ? L.notAllocated : b.benefit === 'sublease' ? L.notMatched : L.notApproved;
       label = `${fillTemplate(L.oddsShort, { track, odds: formatNumber(b.odds[t] * 100, 1) })} · ${b.success[t] ? yes : no}`;
     }
     el(doc, 'span', 'ls-bar__label', bar, label);
@@ -150,11 +161,20 @@ function oddsBars(doc: Document, b: Bars, rule: string | null): HTMLElement {
   return box;
 }
 
-function oddsRule(d: StoryUiDeps, benefit: Benefit, city: City, quarter: QuarterKey): string {
+function oddsRule(d: StoryUiDeps, benefit: Benefit, city: City, quarter: QuarterKey, realCareOdds?: number): string {
   const year = Number(quarter.slice(0, 4));
+  const cityName = (UI_STRINGS.cityNames as Readonly<Record<string, string>>)[city] ?? city;
+  // more-policies: the care benefits' real odds are places ÷ demand of the real track (shown on the bars).
+  if (benefit === 'childcarePlace' || benefit === 'carePlace') {
+    return fillTemplate(benefit === 'childcarePlace' ? L.oddsRuleChildcarePlace : L.oddsRuleCarePlace, {
+      city: cityName,
+      year: String(year),
+      real: formatNumber((realCareOdds ?? 0) * 100, 1),
+    });
+  }
   const rule = benefit === 'socialHousing' ? L.oddsRuleSocialHousing : benefit === 'sublease' ? L.oddsRuleSublease : L.oddsRuleRentSubsidy;
   return fillTemplate(rule, {
-    city: (UI_STRINGS.cityNames as Readonly<Record<string, string>>)[city] ?? city,
+    city: cityName,
     year: String(year),
     real: formatNumber(realOdds(d.supply, benefit, city, year) * 100, 1),
   });
@@ -221,8 +241,40 @@ export function twoMePanel(doc: Document, d: StoryUiDeps, name: string, quarter:
   row(T.burden, p.rentBurden === null ? '—' : `${pct(p.rentBurden)}%`, r.rentBurden === null ? '—' : `${pct(r.rentBurden)}%`, diffWords(p.rentBurden, r.rentBurden, 'points'));
   const mins = (x: number | null) => (x === null ? '—' : fillTemplate(T.minutes, { value: formatNumber(Math.round(x), 0) }));
   row(T.commute, mins(p.commuteMinutes), mins(r.commuteMinutes), diffWords(p.commuteMinutes, r.commuteMinutes, 'minutes'), T.whyCommute);
-  const pass = (x: number | null) => (x === null ? T.noPass : money(x));
-  row(T.pass, pass(p.transport), pass(r.transport), diffWords(p.transport ?? 0, r.transport ?? 0, 'money'), p.transport === null ? T.singleFares : undefined);
+  // more-policies: transport is the pass or a month of single fares; childcare and care rows (approved 2026-11-30).
+  const transport = (l: PersonalLedger) =>
+    l.transport === null ? T.noPass : fillTemplate(l.transportKind === 'pass' ? T.transportPass : T.transportSingle, { value: money(l.transport) });
+  const rides = (p.costs ?? r.costs)?.rides ?? null;
+  row(
+    T.pass,
+    transport(p),
+    transport(r),
+    diffWords(p.transport ?? 0, r.transport ?? 0, 'money'),
+    p.transportKind === 'single' || r.transportKind === 'single' ? fillTemplate(T.singleFares, { rides: rides === null ? '—' : formatNumber(rides, 0) }) : undefined,
+  );
+  const opt = (x: number | null) => (x === null ? T.noPass : money(x));
+  if (p.childcare !== null || r.childcare !== null) {
+    const c = p.costs ?? r.costs;
+    row(
+      T.childcare,
+      opt(p.childcare),
+      opt(r.childcare),
+      diffWords(p.childcare ?? 0, r.childcare ?? 0, 'money'),
+      c === null
+        ? undefined
+        : fillTemplate(T.whyChildcare, { private: money(c.privateFee), public: money(c.publicFee), allowance: money(c.allowance), player: opt(p.childcare), real: opt(r.childcare) }),
+    );
+  }
+  if (p.care !== null || r.care !== null) {
+    const c = p.costs ?? r.costs;
+    row(
+      T.care,
+      opt(p.care),
+      opt(r.care),
+      diffWords(p.care ?? 0, r.care ?? 0, 'money'),
+      c === null ? undefined : fillTemplate(T.whyCare, { value: money(c.careValue), copay: formatNumber(c.copayShare * 100, 0), privateCost: money(c.carePrivate) }),
+    );
+  }
   row(
     T.left,
     m(p.left),
@@ -235,6 +287,10 @@ export function twoMePanel(doc: Document, d: StoryUiDeps, name: string, quarter:
       incomeReal: m(r.income),
       rentReal: m(r.rent),
       passReal: money(r.transport ?? 0),
+      childcarePlayer: money(p.childcare ?? 0),
+      carePlayer: money(p.care ?? 0),
+      childcareReal: money(r.childcare ?? 0),
+      careReal: money(r.care ?? 0),
     }),
   );
   return wrap;
@@ -394,7 +450,7 @@ export function createLifeEventDialog(doc: Document, d: StoryUiDeps): LifeEventD
     el(doc, 'p', 'ls-story', body, fillTemplate(d.pick(p.event.text), values));
     const apply = p.options.find((o) => o.odds !== null && o.available);
     if (apply?.odds != null && p.facts.city !== null) {
-      body.append(oddsBars(doc, { benefit: apply.odds.benefit, odds: apply.odds.odds, supply: apply.odds.supply, draw: null, success: null }, oddsRule(d, apply.odds.benefit, p.facts.city, p.quarter)));
+      body.append(oddsBars(doc, { benefit: apply.odds.benefit, odds: apply.odds.odds, supply: apply.odds.supply, draw: null, success: null }, oddsRule(d, apply.odds.benefit, p.facts.city, p.quarter, apply.odds.odds.real)));
     }
     const group = el(doc, 'div', 'ls-options', body);
     group.setAttribute('role', 'radiogroup');

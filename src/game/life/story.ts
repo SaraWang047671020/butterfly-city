@@ -57,6 +57,16 @@ export interface QuarterStoryInput {
   /** The rent subsidy each track would pay (amount × multiplier), for a rent subsidy result. */
   readonly subsidyAmounts: Readonly<Record<Track, number | null>>;
   readonly rentShare: number | null;
+  /**
+   * more-policies: the monthly amounts of a childcare or care result: the public and private childcare fee after the
+   * allowance, the copayment of each track, and the cost of arranging care privately. Null when unknown.
+   */
+  readonly careFees?: {
+    readonly feePublic: number | null;
+    readonly feePrivate: number | null;
+    readonly copay: Readonly<Record<Track, number | null>>;
+    readonly privateCost: number | null;
+  } | null;
   /** Dwelling size of the Player_Version in m² (Character_Numbers), for the start line. */
   readonly size: number;
 }
@@ -112,9 +122,23 @@ function applicationParts(i: QuarterStoryInput, o: ApplicationOutcome, f: StoryF
       amountPlayer: amount('player'),
       amountReal: amount('real'),
       rentShare: i.rentShare === null ? '—' : f.percent(i.rentShare * 100),
+      ...careValues(i, f),
     },
   });
   return parts;
+}
+
+/** Values of the childcare and care result texts (more-policies). */
+function careValues(i: QuarterStoryInput, f: StoryFormat): Record<string, string> {
+  const c = i.careFees ?? null;
+  const m = (x: number | null | undefined): string => (x === null || x === undefined ? '—' : f.money(x));
+  return {
+    feePublic: m(c?.feePublic),
+    feePrivate: m(c?.feePrivate),
+    copayPlayer: m(c?.copay.player),
+    copayReal: m(c?.copay.real),
+    privateCost: m(c?.privateCost),
+  };
 }
 
 function differencePart(i: QuarterStoryInput, f: StoryFormat): StoryPart {
@@ -142,6 +166,9 @@ function situationPart(i: QuarterStoryInput, f: StoryFormat): StoryPart {
   if (s.tenure === 'social') return { key: 'situation.social', values: { ...values, rentShare: i.rentShare === null ? '—' : f.percent(i.rentShare * 100) } };
   if (s.tenure === 'sublease') return { key: 'situation.sublease', values: { ...values, rentShare: i.rentShare === null ? '—' : f.percent(i.rentShare * 100) } };
   if (s.tenure === 'family') return { key: 'situation.family', values };
+  // more-policies: a public childcare place or long-term care services, before the renting situations.
+  if (s.childcarePlace === true && l.childcare !== null) return { key: 'situation.childcarePlace', values: { ...values, fee: f.money(l.childcare) } };
+  if (s.carePlace === true && l.care !== null) return { key: 'situation.carePlace', values: { ...values, copay: f.money(l.care) } };
   if (l.subsidy > 0) return { key: 'situation.subsidy', values: { ...values, amount: f.money(l.subsidy) } };
   if (l.rentBurden !== null && l.rentBurden > 30) return { key: 'situation.stressed', values: { ...values, rentBurden: burden } };
   return { key: 'situation.renting', values: { ...values, rentBurden: burden } };
@@ -229,12 +256,12 @@ export const STORY_KEYS: readonly string[] = [
   'start.family',
   'choice',
   'application.draw',
-  ...(['socialHousing', 'rentSubsidy', 'sublease'] as const).flatMap((b) => [
+  ...(['socialHousing', 'rentSubsidy', 'sublease', 'childcarePlace', 'carePlace'] as const).flatMap((b) => [
     `application.odds.${b}`,
     ...['both', 'playerOnly', 'realOnly', 'neither', 'ineligible'].map((k) => `application.result.${k}.${b}`),
   ]),
   ...['rentLower', 'rentHigher', 'leftMore', 'leftLess', 'commuteShorter', 'commuteLonger', 'same'].map((k) => `difference.${k}`),
-  ...['social', 'sublease', 'subsidy', 'stressed', 'renting', 'family'].map((k) => `situation.${k}`),
+  ...['social', 'sublease', 'subsidy', 'stressed', 'renting', 'family', 'childcarePlace', 'carePlace'].map((k) => `situation.${k}`),
   ...['left', 'social', 'sublease', 'family', 'stressed', 'renting'].map((k) => `ending.versions.${k}`),
   'ending.title',
 ];

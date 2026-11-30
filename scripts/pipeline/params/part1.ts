@@ -122,6 +122,7 @@ export function paramsPart1Step(readCommitted: CommittedReader = fsCommittedRead
       const rentGhost = rentGhostParams({ districts, dwellingSize, renterRate, rentThreshold });
       add('ghost.shareRent', rentGhost.shareRent);
       add('ghost.sensitivityRent', rentGhost.sensitivityRent);
+      add('ghost.incomeSpread', rentGhost.incomeSpread);
 
       // Ghost commute: table 14 of both cities, job shares and the commute matrix.
       const workplace: CityWorkplace[] = (['Taipei', 'New Taipei'] as const).map((city) => {

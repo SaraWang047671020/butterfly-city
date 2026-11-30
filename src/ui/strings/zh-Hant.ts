@@ -85,7 +85,8 @@ export const ZH: UiStrings = {
     listHeading: '行政區',
     cityHeading: '{city}',
     differenceLabel: '與比較值的差距',
-    ghostSize: '1 個幽靈 = {size} 位居民',
+    // more-policies section 7 (ghost.legend), approved 2026-11-25; replaces 「1 個幽靈 = {size} 位居民」.
+    ghostSize: '幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 {size} 人；同一個人不會算兩次。',
     priceNotChanged: '這個版本的政策不會改變房價。',
     dataPeriod: '資料期間 {period}',
     rows: {
@@ -474,9 +475,10 @@ export const ZH: UiStrings = {
     down: '{district}的{indicator}現在是 {value} {unit}，比真實歷史低 {diff} {diffUnit}。',
     same: '{district}的{indicator}回到和真實歷史相同：{value} {unit}。',
     sinceLast: '比上一季變動 {change} {diffUnit}',
-    peopleMore: '{district}房租或通勤超過界線的人，比真實歷史多約 {n} 人。',
-    peopleFewer: '{district}房租或通勤超過界線的人，比真實歷史少約 {n} 人。',
-    peopleSame: '{district}房租或通勤超過界線的人數，回到和真實歷史相同。',
+    // more-policies: the third line (cost of living) added to the approved wording.
+    peopleMore: '{district}房租、通勤或生活開銷超過界線的人，比真實歷史多約 {n} 人。',
+    peopleFewer: '{district}房租、通勤或生活開銷超過界線的人，比真實歷史少約 {n} 人。',
+    peopleSame: '{district}房租、通勤或生活開銷超過界線的人數，回到和真實歷史相同。',
     peopleSinceLast: '比上一季變動 {change} 人',
     none: '這一季沒有任何行政區和真實歷史有明顯差距。',
     goThere: '走過去看',
@@ -658,7 +660,7 @@ export const ZH: UiStrings = {
     socialHousingLabel: '{units} 戶社會住宅（你蓋的）',
     constructionLabel: '興建中 {units} 戶社會住宅 · {quarter} 完工',
     figuresNote:
-      '幽靈和蝴蝶表示與真實歷史的差距：行政區上方每個幽靈代表約多 10 人超過房租或通勤的界線，每隻蝴蝶代表約少 10 人。',
+      '幽靈和蝴蝶表示與真實歷史的差距：行政區上方每個幽靈代表約多 10 人超過房租、通勤或生活開銷的界線，每隻蝴蝶代表約少 10 人。',
     metro: {
       prompt: '{station}站。按 E 或',
       button: '搭捷運',
@@ -694,6 +696,15 @@ export const ZH: UiStrings = {
     supplyRentSubsidy: '{track}：補貼 {supply} 戶 · 機會 {odds}%',
     // housing-tools task 4.2, approved 2026-11-25 (also matched, notMatched, oddsRuleSublease, twoMe sublease).
     supplySublease: '{track}：媒合 {supply} 戶 · 機會 {odds}%',
+    // more-policies task 7 (drawn from the approved result texts; listed for the user's approval).
+    supplyChildcarePlace: '{track}：{supply} 個公共托育名額 · 機會 {odds}%',
+    supplyCarePlace: '{track}：{supply} 人使用長照 · 機會 {odds}%',
+    gotPlace: '抽到',
+    noPlace: '沒抽到',
+    granted: '申請到',
+    notGranted: '沒申請到',
+    oddsRuleChildcarePlace: '機會 = {city}的公共托育名額 ÷ 未滿 2 歲的幼兒；真實歷史 {year} 年約 {real}%。',
+    oddsRuleCarePlace: '機會 = {city}的長照服務人數 ÷ 需要照顧的人數；真實歷史 {year} 年約 {real}%。',
     oddsShort: '{track} {odds}%',
     allocated: '抽中',
     notAllocated: '沒抽中',
@@ -729,7 +740,12 @@ export const ZH: UiStrings = {
       rent: '房租',
       burden: '房租負擔',
       commute: '通勤',
-      pass: '月票',
+      // more-policies task 7: 「月票」 becomes 「交通」 (approved), with the childcare and care rows.
+      pass: '交通',
+      transportPass: '月票 {value}',
+      transportSingle: '單程票 {value}',
+      childcare: '托育',
+      care: '長照',
       left: '剩下的錢',
       difference: '差異',
       renting: '{district}，租屋',
@@ -748,9 +764,12 @@ export const ZH: UiStrings = {
       minutes: '{value} 分鐘',
       why: '為什麼？',
       whyRent: '實付房租 = 房子的市場租金 − 租金補貼；住社宅時是市場租金的 {share}%。你的城市：{marketPlayer} − {subsidyPlayer}。真實歷史：{marketReal} − {subsidyReal}。市場租金跟著兩個版本各自的行政區每平方公尺租金走，你的政策會改變它（城市報告的「地圖顏色」）。',
-      whyLeft: '剩下的錢 = 收入 − 房租 − 月票。你的城市：{incomePlayer} − {rentPlayer} − {passPlayer}。真實歷史：{incomeReal} − {rentReal} − {passReal}。',
+      whyLeft: '剩下的錢 = 收入 − 房租 − 交通 − 托育 − 長照。你的城市：{incomePlayer} − {rentPlayer} − {passPlayer} − {childcarePlayer} − {carePlayer}。真實歷史：{incomeReal} − {rentReal} − {passReal} − {childcareReal} − {careReal}。',
+      // more-policies task 7, approved 2026-11-30.
+      whyChildcare: '托育費 = 私立 {private} 或公共 {public}，減掉育兒津貼 {allowance}。你的城市：{player}。真實歷史：{real}。',
+      whyCare: '有長照服務時，自付 = 照顧給付 {value} × 部分負擔 {copay}%（減掉市府加碼）；沒有服務時，自己安排約 {privateCost}。',
       whyCommute: '通勤是通勤資料裡從住處到上班地點的時間；只有兩個版本住在不同的區時才會不一樣。',
-      singleFares: '單程票和機車的花費不在模型裡。',
+      singleFares: '沒買月票時，交通費以每月 {rides} 趟單程票計算，捷運和公車照各個版本的票價；機車的花費不在模型裡。',
     },
     myStory: {
       open: '我的故事',

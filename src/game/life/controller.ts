@@ -301,6 +301,10 @@ export class LifeController {
     };
     const cityByCode = new Map((s.baseline?.districts ?? []).map((d) => [d.code, d.city as City]));
     const origin = this.deps.files.characters.origins.find((o) => o.id === this.character?.origin);
+    const param = (id: string): number | null => {
+      const p = s.params?.[id];
+      return p !== undefined && p.kind === 'scalar' ? p.value : null;
+    };
     return {
       computed,
       planning,
@@ -327,6 +331,41 @@ export class LifeController {
         return p !== undefined && p.kind === 'scalar' ? p.value : null;
       },
       cityOf: (code) => cityByCode.get(code) ?? (this.deps.cityOf(code) as City | null),
+      demand: (benefit, city, q) => {
+        // more-policies: children under 2, or residents 65+ × care.needShare, of the city in the quarter (Baseline).
+        const id = benefit === 'childcarePlace' ? 'childrenUnder2' : benefit === 'carePlace' ? 'residents65Plus' : null;
+        const qi = s.baseline?.quarters.indexOf(q) ?? -1;
+        if (id === null || qi < 0 || s.baseline === null || s.baseline === undefined) return 0;
+        let total = 0;
+        for (const d of s.baseline.districts) {
+          if (d.city !== city) continue;
+          const v = s.baseline.indicators[id]?.[d.code]?.[qi];
+          if (typeof v === 'number') total += v;
+        }
+        return benefit === 'carePlace' ? total * (param('care.needShare') ?? 0) : total;
+      },
+      costs: (city, q, t) => {
+        const target = (tool: string, field: string) => ({ tool, field, area: city as AreaKey });
+        const value = (tool: string, field: string): number | null =>
+          t === 'player' ? playerValue(s.realTrack, s.diffs, target(tool, field), q) : realValue(s.realTrack, target(tool, field), q);
+        const names = ['childcare.privateFee', 'childcare.publicFee', 'care.copayShare', 'care.valuePerUserMonth', 'care.privateCost', 'fare.ridesPerMonth', 'fare.mrtRideShare', 'fare.mrtMeanFare', 'fare.busBaseFare'] as const;
+        const p = names.map((n) => param(n));
+        if (p.some((x) => x === null)) return null;
+        const [privateFee, publicFee, copayShare, careValue, carePrivate, rides, mrtShare, mrtFare, busFare] = p as number[];
+        const mrt = mrtFare! + (value('commuterPass', 'mrtFareChange') ?? 0);
+        const bus = busFare! + (value('commuterPass', 'busFareChange') ?? 0);
+        return {
+          allowance: value('childcare', 'allowance') ?? 0,
+          privateFee: privateFee!,
+          publicFee: publicFee!,
+          copayShare: copayShare!,
+          topUp: value('elderCare', 'copayTopUp') ?? 0,
+          careValue: careValue!,
+          carePrivate: carePrivate!,
+          rides: rides!,
+          singleFares: rides! * (mrtShare! * Math.max(0, mrt) + (1 - mrtShare!) * Math.max(0, bus)),
+        };
+      },
       marriageAllowed: (state, q) => availability(state, q, this.deps.files.characters.legal).find((a) => a.kind === 'marry')?.ok === true,
       familyCity: origin?.familyCity ?? null,
       occupations: this.deps.files.characters.occupations.map((o) => ({ id: o.id, workCodes: o.workCodes })),

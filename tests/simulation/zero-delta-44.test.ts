@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { run } from '../../src/simulation/engine.ts';
 import { derivedMeanCommuteTime, derivedRentBurden } from '../../src/simulation/derived.ts';
 import { derivedGhostCount } from '../../src/simulation/ghosts.ts';
+import { derivedLivingGhosts } from '../../src/simulation/living-ghosts.ts';
 import { quarterAt } from '../../src/simulation/quarter.ts';
 import {
   buildBaseline,
@@ -56,7 +57,8 @@ describe('44-quarter zero-delta run', () => {
         expect(s.values['rentBurden']?.[code] === burden.value).toBe(true);
         expect(s.values['meanCommuteTime']?.[code] === time.value).toBe(true);
         const pop = baseline.indicators['population']?.[code]?.[q] ?? Number.NaN;
-        const ghosts = derivedGhostCount(params, pop, time.value);
+        const living = derivedLivingGhosts({ params, baseline, realTrack, commute }, code, s.quarter);
+        const ghosts = derivedGhostCount(params, pop, time.value, living);
         expect(s.values['ghostCount']?.[code] === ghosts).toBe(true);
       });
     }

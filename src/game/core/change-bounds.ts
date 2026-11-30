@@ -19,7 +19,7 @@ export function outerChangeBound(indicator: MapIndicatorId): number {
 }
 
 /**
- * Outer change bound of the people above a rent or commute line (Ghost difference in persons): 120 persons, the
+ * Outer change bound of the people above a rent, commute or cost-of-living line (Ghost difference in persons): 120 persons, the
  * most the City_View draws above one district (12 figures of 10 persons, city-3d Requirement 6).
  */
 export const PEOPLE_CHANGE_BOUND = 120;

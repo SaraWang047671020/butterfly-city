@@ -48,6 +48,7 @@ export const FIXED_TYPE3_IDS: readonly string[] = [
   'migration.weightBurden',
   'migration.weightCost',
   'ghost.size',
+  'ghost.livingCostThreshold',
   'commuterPass.lag',
   'commuterPass.unitCost',
   'rentSubsidy.unitCost',

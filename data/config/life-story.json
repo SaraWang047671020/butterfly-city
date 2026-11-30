@@ -4,7 +4,7 @@
     "en": "approved",
     "zh-Hant": "approved"
   },
-  "notes": "life-story spec, Life_Story_File. Drafted by Claude Code on 2026-11-24; approved by the user on 2026-11-24 (「草稿核准」) in both languages (life-story Requirement 1.2). Selection (design, 'Story and Ending'): the line of the quarter's Life_Event or Application result first, then the largest difference between the versions, then the situation; within a group the first template whose condition holds is used. Story text describes what happens and the comparison with real history, never a verdict (neutrality.md). housing-tools task 4.2: the sublease texts, approved by the user on 2026-11-25 (「草稿核准，30% 可以」).",
+  "notes": "life-story spec, Life_Story_File. Drafted by Claude Code on 2026-11-24; approved by the user on 2026-11-24 (「草稿核准」) in both languages (life-story Requirement 1.2). Selection (design, 'Story and Ending'): the line of the quarter's Life_Event or Application result first, then the largest difference between the versions, then the situation; within a group the first template whose condition holds is used. Story text describes what happens and the comparison with real history, never a verdict (neutrality.md). housing-tools task 4.2: the sublease texts, approved by the user on 2026-11-25 (「草稿核准，30% 可以」). more-policies task 7: the childcare and care texts, approved by the user on 2026-11-30 (「草稿核准，只抽一次」).",
   "start": {
     "renting": {
       "en": "{name} starts the decade in a {size} m² home in {district}, working as {occupation} in {work}. The rent takes {rentBurden} % of the household income.",
@@ -32,6 +32,14 @@
       "sublease": {
         "en": "In your city {supplyPlayer} homes were matched in {city} this quarter through the sublease programme; in real history {supplyReal}. The chance was {oddsPlayer} % in your city and {oddsReal} % in real history (the number of applicants is not published, so the real chance is an assumption of the game).",
         "zh-Hant": "這一季{city}在你的城市透過包租代管媒合了 {supplyPlayer} 戶，真實歷史是 {supplyReal} 戶。機會在你的城市是 {oddsPlayer}%，在真實歷史是 {oddsReal}%（申請人數沒有公開，真實歷史的機會是遊戲的假設）。"
+      },
+      "childcarePlace": {
+        "en": "In your city {city} has {supplyPlayer} public childcare places; in real history {supplyReal}. The chance was {oddsPlayer} % in your city and {oddsReal} % in real history (places ÷ children under 2).",
+        "zh-Hant": "在你的城市，{city}有 {supplyPlayer} 個公共托育名額，真實歷史是 {supplyReal} 個。機會在你的城市是 {oddsPlayer}%，在真實歷史是 {oddsReal}%（名額 ÷ 未滿 2 歲的幼兒）。"
+      },
+      "carePlace": {
+        "en": "In your city {supplyPlayer} people in {city} use long-term care services; in real history {supplyReal}. The chance was {oddsPlayer} % in your city and {oddsReal} % in real history (users ÷ residents who need care).",
+        "zh-Hant": "在你的城市，{city}有 {supplyPlayer} 人使用長照服務，真實歷史是 {supplyReal} 人。機會在你的城市是 {oddsPlayer}%，在真實歷史是 {oddsReal}%（服務人數 ÷ 需要照顧的人數）。"
       }
     },
     "draw": {
@@ -51,6 +59,14 @@
         "sublease": {
           "en": "{name} is matched with a sublease home in {homeDistrict} in both versions and moves in next quarter, at {rentShare} % of market rent.",
           "zh-Hant": "兩個版本的{name}都媒合到了，下一季搬進{homeDistrict}的包租代管房子，房租是市價的 {rentShare}%。"
+        },
+        "childcarePlace": {
+          "en": "{name} gets a public childcare place in both versions, at {feePublic} a month.",
+          "zh-Hant": "兩個版本的{name}都抽到公共托育，每月托育費是 {feePublic}。"
+        },
+        "carePlace": {
+          "en": "Long-term care is granted in both versions; {name}'s household pays {copayPlayer} a month ({copayReal} in real history).",
+          "zh-Hant": "兩個版本都申請到長照服務，{name}家每月自付 {copayPlayer}（真實歷史 {copayReal}）。"
         }
       },
       "playerOnly": {
@@ -65,6 +81,14 @@
         "sublease": {
           "en": "In your city {name} is matched with a sublease home in {homeDistrict} and moves in next quarter. In real history {name} is not matched and keeps renting in {district}.",
           "zh-Hant": "在你的城市，{name}媒合到了，下一季搬進{homeDistrict}的包租代管房子。在真實歷史裡沒有媒合到，繼續在{district}租屋。"
+        },
+        "childcarePlace": {
+          "en": "In your city {name} gets a public place ({feePublic} a month). In real history {name} does not, and the child goes to private childcare ({feePrivate} a month).",
+          "zh-Hant": "在你的城市，{name}抽到公共托育（每月 {feePublic}）。在真實歷史裡沒有抽到，送私立托育（每月 {feePrivate}）。"
+        },
+        "carePlace": {
+          "en": "In your city long-term care is granted ({copayPlayer} a month). In real history it is not, and the household arranges care itself (about {privateCost} a month).",
+          "zh-Hant": "在你的城市申請到長照服務（每月自付 {copayPlayer}）。在真實歷史裡沒有，照顧自己安排（每月約 {privateCost}）。"
         }
       },
       "realOnly": {
@@ -79,6 +103,14 @@
         "sublease": {
           "en": "In real history {name} is matched with a sublease home in {homeDistrict}. In your city, with fewer homes matched, {name} is not matched and keeps renting in {district}.",
           "zh-Hant": "在真實歷史裡，{name}媒合到了{homeDistrict}的包租代管房子。在你的城市媒合的戶數比較少，{name}沒有媒合到，繼續在{district}租屋。"
+        },
+        "childcarePlace": {
+          "en": "In real history {name} gets a public place. In your city, with fewer places, {name} does not, and the child goes to private childcare.",
+          "zh-Hant": "在真實歷史裡，{name}抽到公共托育。在你的城市名額比較少，{name}沒有抽到，送私立托育。"
+        },
+        "carePlace": {
+          "en": "In real history long-term care is granted. In your city, with fewer users, it is not, and the household arranges care itself.",
+          "zh-Hant": "在真實歷史裡申請到長照服務。在你的城市服務人數比較少，沒有申請到，照顧自己安排。"
         }
       },
       "neither": {
@@ -93,6 +125,14 @@
         "sublease": {
           "en": "{name} is not matched with a sublease home in either version.",
           "zh-Hant": "兩個版本的{name}都沒有媒合到包租代管的房子。"
+        },
+        "childcarePlace": {
+          "en": "{name} gets no public place in either version; the child goes to private childcare.",
+          "zh-Hant": "兩個版本的{name}都沒有抽到公共托育，送私立托育。"
+        },
+        "carePlace": {
+          "en": "Long-term care is not granted in either version; the household arranges care itself.",
+          "zh-Hant": "兩個版本都沒有申請到長照服務，照顧自己安排。"
         }
       },
       "ineligible": {
@@ -105,6 +145,14 @@
           "zh-Hant": "{name}家今年不符合資格：{rule}"
         },
         "sublease": {
+          "en": "{name}'s household is not eligible this year: {rule}",
+          "zh-Hant": "{name}家今年不符合資格：{rule}"
+        },
+        "childcarePlace": {
+          "en": "{name}'s household is not eligible this year: {rule}",
+          "zh-Hant": "{name}家今年不符合資格：{rule}"
+        },
+        "carePlace": {
           "en": "{name}'s household is not eligible this year: {rule}",
           "zh-Hant": "{name}家今年不符合資格：{rule}"
         }
@@ -127,14 +175,14 @@
     {
       "id": "leftMore",
       "when": "leftPlayer > leftReal",
-      "en": "After rent and the pass, {name} has {leftDiff} more a month than in real history.",
-      "zh-Hant": "扣掉房租和月票，{name}每個月剩下的錢比真實歷史多 {leftDiff}。"
+      "en": "After rent, transport, childcare and care, {name} has {leftDiff} more a month than in real history.",
+      "zh-Hant": "扣掉房租、交通、托育和長照，{name}每個月剩下的錢比真實歷史多 {leftDiff}。"
     },
     {
       "id": "leftLess",
       "when": "leftPlayer < leftReal",
-      "en": "After rent and the pass, {name} has {leftDiff} less a month than in real history.",
-      "zh-Hant": "扣掉房租和月票，{name}每個月剩下的錢比真實歷史少 {leftDiff}。"
+      "en": "After rent, transport, childcare and care, {name} has {leftDiff} less a month than in real history.",
+      "zh-Hant": "扣掉房租、交通、托育和長照，{name}每個月剩下的錢比真實歷史少 {leftDiff}。"
     },
     {
       "id": "commuteShorter",
@@ -167,6 +215,18 @@
       "when": "tenure = sublease",
       "en": "{name} lives in a sublease home in {district}, at {rentShare} % of market rent.",
       "zh-Hant": "{name}住在{district}的包租代管房子，房租是市價的 {rentShare}%。"
+    },
+    {
+      "id": "childcarePlace",
+      "when": "childcarePlace",
+      "en": "{name}'s child has a public childcare place, at {fee} a month.",
+      "zh-Hant": "{name}的孩子在公共托育，每月托育費是 {fee}。"
+    },
+    {
+      "id": "carePlace",
+      "when": "carePlace",
+      "en": "{name}'s parent uses long-term care services; the household pays {copay} a month.",
+      "zh-Hant": "{name}家的長輩使用長照服務，每月自付 {copay}。"
     },
     {
       "id": "subsidy",

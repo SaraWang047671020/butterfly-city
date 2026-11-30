@@ -16,7 +16,7 @@ import {
   type Eligibility,
   type Track,
 } from './applications.ts';
-import { lifeStateAt, type Benefit, type Character, type LifeEntry, type LifeState } from './life-state.ts';
+import { hasCareNeed, hasYoungChild, isCareBenefit, lifeStateAt, type Benefit, type Character, type LifeEntry, type LifeState } from './life-state.ts';
 
 export const TRACKS: readonly Track[] = ['player', 'real'];
 
@@ -30,6 +30,34 @@ export interface SupplyView {
   subleaseDistrict(city: City, quarter: QuarterKey, track: Track): string;
   /** The district of `city` where a new social housing tenant moves on `track` (most completions in `quarter`). */
   socialDistrict(city: City, quarter: QuarterKey, track: Track): string;
+  /** more-policies: children under 2 (childcarePlace) or residents who need care (carePlace) of the city; 0 when unknown. */
+  demand(benefit: Benefit, city: City, quarter: QuarterKey): number;
+}
+
+/**
+ * The odds and supply of an Application on both tracks. Housing benefits: the real odds of the Application_Supply_File
+ * scaled by the supply (trackOdds). Care benefits (more-policies): places ÷ demand on each track, at most 1.
+ */
+export function applicationOdds(
+  supplyFile: ApplicationSupply,
+  view: SupplyView,
+  benefit: Benefit,
+  city: City,
+  quarter: QuarterKey,
+): { readonly odds: Readonly<Record<Track, number>>; readonly supply: Readonly<Record<Track, number>>; readonly realOdds: number } {
+  const supply = { player: view.supply(benefit, city, quarter, 'player'), real: view.supply(benefit, city, quarter, 'real') };
+  if (isCareBenefit(benefit)) {
+    const demand = view.demand(benefit, city, quarter);
+    const share = (x: number): number => (demand > 0 && x > 0 ? Math.min(1, x / demand) : 0);
+    return { supply, odds: { player: share(supply.player), real: share(supply.real) }, realOdds: share(supply.real) };
+  }
+  const real = realOdds(supplyFile, benefit, city, Number(quarter.slice(0, 4)));
+  const mean = view.meanSupplyReal(benefit, city);
+  return {
+    supply,
+    odds: { player: trackOdds(real, supply.player, supply.real, mean), real: trackOdds(real, supply.real, supply.real, mean) },
+    realOdds: real,
+  };
 }
 
 export interface TrackContext {
@@ -78,24 +106,21 @@ export function resolveTracks(character: Character, timeline: readonly LifeEntry
     if (city === null) continue;
     const me = states.player;
     const elig = eligibility(ctx.supply, d.benefit, { city, incomeMonth: ctx.incomeMonth(me, q), persons: me.members.length, state: me }, q);
-    const year = Number(q.slice(0, 4));
-    const real = realOdds(ctx.supply, d.benefit, city, year);
-    const supply = {
-      player: ctx.view.supply(d.benefit, city, q, 'player'),
-      real: ctx.view.supply(d.benefit, city, q, 'real'),
-    };
-    const mean = ctx.view.meanSupplyReal(d.benefit, city);
-    const odds = {
-      player: trackOdds(real, supply.player, supply.real, mean),
-      real: trackOdds(real, supply.real, supply.real, mean),
-    };
+    const { odds, supply } = applicationOdds(ctx.supply, ctx.view, d.benefit, city, q);
     const draw = sharedDraw(ctx.seed, d.benefit, q);
     const success = { player: false, real: false };
     const home: Record<Track, string | null> = { player: null, real: null };
     for (const t of TRACKS) {
       const s = states[t];
       // A track that already has the benefit, or a household that is not eligible, gains nothing.
-      const open = d.benefit === 'socialHousing' ? s.tenure !== 'social' : s.tenure === 'renting';
+      const open =
+        d.benefit === 'socialHousing'
+          ? s.tenure !== 'social'
+          : d.benefit === 'childcarePlace'
+            ? hasYoungChild(s, q) && s.childcarePlace !== true
+            : d.benefit === 'carePlace'
+              ? hasCareNeed(s) && s.carePlace !== true
+              : s.tenure === 'renting';
       success[t] = elig.ok && open && succeeds(draw, odds[t]);
       if (!success[t]) continue;
       const from = nextQuarter(q);
@@ -105,6 +130,9 @@ export function resolveTracks(character: Character, timeline: readonly LifeEntry
       } else if (d.benefit === 'sublease') {
         home[t] = ctx.view.subleaseDistrict(city, q, t);
         timelines[t].push({ quarter: from, decision: { kind: 'enterSublease', home: home[t]! } });
+      } else if (d.benefit === 'childcarePlace' || d.benefit === 'carePlace') {
+        // more-policies: the place starts in the quarter after the result, as the housing benefits do.
+        timelines[t].push({ quarter: from, decision: { kind: d.benefit } });
       } else {
         timelines[t].push({ quarter: from, decision: { kind: 'subsidy', until: subsidyUntil(from) } });
       }

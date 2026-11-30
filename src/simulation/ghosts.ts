@@ -23,10 +23,13 @@ export interface GhostInput {
   readonly displaced: number;
   /** Rent-group contributions collected from the registry tools (empty for the Derived_Baseline). */
   readonly groups: readonly GhostGroupContribution[];
+  /** Persons of the cost-of-living group L (more-policies; `living-ghosts.ts`); 0 when not given. */
+  readonly living?: number;
 }
 
 export interface GhostValues {
   readonly rent: number; // R
+  readonly living: number; // L
   readonly commute: number; // C
   readonly overlap: number; // O
   readonly displaced: number; // D
@@ -37,6 +40,8 @@ export interface GhostDraftInput extends GhostInput {
   /** Derived_Baseline population P0 and mean commute time T0. */
   readonly baselinePopulation: number;
   readonly baselineCommuteTime: number;
+  /** Persons of group L at the Derived_Baseline. */
+  readonly baselineLiving?: number;
 }
 
 export interface GhostResult {
@@ -76,10 +81,12 @@ function ghostValues(
   const sC = clamp(bC + sensCommute * (input.commuteTime - T0), 0, 1);
   const sO = clamp(bO + (sR - bR) * bC + (sC - bC) * bR, 0, Math.min(sR, sC));
   const C = P * sC;
-  const O = P * sO;
-  const exact = (R + C - O + D) / size;
+  // more-policies: group L (not in R) and its overlap with C, independent as the R-C overlap is (L x sC).
+  const L = clamp(input.living ?? 0, 0, Math.max(0, P - R));
+  const O = P * sO + L * sC;
+  const exact = (R + L + C - O + D) / size;
   const count = P === 0 ? 0 : Math.floor(exact + GHOST_FLOOR_TOLERANCE * Math.max(1, Math.abs(exact)));
-  return { rent: R, commute: C, overlap: O, displaced: D, count };
+  return { rent: R, living: L, commute: C, overlap: O, displaced: D, count };
 }
 
 /** Ghost values of one district, relative to the Derived_Baseline population P0 and commute time T0. */
@@ -100,10 +107,11 @@ export function derivedGhostCount(
   params: ParameterTable,
   baselinePopulation: number,
   baselineCommuteTime: number,
+  baselineLiving = 0,
 ): number {
   return computeGhostValues(
     params,
-    { population: baselinePopulation, commuteTime: baselineCommuteTime, displaced: 0, groups: [] },
+    { population: baselinePopulation, commuteTime: baselineCommuteTime, displaced: 0, groups: [], living: baselineLiving },
     baselinePopulation,
     baselineCommuteTime,
   ).count;
@@ -132,6 +140,7 @@ const GHOST_OVERLAP_LINKS: CauseLinks = mergeLinks([], [
   'ghost.shareRent',
   'ghost.size',
 ]);
+const LIVING_LINKS: CauseLinks = mergeLinks([], ['ghost.livingCostThreshold', 'ghost.incomeSpread', 'ghost.rentThreshold', 'care.needShare', 'ghost.size']);
 const GHOST_DISPLACED_LINKS: CauseLinks = mergeLinks([], ['ghost.size']);
 
 /** Builds the Ghost count and its CauseDraft: Baseline, then the seven group Causes in order (Requirement 10.6). */
@@ -142,7 +151,7 @@ export function ghostDraft(params: ParameterTable, input: GhostDraftInput): Ghos
 
   const base = computeGhostValues(
     params,
-    { population: P0, commuteTime: T0, displaced: 0, groups: [] },
+    { population: P0, commuteTime: T0, displaced: 0, groups: [], living: input.baselineLiving ?? 0 },
     P0,
     T0,
   );
@@ -177,6 +186,11 @@ export function ghostDraft(params: ParameterTable, input: GhostDraftInput): Ghos
       ),
     });
   }
+  groups.push({
+    groupId: 'ghost-living',
+    value: (sim.living - base.living) / size,
+    links: LIVING_LINKS,
+  });
   groups.push({
     groupId: 'ghost-commute',
     value: (sim.commute - base.commute) / size,

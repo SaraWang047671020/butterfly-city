@@ -220,6 +220,9 @@ function buildEntries(): Record<string, ParameterEntry> {
     assumption: 'Fixture assumption: 2 percent of a group crosses the threshold per point.',
   });
   p['ghost.sensitivityCommute'] = scalar(0.001, { unit: 'share per minute' });
+  // more-policies: the cost-of-living line and the income spread of group L.
+  p['ghost.livingCostThreshold'] = scalar(45, { unit: 'percent of income' });
+  p['ghost.incomeSpread'] = scalar(0.6, { unit: 'log-normal scale' });
 
   // Limits
   for (const { tool, field, upper } of LIMIT_FIELDS) {

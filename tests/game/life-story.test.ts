@@ -174,6 +174,7 @@ function view(real: (i: number) => number, factor: number): SupplyView {
     meanSupplyReal: () => 300,
     socialDistrict: (_c, _q, t) => (t === 'player' ? '63000060' : '63000050'),
     subleaseDistrict: () => '63000040',
+    demand: () => 0,
   };
 }
 
@@ -227,7 +228,7 @@ describe('the two tracks', () => {
     // Real supply 0 in every quarter: the real track never succeeds; huge player supply: the player track always does.
     const r = resolveTracks(character, toTimeline([{ i: 18, benefit: 'socialHousing' }]), ctxOf(view(() => 0, 1), 1));
     expect(r.outcomes[0]!.success).toEqual({ player: false, real: false });
-    const v: SupplyView = { supply: (_b, _c, _q, t) => (t === 'player' ? 1e6 : 0), meanSupplyReal: () => 300, socialDistrict: () => '63000060', subleaseDistrict: () => '63000040' };
+    const v: SupplyView = { supply: (_b, _c, _q, t) => (t === 'player' ? 1e6 : 0), meanSupplyReal: () => 300, socialDistrict: () => '63000060', subleaseDistrict: () => '63000040', demand: () => 0 };
     const r2 = resolveTracks(character, toTimeline([{ i: 18, benefit: 'socialHousing' }]), ctxOf(v, 1));
     expect(r2.outcomes[0]!.success).toEqual({ player: true, real: false });
     expect(trackState(character, r2, 'player', quarterAt(18)).tenure).toBe('renting');
@@ -307,6 +308,7 @@ describe('sublease Application (housing-tools Requirement 4.4)', () => {
       meanSupplyReal: () => 300,
       socialDistrict: () => '63000060',
       subleaseDistrict: () => '63000040',
+    demand: () => 0,
     };
     const r = resolveTracks(character, toTimeline([{ i: 12, benefit: 'sublease' }]), ctxOf(v, 1));
     expect(r.outcomes[0]!.success).toEqual({ player: true, real: false });

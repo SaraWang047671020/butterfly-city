@@ -4,6 +4,7 @@ import type { QuarterKey } from '../../../src/types/data-files.ts';
 import { derivedMeanCommuteTime } from '../../../src/simulation/derived.ts';
 import { runRange } from '../../../src/simulation/engine.ts';
 import { computeGhostValues, derivedGhostCount } from '../../../src/simulation/ghosts.ts';
+import { derivedLivingGhosts } from '../../../src/simulation/living-ghosts.ts';
 import { scenarioTable } from '../../../src/simulation/params.ts';
 import { arbEngineInputs, type PlayerMode } from '../arbitraries.ts';
 
@@ -36,7 +37,8 @@ describe('Property 28: Ghost count follows the Scenario threshold', () => {
                 bad += 1;
                 continue;
               }
-              if (value !== derivedGhostCount(table, p0, t0.value)) bad += 1;
+              const living = derivedLivingGhosts({ params: table, baseline: inp.baseline, realTrack: inp.realTrack, commute: inp.commute }, code, quarter as QuarterKey);
+              if (value !== derivedGhostCount(table, p0, t0.value, living)) bad += 1;
               const causes = state.causes[GHOST]?.[code]?.causes ?? [];
               if (causes.length === 0 || causes[0]?.id !== 'baseline' || causes[0].contribution !== value) bad += 1;
               for (const c of causes.slice(1)) if (c.contribution !== 0) bad += 1;

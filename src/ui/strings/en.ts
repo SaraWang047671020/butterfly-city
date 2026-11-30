@@ -87,7 +87,8 @@ export const EN = {
     listHeading: 'Districts',
     cityHeading: '{city}',
     differenceLabel: 'Difference from comparison',
-    ghostSize: '1 ghost = {size} residents',
+    // more-policies section 7 (ghost.legend), approved 2026-11-25.
+    ghostSize: 'Ghosts: residents above the rent, commute or cost-of-living line, about {size} per ghost; nobody is counted twice.',
     priceNotChanged: 'House prices are not changed by policies in this version.',
     dataPeriod: 'Data period {period}',
     rows: {
@@ -521,9 +522,9 @@ export const EN = {
     down: '{indicator} in {district} is now {value} {unit}, {diff} {diffUnit} below real history.',
     same: '{indicator} in {district} is back to real history: {value} {unit}.',
     sinceLast: 'Change since last quarter: {change} {diffUnit}',
-    peopleMore: 'In {district}, about {n} more people than in real history are above a rent or commute line.',
-    peopleFewer: 'In {district}, about {n} fewer people than in real history are above a rent or commute line.',
-    peopleSame: 'In {district}, the number of people above a rent or commute line is back to real history.',
+    peopleMore: 'In {district}, about {n} more people than in real history are above a rent, commute or cost-of-living line.',
+    peopleFewer: 'In {district}, about {n} fewer people than in real history are above a rent, commute or cost-of-living line.',
+    peopleSame: 'In {district}, the number of people above a rent, commute or cost-of-living line is back to real history.',
     peopleSinceLast: 'Change since last quarter: {change} people',
     none: 'No district changed noticeably from real history this quarter.',
     goThere: 'Go there',
@@ -713,7 +714,7 @@ export const EN = {
     socialHousingLabel: '{units} social homes (yours)',
     constructionLabel: 'Building {units} social homes · ready {quarter}',
     figuresNote:
-      'Ghosts and butterflies show the change from real history: each ghost above a district is about 10 more people above a rent or commute line, each butterfly about 10 fewer.',
+      'Ghosts and butterflies show the change from real history: each ghost above a district is about 10 more people above a rent, commute or cost-of-living line, each butterfly about 10 fewer.',
     metro: {
       prompt: '{station} station. Press E or',
       button: 'Take the metro',
@@ -752,6 +753,15 @@ export const EN = {
     supplyRentSubsidy: '{track}: {supply} households · chance {odds} %',
     // housing-tools task 4.2, approved 2026-11-25 (also matched, notMatched, oddsRuleSublease, twoMe sublease).
     supplySublease: '{track}: {supply} homes matched · chance {odds} %',
+    // more-policies task 7 (drawn from the approved result texts; listed for the user's approval).
+    supplyChildcarePlace: '{track}: {supply} public childcare places · chance {odds} %',
+    supplyCarePlace: '{track}: {supply} long-term care users · chance {odds} %',
+    gotPlace: 'place',
+    noPlace: 'no place',
+    granted: 'granted',
+    notGranted: 'not granted',
+    oddsRuleChildcarePlace: 'Chance = public childcare places in {city} ÷ children under 2; about {real} % in real history in {year}.',
+    oddsRuleCarePlace: 'Chance = long-term care users in {city} ÷ residents who need care; about {real} % in real history in {year}.',
     oddsShort: '{track} {odds} %',
     allocated: 'allocated',
     notAllocated: 'not allocated',
@@ -787,7 +797,12 @@ export const EN = {
       rent: 'Rent',
       burden: 'Rent burden',
       commute: 'Commute',
-      pass: 'Monthly pass',
+      // more-policies task 7: the pass row becomes transport (approved), with the childcare and care rows.
+      pass: 'Transport',
+      transportPass: 'pass {value}',
+      transportSingle: 'single fares {value}',
+      childcare: 'Childcare',
+      care: 'Care',
       left: 'Money left',
       difference: 'Difference',
       renting: '{district}, renting',
@@ -806,9 +821,12 @@ export const EN = {
       minutes: '{value} min',
       why: 'Why?',
       whyRent: 'Rent paid = market rent of the home − rent subsidy; in social housing, {share} % of the market rent. Your city: {marketPlayer} − {subsidyPlayer}. Real history: {marketReal} − {subsidyReal}. The market rent follows the district rent per m² of each version, which your policies change (City report, Map colours).',
-      whyLeft: 'Money left = income − rent − monthly pass. Your city: {incomePlayer} − {rentPlayer} − {passPlayer}. Real history: {incomeReal} − {rentReal} − {passReal}.',
+      whyLeft: 'Money left = income − rent − transport − childcare − care. Your city: {incomePlayer} − {rentPlayer} − {passPlayer} − {childcarePlayer} − {carePlayer}. Real history: {incomeReal} − {rentReal} − {passReal} − {childcareReal} − {careReal}.',
+      // more-policies task 7, approved 2026-11-30.
+      whyChildcare: 'Childcare = private {private} or public {public} fee, minus the allowance {allowance}. Your city: {player}. Real history: {real}.',
+      whyCare: 'With a service, the household pays {copay} % of {value} (less the city’s top-up); without one, about {privateCost} to arrange care itself.',
       whyCommute: 'The commute is the trip from home to work in the commute data; it differs only when the two versions live in different districts.',
-      singleFares: 'Single fares and scooter costs are not modelled.',
+      singleFares: 'Without a pass, transport is {rides} single rides a month at the MRT and bus fares of each version; scooter costs are not modelled.',
     },
     myStory: {
       open: 'My story',

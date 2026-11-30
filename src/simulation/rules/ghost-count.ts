@@ -13,6 +13,7 @@ import type {
 } from '../../types/simulation.ts';
 import { derivedMeanCommuteTime } from '../derived.ts';
 import { ghostDraft } from '../ghosts.ts';
+import { INCOME_SPREAD_ID, LIVING_LINE_ID, livingGhosts } from '../living-ghosts.ts';
 
 const INDICATOR_ID = 'ghostCount';
 
@@ -25,8 +26,11 @@ function specs(): readonly ParameterSpec[] {
     { id: 'ghost.sensitivityRent', role: 'effect', check: { kind: 'share' } },
     { id: 'ghost.sensitivityCommute', role: 'effect', check: { kind: 'non-negative' } },
     { id: 'ghost.commuteThreshold', role: 'reference', check: { kind: 'positive' } },
-    // Cited definition only; never used in a formula.
+    // Cited definition; more-policies: also the rent line that group L excludes (living-ghosts.ts).
     { id: 'ghost.rentThreshold', role: 'reference', check: { kind: 'positive' } },
+    // more-policies: the cost-of-living line and the income spread of group L (also used in its formula).
+    { id: LIVING_LINE_ID, role: 'reference', check: { kind: 'positive' } },
+    { id: INCOME_SPREAD_ID, role: 'derivation', check: { kind: 'positive' } },
   ];
 }
 
@@ -52,12 +56,15 @@ function build(d: DistrictCode, work: QuarterWork): { readonly count: number; re
   const population = work.values.population?.[d] ?? baselineP;
   const commuteTime = work.values.meanCommuteTime?.[d] ?? baselineT;
   const displaced = work.migration?.displaced[d] ?? 0;
+  const living = livingGhosts(d, work);
 
   return ghostDraft(params, {
     population,
     commuteTime,
     displaced,
     groups,
+    living: living.sim,
+    baselineLiving: living.base,
     baselinePopulation: baselineP,
     baselineCommuteTime: baselineT,
   });

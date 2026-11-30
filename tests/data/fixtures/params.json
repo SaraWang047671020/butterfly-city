@@ -895,6 +895,45 @@
         "method": "Survey report threshold, fixture value."
       }
     },
+    "ghost.incomeSpread": {
+      "kind": "scalar",
+      "value": 1.092633,
+      "unit": "log-normal scale of household income",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "secondary",
+      "estimated": {
+        "method": "Fixture estimate."
+      }
+    },
+    "ghost.livingCostThreshold": {
+      "kind": "scalar",
+      "value": 45,
+      "unit": "percent of household income",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 40,
+        "high": 50,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
     "ghost.rentThreshold": {
       "kind": "scalar",
       "value": 50,

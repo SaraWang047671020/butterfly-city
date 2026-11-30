@@ -4,7 +4,7 @@
     "en": "approved",
     "zh-Hant": "approved"
   },
-  "notes": "life-story spec, Life_Event_File. Drafted by Claude Code on 2026-11-24; approved by the user on 2026-11-24 (「草稿核准」) in both languages (life-story Requirement 1.2). Triggers are code (src/game/life/events.ts); this file holds the texts, priorities, cooldowns and options. Placeholders are filled by the Template_Filler. Every option list starts with the option that keeps things as they are (Escape chooses it, Requirement 2.5). housing-tools task 4.2: subleaseOffer, subleaseEnd and the rent-pressure option sublease, approved by the user on 2026-11-25 (「草稿核准，30% 可以」).",
+  "notes": "life-story spec, Life_Event_File. Drafted by Claude Code on 2026-11-24; approved by the user on 2026-11-24 (「草稿核准」) in both languages (life-story Requirement 1.2). Triggers are code (src/game/life/events.ts); this file holds the texts, priorities, cooldowns and options. Placeholders are filled by the Template_Filler. Every option list starts with the option that keeps things as they are (Escape chooses it, Requirement 2.5). housing-tools task 4.2: subleaseOffer, subleaseEnd and the rent-pressure option sublease, approved by the user on 2026-11-25 (「草稿核准，30% 可以」). more-policies task 7: the childcare and care texts, approved by the user on 2026-11-30 (「草稿核准，只抽一次」).",
   "keepLabel": {
     "en": "Escape chooses “{option}”.",
     "zh-Hant": "按 Escape＝選「{option}」"
@@ -640,6 +640,21 @@
             "en": "The household grows by one; the home size and rent follow the household size.",
             "zh-Hant": "家裡多一個人，房子大小和房租跟著家庭人數改變。"
           }
+        },
+        {
+          "id": "joinsApply",
+          "effect": {
+            "kind": "parentJoins",
+            "apply": "carePlace"
+          },
+          "title": {
+            "en": "The parent moves in, and the household applies for long-term care",
+            "zh-Hant": "長輩搬來一起住，申請長照服務"
+          },
+          "text": {
+            "en": "The household grows by one. Both versions of {name} apply for home or day care and draw the same number; the result comes with the brief. Without a service, the household pays for care itself.",
+            "zh-Hant": "家裡多一個人。兩個{name}都會申請居家或日照服務，抽到同一個號碼，結果在季報公布。沒申請到的話，照顧要自己花錢安排。"
+          }
         }
       ]
     },
@@ -813,6 +828,21 @@
           "text": {
             "en": "The household grows by one; the home size and rent follow the household size.",
             "zh-Hant": "家裡多一個人，房子大小和房租跟著家庭人數改變。"
+          }
+        },
+        {
+          "id": "joinsApply",
+          "effect": {
+            "kind": "childJoins",
+            "apply": "childcarePlace"
+          },
+          "title": {
+            "en": "A child joins, and the household applies for public childcare",
+            "zh-Hant": "家裡多一個孩子，申請公共托育"
+          },
+          "text": {
+            "en": "The household grows by one. Both versions of {name} apply for public childcare and draw the same number; the result comes with the brief. Without a place, the child goes to private childcare.",
+            "zh-Hant": "家裡多一個人。兩個{name}都會申請公共托育，抽到同一個號碼，結果在季報公布。沒抽到的話，送私立托育。"
           }
         }
       ]

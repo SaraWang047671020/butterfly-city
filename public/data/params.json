@@ -621,6 +621,29 @@
       },
       "estimated": { "method": "The low end is the survey figure as reported by TVBS. The value and the high end of 60 minutes are a project rule, without a cited study. A MOTC daily transport survey, reported by TVBS in 2017, gives about 57 minutes for trips from New Taipei City to Taipei City." }
     },
+    "ghost.incomeSpread": {
+      "kind": "scalar",
+      "value": 1.092633,
+      "unit": "log-normal scale of household income",
+      "status": "secondary",
+      "source": { "citation": "Ministry of Finance (Fiscal Information Agency), comprehensive income tax statistics by village, income year 2023 (112_165-9.csv); Open Government Data License 1.0", "url": "https://data.gov.tw/dataset/103066" },
+      "estimated": { "method": "ghost.incomeSpread = sum over the 41 districts of population x sigma_d, divided by the total population; sigma_d = (ln Q3 - ln Q1) / (2 x 0.6745) from the FIA quartiles of income year 2023, as for ghost.shareRent. Used for the cost-of-living group of the ghost count (more-policies): one spread for every district, so the group needs no per-district parameter; the district spreads lie around it. Reference year 2023, the last year with observed FIA data (2024 and 2025 are extrapolated). Household income of each district is assumed log-normal. Its median is the mean of the district householdIncome indicator over the four quarters of 2023, which is the income the engine uses. Its scale is (ln Q3 - ln Q1) / (2 x 0.6745) from the first and third quartile of the district total row of the FIA file for income year 2023, so the spread is that of FIA income: FIA income is per tax unit, not per household, and excludes transfer income (for example pensions, allowances and subsidies), so it can be more or less dispersed than household disposable income. The log-normal form is a two-parameter approximation: it has no heavy upper tail or mass at low incomes, and the tail at a burden near the threshold depends on that form. Renters are assumed to have the same income distribution as all households of the district, although renter households usually have lower income, which would raise the share. The rent of the reference dwelling is the district mean 2023 rent indicator multiplied by housing.dwellingSize. Burden is monthly rent divided by monthly income (annual income / 12), in percent; a household has a rent burden above the threshold when its income is below 1200 x rent / threshold. The renter rate is the 2020 census value of the city (a single-year value) applied to the 2023Q4 population of each district." }
+    },
+    "ghost.livingCostThreshold": {
+      "kind": "scalar",
+      "value": 45,
+      "unit": "percent of household income",
+      "status": "gap",
+      "assumption": "A household whose rent, childcare, elder care and transport take more than 45 % of income is above the cost-of-living line.",
+      "source": { "citation": "No official line found; the rent line of 30 % plus the upper end of the central childcare aim (10 % to 15 % of disposable income per child)", "url": "https://mohw.gov.tw/cp-4343-58068-1.html" },
+      "range": {
+        "low": 40,
+        "high": 50,
+        "lowSource": { "citation": "project assumption", "url": "https://mohw.gov.tw/cp-4343-58068-1.html" },
+        "highSource": { "citation": "project assumption", "url": "https://mohw.gov.tw/cp-4343-58068-1.html" }
+      },
+      "estimated": { "method": "30 + 15 = 45. Data that would replace it: an official affordability measure for the cost of living in Taiwan." }
+    },
     "ghost.rentThreshold": {
       "kind": "scalar",
       "value": 50,

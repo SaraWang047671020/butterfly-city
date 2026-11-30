@@ -2,7 +2,7 @@
 // who the player is at the start of 2015; Life_Decisions change the household, home, tenure and jobs from the
 // quarter they take effect. Pronouns, look and `sameSexInLaw` are display or legal facts and change no number.
 import type { QuarterKey } from '../../types/data-files.ts';
-import { quarterIndex } from '../../simulation/quarter.ts';
+import { quarterAt, quarterIndex } from '../../simulation/quarter.ts';
 
 export type PronounId = 'she' | 'he' | 'they';
 
@@ -41,7 +41,23 @@ export interface LifeState {
   readonly pass?: boolean;
   /** life-story: the quarter the Character left Taipei and New Taipei (the story ends). */
   readonly leftIn?: QuarterKey;
+  /** more-policies: the last quarter the youngest child is under 2 (set when a child joins). */
+  readonly youngChildUntil?: QuarterKey;
+  /** more-policies: the young child has a public childcare place. */
+  readonly childcarePlace?: boolean;
+  /** more-policies: the parent living with the household uses long-term care services. */
+  readonly carePlace?: boolean;
 }
+
+/** Quarters a child is under 2 (more-policies: the childcare line and place last this long). */
+export const YOUNG_CHILD_QUARTERS = 8;
+
+/** Whether the household has a child under 2 in `quarter`. */
+export const hasYoungChild = (s: LifeState, quarter: QuarterKey): boolean =>
+  s.youngChildUntil !== undefined && quarterIndex(quarter) <= quarterIndex(s.youngChildUntil);
+
+/** Whether a parent who needs care lives with the household (more-policies: the parentCare event). */
+export const hasCareNeed = (s: LifeState): boolean => s.members.some((m) => m.kind === 'parent');
 
 /** The decisions of the "My life" dialog (play-loop Requirement 3A.2). */
 export type MyLifeDecision =
@@ -54,12 +70,19 @@ export type MyLifeDecision =
   | { readonly kind: 'parentJoins'; readonly look: Look; readonly pronouns: PronounId }
   | { readonly kind: 'parentLeaves' };
 
-export type Benefit = 'socialHousing' | 'rentSubsidy' | 'sublease';
+/** Housing benefits, with odds from the Application_Supply_File. */
+export type HousingBenefit = 'socialHousing' | 'rentSubsidy' | 'sublease';
+/** more-policies: a public childcare place and long-term care services, with odds from places ÷ demand. */
+export type CareBenefit = 'childcarePlace' | 'carePlace';
+export type Benefit = HousingBenefit | CareBenefit;
 
-export const BENEFITS: readonly Benefit[] = ['socialHousing', 'rentSubsidy', 'sublease'];
+export const BENEFITS: readonly Benefit[] = ['socialHousing', 'rentSubsidy', 'sublease', 'childcarePlace', 'carePlace'];
 
-/** The Benefit named by a Life_Event option (`effect.benefit`); social housing when it names none. */
-export const benefitOf = (x: unknown): Benefit => (x === 'rentSubsidy' || x === 'sublease' ? x : 'socialHousing');
+export const isCareBenefit = (b: Benefit): b is CareBenefit => b === 'childcarePlace' || b === 'carePlace';
+
+/** The Benefit named by a Life_Event option (`effect.benefit` or `effect.apply`); social housing when it names none. */
+export const benefitOf = (x: unknown): Benefit =>
+  x === 'rentSubsidy' || x === 'sublease' || x === 'childcarePlace' || x === 'carePlace' ? x : 'socialHousing';
 
 /**
  * Decisions of the life-story spec. `apply`, `buyPass` and `leave` come from Life_Events and apply to both tracks;
@@ -72,7 +95,9 @@ export type StoryDecision =
   | { readonly kind: 'leave' }
   | { readonly kind: 'enterSocial'; readonly home: string }
   | { readonly kind: 'enterSublease'; readonly home: string }
-  | { readonly kind: 'subsidy'; readonly until: QuarterKey };
+  | { readonly kind: 'subsidy'; readonly until: QuarterKey }
+  | { readonly kind: 'childcarePlace' }
+  | { readonly kind: 'carePlace' };
 
 export type LifeDecision = MyLifeDecision | StoryDecision;
 
@@ -117,13 +142,23 @@ export function applyDecision(s: LifeState, d: LifeDecision, quarter?: QuarterKe
     case 'marry':
       if (!s.members.some((m) => m.kind === 'partner')) return s;
       return quarter === undefined ? { ...s, married: true } : { ...s, married: true, marriedIn: quarter };
-    case 'childJoins':
-      return { ...s, members: [...s.members, { kind: 'child', occupation: null, workCode: null, pronouns: d.pronouns, look: d.look }] };
+    case 'childJoins': {
+      // more-policies: a new child is under 2 for YOUNG_CHILD_QUARTERS quarters and needs its own childcare place.
+      const { childcarePlace: _place, ...rest } = s;
+      const until = quarter === undefined ? {} : { youngChildUntil: quarterAt(quarterIndex(quarter) + YOUNG_CHILD_QUARTERS - 1) };
+      return { ...rest, ...until, members: [...s.members, { kind: 'child', occupation: null, workCode: null, pronouns: d.pronouns, look: d.look }] };
+    }
     case 'parentJoins':
       if (s.members.some((m) => m.kind === 'parent')) return s;
       return { ...s, members: [...s.members, { kind: 'parent', occupation: null, workCode: null, pronouns: d.pronouns, look: d.look }] };
-    case 'parentLeaves':
-      return { ...s, members: s.members.filter((m) => m.kind !== 'parent') };
+    case 'parentLeaves': {
+      const { carePlace: _care, ...rest } = s;
+      return { ...rest, members: s.members.filter((m) => m.kind !== 'parent') };
+    }
+    case 'childcarePlace':
+      return quarter === undefined || hasYoungChild(s, quarter) ? { ...s, childcarePlace: true } : s;
+    case 'carePlace':
+      return hasCareNeed(s) ? { ...s, carePlace: true } : s;
     case 'apply':
       return s;
     case 'buyPass':

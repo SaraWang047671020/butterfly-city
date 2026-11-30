@@ -27,7 +27,23 @@ function indicator(ctx: RuleContext, id: string, code: DistrictCode, idx: number
 }
 
 /** Facts of every district of a city in quarter index `idx`; null WHEN a district has no facts. */
+// Facts of a city and quarter are read for every district by several rules; one run keeps them per RuleContext.
+const FACTS_CACHE = new WeakMap<RuleContext, Map<string, CareFacts[] | null>>();
+
 export function careFacts(ctx: RuleContext, city: CityName, idx: number): CareFacts[] | null {
+  let byKey = FACTS_CACHE.get(ctx);
+  if (byKey === undefined) {
+    byKey = new Map();
+    FACTS_CACHE.set(ctx, byKey);
+  }
+  const key = `${city}|${idx}`;
+  if (byKey.has(key)) return byKey.get(key) ?? null;
+  const out = computeCareFacts(ctx, city, idx);
+  byKey.set(key, out);
+  return out;
+}
+
+function computeCareFacts(ctx: RuleContext, city: CityName, idx: number): CareFacts[] | null {
   if (idx < 0) return null;
   const need = scalar(ctx.params, CARE_NEED_SHARE_ID);
   const out: CareFacts[] = [];
