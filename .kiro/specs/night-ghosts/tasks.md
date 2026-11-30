@@ -1,6 +1,6 @@
 # Implementation Plan: night-ghosts
 
-Claude Code implements this spec (recorded in `KIRO-LOG.md`). Requirements approved 2026-11-24, design approved 2026-11-24 with the `product.md` amendment (applied). **Revision 2** (outcome Missions, citizen talks): requirements approved 2026-11-30 (「需求核准，照建議」), design approved 2026-11-30 (「設計核准」); this task list revised the same day, awaiting approval. Commit after the full suite (run in parts), the backtest and the browser checks of the task; push only when the user asks.
+Claude Code implements this spec (recorded in `KIRO-LOG.md`). Requirements approved 2026-11-24, design approved 2026-11-24 with the `product.md` amendment (applied). **Revision 2** (outcome Missions, citizen talks): requirements approved 2026-11-30 (「需求核准，照建議」), design approved 2026-11-30 (「設計核准」); this task list revised and approved the same day (「清單核准，開始做任務 3」). Commit after the full suite (run in parts), the backtest and the browser checks of the task; push only when the user asks.
 
 Texts are drafted by Claude Code in both languages and shown to the user before they are used; no screen is built before its Design_Proposal is approved.
 
@@ -16,11 +16,11 @@ Texts are drafted by Claude Code in both languages and shown to the user before 
   - [x] 2.4 `lines.ts` and `scenes.ts`: Ghost_Line pick, Investigation progress, Heritage_Plan
   - [x] 2.5 Boundary test lists the new modules
 
-- [ ] 3. Mission_Table (revision 2; design "Mission_Table")
-  - [ ] 3.1 `data/config/missions.json`: the four Mission types (Outcome, area, Deadline, difficulty words), the Probes and their budget share (1.5 %), the target shares (40 % and 70 %), the shown steps, sources, the "game rule, not a policy target" label
-  - [ ] 3.2 `scripts/build-missions.ts` (run by `npm run story-files`): the Probe runs on the real track with the backtest adapter, `public/data/mission-table.json` with targets and the tools that move each Outcome per area, type and start quarter; a run report (runs, time, areas without a target)
-  - [ ] 3.3 Validator in `src/data/night-loader.ts`; table tests (every target at most 70 % of its measured response; no target where the response rounds to 0; no Deadline after 2025Q4)
-  - [ ] 3.4 Reachability test (Requirement 4.3): per type, an early, a middle and a late start; the Probe with the money moved from social housing starts of the same city and year, budget enforced; the hard target met by the Deadline
+- [x] 3. Mission_Table (revision 2; design "Mission_Table")
+  - [x] 3.1 `data/config/missions.json`: the four Mission types (Outcome, area, Deadline, difficulty words), the Probes and their budget share (1.5 %), the target shares (40 % and 70 %), the shown steps, sources, the "game rule, not a policy target" label
+  - [x] 3.2 `scripts/build-missions.ts` (its own command `npm run missions`, about 2 minutes): the Probe runs on the real track with the backtest adapter, `public/data/mission-table.json` with targets and the tools that move each Outcome per area, type and start quarter; a run report (runs, time, areas without a target)
+  - [x] 3.3 Validator in `src/data/night-loader.ts`; table tests (every target at most 70 % of its measured response; no target where the response rounds to 0; no Deadline after 2025Q4)
+  - [x] 3.4 Reachability test (Requirement 4.3): per type, an early, a middle and a late start; the Probe with the money moved from social housing starts of the same city and year, budget enforced; the hard target met by the Deadline
 
 - [ ] 4. Outcome Missions in the game layer (revision 2)
   - [ ] 4.1 `missions.ts` redone: open Missions (at most 2), the seeded Mission_Offer (3, at least two types, one easy, no open area and type twice), accept or decline, the check after each computed quarter (met at once; not met at the Deadline), the givers by type (never Kind C or a Memorial_Point)

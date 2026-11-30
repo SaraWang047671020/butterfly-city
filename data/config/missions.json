@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "notes": "night-ghosts revision 2 (design approved by the user on 2026-11-30, 「設計核准」): outcome Missions. Game rules, not policy targets: the Deadlines, the probe budget share, the target shares and the shown steps are design choices of the game. Targets are measured with the Engine by scripts/build-missions.ts (npm run missions) into public/data/mission-table.json. Mission texts are added after the user approves them (task 6.1).",
+  "rule": {
+    "en": "Game rule, not a policy target.",
+    "zh-Hant": "遊戲規則，不是政策目標。"
+  },
+  "budgetShare": 0.015,
+  "targetShares": { "easy": 0.4, "hard": 0.7 },
+  "toolShare": 0.1,
+  "types": [
+    { "id": "fewerAbove", "outcome": "ghostPersons", "area": "district", "deadlineQuarters": 6, "step": 10, "unit": "persons", "better": "lower", "sources": ["history:population", "history:rent", "history:householdIncome"] },
+    { "id": "rentBurden", "outcome": "rentBurden", "area": "district", "deadlineQuarters": 8, "step": 0.01, "unit": "percentage points", "better": "lower", "sources": ["history:rent", "history:householdIncome"] },
+    { "id": "livingCost", "outcome": "livingCostBurden", "area": "district", "deadlineQuarters": 4, "step": 0.01, "unit": "percentage points", "better": "lower", "sources": ["history:rent", "history:householdIncome", "history:childrenUnder2", "history:residents65Plus"] },
+    { "id": "metroRiders", "outcome": "mrtEntries", "area": "city", "deadlineQuarters": 4, "step": 0.1, "unit": "percent", "better": "higher", "sources": ["history:mrtEntries"] }
+  ],
+  "probes": [
+    { "tool": "elderCare", "field": "places", "direction": 1 },
+    { "tool": "childcare", "field": "places", "direction": 1 },
+    { "tool": "sublease", "field": "unitsMatched", "direction": 1 },
+    { "tool": "rentSubsidy", "field": "amount", "direction": 1 },
+    { "tool": "commuterPass", "field": "mrtFareChange", "direction": -1 },
+    { "tool": "commuterPass", "field": "busFareChange", "direction": -1 }
+  ]
+}

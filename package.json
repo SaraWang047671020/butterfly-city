@@ -20,6 +20,7 @@
     "events": "node scripts/build-events.ts",
     "stations": "node scripts/build-stations.ts",
     "story-files": "node scripts/build-story-files.ts",
+    "missions": "node scripts/build-missions.ts",
     "names": "node scripts/build-names.ts"
   },
   "devDependencies": {
