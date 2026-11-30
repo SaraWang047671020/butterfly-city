@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 2 (draft, 2026-11-30): Ghost_Lines
+# night-ghosts texts, batch 2 (2026-11-30): Ghost_Lines
 
-Drafted by Claude Code for task 6.2; awaiting the user's approval. Every line is shown with the label 「虛構」 / "invented" (Requirement 5A.2). Placeholders from the game state only: `{district}`, `{city}`, `{deadline}`, `{quarter}`, `{now}`, and `{mission}` = the approved Mission title of batch 1 (for example 「萬華區：房租負擔比真實歷史低 0.06 個百分點」), so one request line serves every Mission type.
+Drafted by Claude Code for task 6.2; approved by the user on 2026-11-30 (「第二批核准」), including the 文萌樓 ghost as an old neighbour and the 同歸所 lines. Every line is shown with the label 「虛構」 / "invented" (Requirement 5A.2). Placeholders from the game state only: `{district}`, `{city}`, `{deadline}`, `{quarter}`, `{now}`, and `{mission}` = the approved Mission title of batch 1 (for example 「萬華區：房租負擔比真實歷史低 0.06 個百分點」), so one request line serves every Mission type.
 
 Rules kept: Kind A legends are told as legends (「聽說」 / "they say"); the six places flagged "avoid implying specific deaths" (5.3.13, 5.3.19, 5.3.20, 5.3.22, 5.3.23, 5.3.24) and the Xinhai Tunnel never say that anyone died there; no real person is named; no line blames or praises the player; Kind C places and Memorial_Points have no lines.
 
