@@ -287,7 +287,7 @@ export const EN = {
       elderCare: {
         benefits: [
           'Households with an older member who needs care: lower care costs.',
-          'Family carers: they may spend less time caring (few studies, shown as a range).',
+          'Family carers: they may spend less time caring (few studies; not computed in the game).',
         ],
         costs: ['City budget: the monthly care payment for each user.', 'Care workforce: more users need more care workers.'],
       },
