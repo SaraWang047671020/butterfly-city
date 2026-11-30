@@ -83,7 +83,7 @@
   .offer .tt { font-weight: 700; font-size: 15px; color: var(--text); }
   .offer .ln { font-size: 13px; color: var(--text2); }
   .offer .meta { font-size: 12px; color: var(--muted); }
-  .face { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: var(--raised); border: 1px solid var(--line-subtle); }
+  .face { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--raised); border: 1px solid var(--line-subtle); }
   .sm { font-size: 12px; color: var(--muted); }
   .say { background: var(--raised); border-radius: 10px; padding: 10px 72px 10px 14px; color: var(--text); position: relative; }
   .say .lb { position: absolute; top: 8px; right: 10px; }
@@ -111,6 +111,16 @@
   .legend .r { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; }
   .legend .s { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; margin-top: 3px; }
 
+  .fig { position: absolute; overflow: visible; }
+  .bob { animation: bob 3.2s ease-in-out infinite; }
+  .bob2 { animation: bob 3.8s ease-in-out -1.1s infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .bob, .bob2 { animation: none; } }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .gcard { background: radial-gradient(circle at 50% 35%, #1c2550, #0b1024 70%); border: 1px solid var(--line-subtle); border-radius: 14px; padding: 12px 14px 14px; }
+  .gcard .stage { height: 170px; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+  .gcard h4 { margin: 8px 0 2px; font-size: 15px; }
+  .gcard p { margin: 0; font-size: 13px; }
   /* narrow */
   .ph-top { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; align-items: center; }
   .ph-chip { flex: 1; padding: 6px 10px; font-size: 12px; position: static; }
@@ -131,6 +141,108 @@
 </head>
 <body>
 <main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="wide-glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+    <radialGradient id="gm-fill" cx="50%" cy="30%" r="75%"><stop offset="0" stop-color="#ffffff" stop-opacity=".97"/><stop offset=".55" stop-color="#dfe6ff" stop-opacity=".85"/><stop offset="1" stop-color="#a9b8f5" stop-opacity=".35"/></radialGradient>
+    <linearGradient id="gm-hem" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#8fa2ee" stop-opacity=".55"/></linearGradient>
+    <radialGradient id="lantern-fill" cx="45%" cy="42%" r="62%"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".3" stop-color="#ff9b4a"/><stop offset=".7" stop-color="#e2432b"/><stop offset="1" stop-color="#a51f1a"/></radialGradient>
+    <radialGradient id="lantern-halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffb347" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="robe-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f7a"/><stop offset=".55" stop-color="#262a58" stop-opacity=".95"/><stop offset="1" stop-color="#1b1e44" stop-opacity="0"/></linearGradient>
+    <linearGradient id="robe-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb347" stop-opacity=".35"/><stop offset=".25" stop-color="#ffb347" stop-opacity="0"/><stop offset=".75" stop-color="#ffb347" stop-opacity="0"/><stop offset="1" stop-color="#ffb347" stop-opacity=".35"/></linearGradient>
+    <linearGradient id="memory-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8cc" stop-opacity=".7"/><stop offset=".55" stop-color="#e8dcc0" stop-opacity=".35"/><stop offset="1" stop-color="#e8dcc0" stop-opacity="0"/></linearGradient>
+    <linearGradient id="teal-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8fbf6" stop-opacity=".9"/><stop offset=".6" stop-color="#8fe3d8" stop-opacity=".55"/><stop offset="1" stop-color="#5cc7bb" stop-opacity="0"/></linearGradient>
+    <radialGradient id="fog-fill" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#eef0ff" stop-opacity=".9"/><stop offset=".7" stop-color="#c3c8e8" stop-opacity=".55"/><stop offset="1" stop-color="#a4abd6" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sepia-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dcb4" stop-opacity=".9"/><stop offset=".6" stop-color="#cfa979" stop-opacity=".6"/><stop offset="1" stop-color="#a98457" stop-opacity="0"/></linearGradient>
+
+    <!-- Model_Ghost: the simulation's ghost, a soft sheet with a scalloped hem -->
+    <symbol id="g-model" viewBox="0 0 60 84">
+      <ellipse cx="30" cy="80" rx="15" ry="2.5" fill="#000" opacity=".25"/>
+      <g filter="url(#soft-glow)">
+        <path d="M30 4C15 4 8 17 8 32V64q3 9 7.5 2.5T23 69t7 3 7-3 7.5-2.5T52 64V32C52 17 45 4 30 4Z" fill="url(#gm-fill)"/>
+        <path d="M30 4C15 4 8 17 8 32V64q3 9 7.5 2.5T23 69t7 3 7-3 7.5-2.5T52 64V32C52 17 45 4 30 4Z" fill="url(#gm-hem)"/>
+        <path d="M9 40q-6 4-4 10 4-3 5-4M51 40q6 4 4 10-4-3-5-4" fill="#dfe6ff" opacity=".8"/>
+      </g>
+      <ellipse cx="23" cy="30" rx="3.2" ry="4.4" fill="#1e2550"/><ellipse cx="37" cy="30" rx="3.2" ry="4.4" fill="#1e2550"/>
+      <circle cx="24" cy="28.6" r="1" fill="#fff"/><circle cx="38" cy="28.6" r="1" fill="#fff"/>
+      <ellipse cx="18" cy="37" rx="3" ry="1.6" fill="#ffb7c8" opacity=".45"/><ellipse cx="42" cy="37" rx="3" ry="1.6" fill="#ffb7c8" opacity=".45"/>
+      <path d="M27 39q3 2.6 6 0" stroke="#1e2550" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+
+    <!-- Mission_Ghost: a lantern-headed folklore figure in a dark robe (a game element) -->
+    <symbol id="g-mission" viewBox="0 0 64 112">
+      <circle cx="32" cy="30" r="31" fill="url(#lantern-halo)"/>
+      <path d="M32 50c-10 0-16 5-18 14l-7 20q6-2 9 2l-3 20q5-4 9-1 4-5 10-3 6-2 10 3 4-3 9 1l-3-20q3-4 9-2l-7-20c-2-9-8-14-18-14Z" fill="url(#robe-fill)"/>
+      <path d="M32 50c-10 0-16 5-18 14l-7 20q6-2 9 2l-3 20q5-4 9-1 4-5 10-3 6-2 10 3 4-3 9 1l-3-20q3-4 9-2l-7-20c-2-9-8-14-18-14Z" fill="url(#robe-edge)"/>
+      <path d="M24 58q8 5 16 0" stroke="#ffb347" stroke-opacity=".45" stroke-width="1.1" fill="none"/>
+      <path d="M30.5 2h3v6h-3Z" fill="#7a4a1c"/>
+      <rect x="23" y="7" width="18" height="5" rx="1.5" fill="#d9a441"/>
+      <path d="M22 12h20c6 4 8 10 8 17s-2 13-8 17H22c-6-4-8-10-8-17s2-13 8-17Z" fill="url(#lantern-fill)" filter="url(#soft-glow)"/>
+      <g stroke="#7d1712" stroke-opacity=".45" stroke-width=".8" fill="none">
+        <path d="M32 12v34M25 12.5q-5 16.5 0 33M39 12.5q5 16.5 0 33M19 15q-6 14 0 28M45 15q6 14 0 28"/>
+      </g>
+      <path d="M24.5 26.5q3-3.6 6 0q-3 1.6-6 0ZM33.5 26.5q3-3.6 6 0q-3 1.6-6 0Z" fill="#fff1b8"/>
+      <path d="M28 34q4 2.6 8 0" stroke="#fff1b8" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/>
+      <rect x="23" y="45" width="18" height="5" rx="1.5" fill="#d9a441"/>
+      <path d="M41 50q2 6 0 13M41 63l-2 6M41 63l2 6" stroke="#d6312a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Kind C: a figure that fades when approached; no face, no features -->
+    <symbol id="g-memory" viewBox="0 0 40 100">
+      <circle cx="20" cy="15" r="8" fill="url(#memory-fill)"/>
+      <path d="M20 25c-8 0-12 5-13 12L5 70q3 18 15 28 12-10 15-28l-2-33c-1-7-5-12-13-12Z" fill="url(#memory-fill)"/>
+    </symbol>
+
+    <!-- Kind A 5.2: the passenger who hails a taxi (calm, stylised; legend only) -->
+    <symbol id="g-passenger" viewBox="0 0 60 104">
+      <g filter="url(#soft-glow)">
+        <path d="M24 10c-7 1-10 8-9 16 1 7-1 14-4 18 5 2 9 0 11-3l2-8h12l2 8c2 3 6 5 11 3-3-4-5-11-4-18 1-8-2-15-9-16-4-.6-8-.6-12 0Z" fill="#2c3b66" opacity=".85"/>
+        <ellipse cx="30" cy="22" rx="8.5" ry="10" fill="url(#teal-fill)"/>
+        <path d="M30 34c-9 0-14 6-15 14l-3 30q8 22 18 24 10-2 18-24l-3-30c-1-8-6-14-15-14Z" fill="url(#teal-fill)"/>
+        <path d="M42 44q8-10 9-24" stroke="#c8f6f0" stroke-opacity=".85" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <circle cx="51.5" cy="18.5" r="3" fill="#d8fbf6" opacity=".9"/>
+      </g>
+      <path d="M25.5 22.5q2 1.5 4 0M30.5 22.5q2 1.5 4 0" stroke="#24405a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    </symbol>
+
+    <!-- Kind A 5.3.24: the mountain fog -->
+    <symbol id="g-fog" viewBox="0 0 100 60">
+      <path d="M14 44c-8 0-11-10-4-14-2-10 10-16 17-10 3-9 18-12 24-3 7-6 20-2 20 8 9-1 16 9 9 16 4 6-1 12-8 11H20c-3 0-5-3-6-8Z" fill="url(#fog-fill)" filter="url(#soft-glow)"/>
+      <ellipse cx="42" cy="34" rx="2.6" ry="3.4" fill="#3c4372" opacity=".75"/><ellipse cx="57" cy="34" rx="2.6" ry="3.4" fill="#3c4372" opacity=".75"/>
+      <path d="M46 42q3.5 2 7 0" stroke="#3c4372" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".6"/>
+    </symbol>
+
+    <!-- Kind A 5.3.6: the black dog lord -->
+    <symbol id="g-dog" viewBox="0 0 80 70">
+      <ellipse cx="40" cy="64" rx="26" ry="3" fill="#000" opacity=".3"/>
+      <g filter="url(#soft-glow)">
+        <path d="M20 62c-2-12 1-24 9-30l-3-12q-1-6 4-7l5 6h8l5-6q5 1 4 7l-3 12c8 6 11 18 9 30-6 1-10-1-12-4-3 2-11 2-14 0-2 3-6 5-12 4Z" fill="#20222e" stroke="#ffd27a" stroke-opacity=".55" stroke-width="1.4"/>
+        <path d="M58 56q12-2 12-14" stroke="#20222e" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+      <path d="M30 36q10 6 20 0l-1 4q-9 5-18 0Z" fill="#c8312b"/>
+      <circle cx="40" cy="41" r="2.4" fill="#ffd27a"/>
+      <ellipse cx="34" cy="25" rx="2.2" ry="2.6" fill="#ffd27a"/><ellipse cx="46" cy="25" rx="2.2" ry="2.6" fill="#ffd27a"/>
+      <ellipse cx="40" cy="31" rx="2.4" ry="1.6" fill="#0d0e14"/>
+    </symbol>
+
+    <!-- Kind B 4.3: the old shopkeeper (invented), sepia like an old photograph -->
+    <symbol id="g-shopkeeper" viewBox="0 0 60 104">
+      <g filter="url(#soft-glow)">
+        <path d="M19 14q11-9 22 0l1 4H18Z" fill="#7d6243" opacity=".85"/>
+        <ellipse cx="30" cy="24" rx="9" ry="10" fill="url(#sepia-fill)"/>
+        <path d="M30 35c-10 0-15 6-16 14l-3 30q9 22 19 24 10-2 19-24l-3-30c-1-8-6-14-16-14Z" fill="url(#sepia-fill)"/>
+        <path d="M22 44h16v26q-8 4-16 0Z" fill="#8a6a45" opacity=".45"/>
+        <rect x="36" y="52" width="14" height="10" rx="2" fill="#6f5638" opacity=".8"/>
+        <circle cx="40" cy="57" r="2.6" fill="#f1dcb4" opacity=".8"/><path d="M44 55h4M44 58h4" stroke="#f1dcb4" stroke-opacity=".7" stroke-width="1"/>
+        <path d="M48 52l3-6" stroke="#6f5638" stroke-width="1.2"/>
+      </g>
+      <path d="M25.5 24q2 1 3.5 0M31 24q2 1 3.5 0" stroke="#5a4129" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M26 29q4 2.4 8 0" stroke="#5a4129" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <path d="M24 31q6 4 12 0" stroke="#f1dcb4" stroke-opacity=".5" stroke-width="1.5" fill="none"/>
+    </symbol>
+  </defs>
+</svg>
   <div class="toolbar" role="toolbar" aria-label="Language">
     <button type="button" data-set="zh" aria-pressed="true">繁體中文</button>
     <button type="button" data-set="en" aria-pressed="false">English</button>
@@ -141,7 +253,7 @@
   <h1 class="en">Day and night, Missions and the ghosts of the night: design proposal</h1>
   <p class="lead zh">每一季分成白天和夜晚。白天照常下決策，多了一條計時條和「今天的請求」；按「下一季」或時間到之後進入夜晚：先看這一季的變化和任務結果，再到夜晚的街上走走，遇見鬼、調查歷史現場，最後按「開始白天」。</p>
   <p class="lead en">Each quarter has a day and a night. By day the player decides as now, with a timer bar and "Today's requests"; after Next quarter, or when the time is up, the night begins: first what changed and the Mission results, then a walk through the night streets to meet ghosts and investigate places of history, and finally "Start the day".</p>
-  <p class="note"><span class="zh">背景是目前遊戲的畫面；夜晚的顏色、幽靈和霧是示意，做畫面時用 3D 城市實作。任務、台詞和場景的文字都是已核准的版本（第一到第九批），數字是示意。新的介面文字列在第 11 節，請一併核准。</span><span class="en">Backgrounds are screenshots of the game today; the night colours, ghosts and fog are sketches and will be built in the 3D city. Mission, line and scene texts are the approved ones (batches 1 to 9); numbers are illustrative. The new interface texts are listed in section 11 for approval with this proposal.</span></p>
+  <p class="note"><span class="zh">背景是目前遊戲的畫面；夜晚的顏色、幽靈和霧是示意，做畫面時用 3D 城市實作。任務、台詞和場景的文字都是已核准的版本（第一到第九批），數字是示意。新的介面文字列在第 12 節，請一併核准。</span><span class="en">Backgrounds are screenshots of the game today; the night colours, ghosts and fog are sketches and will be built in the 3D city. Mission, line and scene texts are the approved ones (batches 1 to 9); numbers are illustrative. The new interface texts are listed in section 12 for approval with this proposal.</span></p>
 
   <!-- 1 -->
   <h2><span class="zh">1. 白天：計時條和進行中的任務</span><span class="en">1. Day: the Day_Timer and the open Missions</span></h2>
@@ -191,7 +303,7 @@
       <div class="bd">
         <div class="note warn" style="margin:0"><span class="zh">昨晚有 1 個任務沒有達成，今天的白天少了 30 秒。</span><span class="en">1 mission was not met last night, so today is 30 seconds shorter.</span></div>
         <div class="offer sel">
-          <div class="face">🏮</div>
+          <div class="face"><svg width="34" height="46"><use href="#g-passenger"/></svg></div>
           <div><div class="who"><span class="zh">辛亥隧道・招計程車的乘客</span><span class="en">Xinhai Tunnel · the passenger who hails a taxi</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
             <div class="ln"><span class="zh">「我想看到更多人搭車回家：臺北市：捷運進站人次比真實歷史多 0.4%，在 2019 年第 2 季前。」</span><span class="en">"I'd like to see more people riding home: Taipei: MRT entries 0.4 % above real history, by 2019 Q2."</span></div>
             <div class="tt"><span class="zh">臺北市：捷運進站人次比真實歷史多 0.4%</span><span class="en">Taipei: MRT entries 0.4 % above real history</span></div>
@@ -199,14 +311,14 @@
           <span class="pill easy"><span class="zh">較容易</span><span class="en">Easier</span></span>
         </div>
         <div class="offer">
-          <div class="face">👻</div>
+          <div class="face"><svg width="34" height="46"><use href="#g-model"/></svg></div>
           <div><div class="who"><span class="zh">中正區的居民（綜合）</span><span class="en">Residents of Zhongzheng (composite)</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
             <div class="tt"><span class="zh">中正區：生活開銷負擔比真實歷史低 0.03 個百分點</span><span class="en">Zhongzheng: cost-of-living burden 0.03 points below real history</span></div>
             <div class="meta"><span class="zh">期限：2019 年第 2 季（4 季內）・政策：長期照顧、托育、租金補貼</span><span class="en">Deadline: 2019 Q2 (within 4 quarters) · Policies: long-term care, childcare, rent subsidy</span></div></div>
           <span class="pill hard"><span class="zh">較難</span><span class="en">Harder</span></span>
         </div>
         <div class="offer">
-          <div class="face">🏪</div>
+          <div class="face"><svg width="34" height="46"><use href="#g-shopkeeper"/></svg></div>
           <div><div class="who"><span class="zh">中華商場・老店主</span><span class="en">Chunghwa Market · the old shopkeeper</span> <span class="pill inv"><span class="zh">虛構</span><span class="en">invented</span></span></div>
             <div class="tt"><span class="zh">中正區：超過界線的人比真實歷史少 40 人</span><span class="en">Zhongzheng: 40 fewer people above a line than in real history</span></div>
             <div class="meta"><span class="zh">期限：2019 年第 4 季（6 季內）・政策：長期照顧、托育、包租代管</span><span class="en">Deadline: 2019 Q4 (within 6 quarters) · Policies: long-term care, childcare, sublease</span></div></div>
@@ -248,11 +360,11 @@
   <div class="fit"><div class="screen night" data-scale>
     <div class="block turn"><div class="q"><span class="phase n"><span class="zh">夜晚</span><span class="en">Night</span></span><span class="qt"><span class="zh">2018 年第 4 季</span><span class="en">2018 Q4</span></span><span class="tn"><span class="zh">沒有計時</span><span class="en">No timer at night</span></span><span style="margin-left:auto" class="btn primary small"><span class="zh">開始白天</span><span class="en">Start the day</span></span></div></div>
     <div class="fog" style="left:520px; top:330px; width:360px; height:220px"></div>
-    <div class="mg" style="left:640px; top:390px"></div><div class="mg" style="left:676px; top:404px"></div><div class="mg" style="left:712px; top:386px"></div>
-    <div class="model" style="left:580px; top:430px"></div><div class="model" style="left:760px; top:440px"></div><div class="model" style="left:610px; top:470px"></div><div class="model" style="left:820px; top:410px"></div><div class="model" style="left:540px; top:400px"></div><div class="model" style="left:700px; top:470px"></div>
-    <div class="tag" style="left:618px; top:356px"><span class="zh">中正區・被夜晚吞沒</span><span class="en">Zhongzheng · swallowed by the night</span></div>
+    <svg class="fig bob" style="left:604px; top:344px" width="46" height="80"><use href="#g-mission"/></svg><svg class="fig bob2" style="left:658px; top:362px" width="46" height="80"><use href="#g-mission"/></svg><svg class="fig bob" style="left:712px; top:340px" width="46" height="80"><use href="#g-mission"/></svg>
+    <svg class="fig bob2" style="left:570px; top:420px" width="30" height="42"><use href="#g-model"/></svg><svg class="fig bob" style="left:752px; top:430px" width="30" height="42"><use href="#g-model"/></svg><svg class="fig bob2" style="left:604px; top:462px" width="30" height="42"><use href="#g-model"/></svg><svg class="fig bob" style="left:812px; top:398px" width="30" height="42"><use href="#g-model"/></svg><svg class="fig bob2" style="left:532px; top:392px" width="30" height="42"><use href="#g-model"/></svg><svg class="fig bob" style="left:694px; top:466px" width="30" height="42"><use href="#g-model"/></svg>
+    <div class="tag" style="left:610px; top:312px"><span class="zh">中正區・被夜晚吞沒</span><span class="en">Zhongzheng · swallowed by the night</span></div>
     <div class="pin" style="left:420px; top:300px"></div><div class="tag" style="left:440px; top:292px"><span class="zh">臺灣廣播電臺</span><span class="en">Taiwan Broadcasting Station</span></div>
-    <div class="fade" style="left:930px; top:470px"></div><div class="pin" style="left:960px; top:500px"></div><div class="tag" style="left:980px; top:492px"><span class="zh">馬場町刑場</span><span class="en">Machangding</span></div>
+    <svg class="fig " style="left:928px; top:446px" width="20" height="50"><use href="#g-memory"/></svg><div class="pin" style="left:960px; top:500px"></div><div class="tag" style="left:980px; top:492px"><span class="zh">馬場町刑場</span><span class="en">Machangding</span></div>
     <div class="block" style="right:12px; top:90px; width:330px; padding:14px 16px">
       <div style="font-weight:700;font-size:16px"><span class="zh">中正區</span><span class="en">Zhongzheng</span></div>
       <div class="sm" style="margin-top:4px;color:var(--text)"><span class="zh">夜晚吞沒了這一區：模擬的幽靈 6 個，任務沒達成的幽靈 3 個。</span><span class="en">The night swallows this district: 6 ghosts of the simulation, 3 ghosts from a mission not met.</span></div>
@@ -262,20 +374,35 @@
       <div class="arow">◌ <b><span class="zh">青島東路三號</span><span class="en">No. 3 Qingdao East Road</span></b> · <span class="zh">歷史現場</span><span class="en">place of history</span></div>
     </div>
     <div class="block legend">
-      <div class="r"><span class="s" style="background:rgba(207,216,255,.7)"></span><span><span class="zh">幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 1,000 人；同一個人不會算兩次。</span><span class="en">Ghosts: residents above a rent, commute or cost-of-living line, each about 1,000 people; no one is counted twice.</span></span></div>
-      <div class="r"><span class="s" style="background:var(--mission-ghost)"></span><span><span class="zh">任務幽靈：任務沒有達成時出現的民間傳說角色，是遊戲元素，不是模擬結果。</span><span class="en">Mission ghosts: folklore figures that appear when a mission is not met; a game element, not a simulation result.</span></span></div>
+      <div class="r"><svg width="16" height="22" style="flex:0 0 auto"><use href="#g-model"/></svg><span><span class="zh">幽靈：房租、通勤或生活開銷超過界線的居民，每個代表約 1,000 人；同一個人不會算兩次。</span><span class="en">Ghosts: residents above a rent, commute or cost-of-living line, each about 1,000 people; no one is counted twice.</span></span></div>
+      <div class="r"><svg width="16" height="26" style="flex:0 0 auto"><use href="#g-mission"/></svg><span><span class="zh">任務幽靈：任務沒有達成時出現的民間傳說角色，是遊戲元素，不是模擬結果。</span><span class="en">Mission ghosts: folklore figures that appear when a mission is not met; a game element, not a simulation result.</span></span></div>
       <div class="r"><span class="s" style="border:2px solid var(--memory)"></span><span><span class="zh">歷史現場和紀念點</span><span class="en">Places of history and memorial points</span></span></div>
     </div>
   </div></div>
   <p class="cap"><span class="zh">1280 px。夜晚沒有計時；「開始白天」隨時可以按。行政區小卡列出這一區夜裡的地點，所以沒有 WebGL 或只用鍵盤也能到每一個地點。</span><span class="en">1280 px. The night has no timer; "Start the day" is always available. The District_Card lists the night places of the district, so every place is reachable without WebGL and by keyboard.</span></p>
 
+  <!-- gallery -->
+  <h2><span class="zh">5. 鬼的造型</span><span class="en">5. The ghosts, drawn</span></h2>
+  <p class="zh">每一種鬼都有自己的形狀和顏色，不只靠顏色分辨。在城市裡會輕輕上下飄動（減少動態時靜止），沒有閃爍、沒有突然出現的驚嚇。3D 城市裡用同樣造型的面片（始終面向鏡頭），大小和現在的幽靈相近。</p>
+  <p class="en">Each kind has its own shape and colours, never colour alone. In the city they bob gently (still under reduced motion), with no flicker and no jump scare. In the 3D city they are camera-facing sprites of the same drawings, about the size of today's ghosts.</p>
+  <div class="gallery">
+    <div class="gcard"><div class="stage"><svg width="90" height="126" class="bob"><use href="#g-model"/></svg></div><h4><span class="zh">模擬的幽靈</span><span class="en">Simulation ghost</span></h4><p><span class="zh">淡藍白的布幽靈，表情溫和。數量完全由模擬決定，每個約代表 1,000 人。</span><span class="en">A pale blue-white sheet ghost with a gentle face. Its number comes from the simulation only; each stands for about 1,000 people.</span></p></div>
+    <div class="gcard"><div class="stage"><svg width="86" height="148" class="bob2"><use href="#g-mission"/></svg></div><h4><span class="zh">任務幽靈</span><span class="en">Mission ghost</span></h4><p><span class="zh">頭是一盞紅色紙燈籠（金色上下框、紅流蘇）的民間傳說角色，穿深藍長袍，燈光是暖橘色。只在任務沒達成的那一夜出現，是遊戲元素。</span><span class="en">A folklore figure whose head is a red paper lantern (gold rims, a red tassel), in a dark blue robe with a warm orange glow. It appears only on the night a Mission is not met; a game element.</span></p></div>
+    <div class="gcard"><div class="stage"><svg width="80" height="138" class="bob"><use href="#g-passenger"/></svg><svg width="96" height="58" class="bob2" style="margin-bottom:60px"><use href="#g-fog"/></svg></div><h4><span class="zh">A 類：傳說的鬼</span><span class="en">Kind A: legend ghosts</span></h4><p><span class="zh">每個地點一個造型：辛亥隧道招車的乘客（半透明的青色，表情平靜）、陽金公路的霧……都是「傳說本身」，不像任何真實的人。</span><span class="en">One look per place: the passenger hailing a taxi at Xinhai Tunnel (translucent teal, calm face), the fog of Yangjin Highway … each is the legend itself, never like a real person.</span></p></div>
+    <div class="gcard"><div class="stage"><svg width="120" height="105" class="bob"><use href="#g-dog"/></svg></div><h4><span class="zh">A 類：黑狗王公</span><span class="en">Kind A: the black dog lord</span></h4><p><span class="zh">十八王公廟的忠狗，黑色身體、金色眼睛和輪廓光、紅色領巾。</span><span class="en">The loyal dog of the Eighteen Lords: a black body, golden eyes and rim light, a red scarf.</span></p></div>
+    <div class="gcard"><div class="stage"><svg width="96" height="166" class="bob2"><use href="#g-shopkeeper"/></svg></div><h4><span class="zh">B 類：地方記憶的鬼</span><span class="en">Kind B: local-memory ghosts</span></h4><p><span class="zh">像舊照片的棕褐色調。中華商場的老店主戴帽子、圍裙，手上拿著一台收音機（商場賣電器）。虛構人物，不像任何真實的店家。</span><span class="en">Sepia like an old photograph. The old shopkeeper of the Chunghwa Market wears a cap and an apron and holds a radio (the market sold electronics). An invented person, like no real shop.</span></p></div>
+    <div class="gcard"><div class="stage"><svg width="44" height="110"><use href="#g-memory"/></svg></div><h4><span class="zh">C 類：靠近就消失的人影</span><span class="en">Kind C: the figure that fades</span></h4><p><span class="zh">只有輪廓、沒有臉，米白色，越往下越透明；走近時慢慢淡掉。不會動、不說話，只出現在核准的地點。</span><span class="en">An outline with no face, off-white, more transparent towards the ground; it fades as you come near. It does not move or speak, and appears only where approved.</span></p></div>
+  </div>
+  <p class="cap"><span class="zh">其他 A 類地點的造型（飛碟屋、仙跡岩的山風、青山宮、同歸所的燈、錦新大樓的傳言、西寧國宅的陰影、紅樓、台金戲院的放映師、北宜公路的老婆婆、淡金公路的遊魂）和另外兩個 B 類（寶藏巖的老伯、歸綏街的老鄰居），做畫面時依同樣的風格畫，完成後一起給你看。</span><span class="en">The looks of the other Kind A places (the UFO houses, the mountain wind of Xianji Rock, Qingshan Temple, the lamp of Tongguisuo, the rumour of the Jinxin Building, the shadow of Xining, the Red House, the projectionist of the Taikin Theater, the old woman of the Beiyi Highway, the wanderer of the Danjin Highway) and of the other two Kind B ghosts (the old man of Treasure Hill, the old neighbour of Guisui Street) follow the same style with the screens and will be shown to you together.</span></p>
+
   <!-- 5 -->
-  <h2><span class="zh">5. A 類：民間傳說的鬼</span><span class="en">5. Kind A: a folklore ghost</span></h2>
+  <h2><span class="zh">6. A 類：民間傳說的鬼</span><span class="en">6. Kind A: a folklore ghost</span></h2>
   <p class="zh">走近時跳出小視窗：鬼的一句話（標「虛構」）、已核准的傳說和「這裡現在」、出處。標記過的地點多一句說明。標題含死亡或姓名的出處，只顯示媒體名稱、日期和連結。</p>
   <p class="en">Walking near opens a small panel: one line of the ghost (labelled "invented"), the approved legend and "Here today", and the sources. Flagged places add their note. A source whose headline refers to deaths or names a person shows only the publisher, date and link.</p>
   <div class="row">
     <div class="phone night">
       <div class="ph-top"><div class="block ph-chip"><span class="zh">夜晚・2018 年第 4 季</span><span class="en">Night · 2018 Q4</span></div><div class="block ph-menu">☰</div></div>
+      <svg class="fig bob" style="left:150px; top:110px" width="62" height="108"><use href="#g-passenger"/></svg>
       <div class="sheet" style="top:250px">
         <div class="sm"><span class="zh">民間傳說</span><span class="en">Folklore</span></div>
         <h4><span class="zh">辛亥隧道</span><span class="en">Xinhai Tunnel</span></h4>
@@ -294,10 +421,11 @@
   </div>
 
   <!-- 6 -->
-  <h2><span class="zh">6. B 類：地方記憶的鬼和調查</span><span class="en">6. Kind B: a local-memory ghost and its Investigation</span></h2>
+  <h2><span class="zh">7. B 類：地方記憶的鬼和調查</span><span class="en">7. Kind B: a local-memory ghost and its Investigation</span></h2>
   <p class="zh">鬼先問一個問題（已核准，標「虛構」），按「調查」後打開調查視窗：上方是進度（第幾步，共幾步），每一步寫「到哪裡」，走到那裡（或從清單按「走過去」）就找到一份史料：授權開放的顯示圖片，其他的是連結卡片「只能在典藏單位的網站上看」。最後一步之後可以「加入計畫」或「先不要」，鬼說對應的結局台詞。</p>
   <p class="en">The ghost first asks its approved question (labelled "invented"); "Investigate" opens the Investigation: progress on top (step n of total), each step saying where to go; reaching the place (or "Go there" in the list) finds one archive item: an image when its licence is open, otherwise a link card "can only be viewed on the holder's website". After the last step, "Add to the plan" or "Not now", and the ghost says the matching ending.</p>
   <div class="fit"><div class="screen night" data-scale>
+    <svg class="fig bob" style="left:1060px; top:300px" width="120" height="208"><use href="#g-shopkeeper"/></svg>
     <div class="dlg" style="left:250px; top:40px; width:780px; height:720px">
       <div class="hd"><div class="eyebrow"><span class="zh">地方記憶・調查</span><span class="en">Local memory · Investigation</span></div><div class="title"><span class="zh">中華商場</span><span class="en">Chunghwa Market</span></div><div class="x">×</div></div>
       <div class="bd">
@@ -315,12 +443,12 @@
   <p class="cap"><span class="zh">1280 px。步驟只能照順序解開；地點名稱是專有名詞，英文介面也顯示中文。</span><span class="en">1280 px. Steps unlock in order only; place names are proper names and are shown in Chinese in the English interface too.</span></p>
 
   <!-- 7 -->
-  <h2><span class="zh">7. C 類：歷史記憶場景</span><span class="en">7. Kind C: a Memory_Scene</span></h2>
+  <h2><span class="zh">8. C 類：歷史記憶場景</span><span class="en">8. Kind C: a Memory_Scene</span></h2>
   <p class="zh">白天是普通的地方。夜裡有安靜的跡象：一個靠近就消失的人影（核准的地點才有），以及一瞬間的舊景象（減少動態時改成一張靜止的圖，資訊相同）。第一次看到時，城市檔案多一份「讀不出的紀錄」。調查只呈現有出處的史實，一步一步解開；沒有鬼的數量、沒有恐怖指數、沒有趕走什麼的任務，也沒有任何虛構台詞。</p>
   <p class="en">By day an ordinary place. At night, quiet signs: a figure that fades when approached (only where approved) and a moment of the old landscape (a still image with the same information under reduced motion). The first time, the City_Archive gains "a record that cannot be read yet". The Investigation shows only sourced facts, step by step; no ghost count, no fear level, no task to drive anything away, and no invented words.</p>
   <div class="row">
     <div class="phone night">
-      <div class="fade" style="left:170px; top:150px"></div>
+      <svg class="fig " style="left:168px; top:126px" width="26" height="66"><use href="#g-memory"/></svg>
       <div class="pin" style="left:176px; top:196px"></div>
       <div class="ph-top"><div class="block ph-chip"><span class="zh">夜晚・2018 年第 4 季</span><span class="en">Night · 2018 Q4</span></div><div class="block ph-menu">☰</div></div>
       <div class="sheet" style="top:260px">
@@ -342,7 +470,7 @@
   </div>
 
   <!-- 8 -->
-  <h2><span class="zh">8. 紀念點</span><span class="en">8. A Memorial_Point</span></h2>
+  <h2><span class="zh">9. 紀念點</span><span class="en">9. A Memorial_Point</span></h2>
   <p class="zh">白天晚上都是一個小牌子。點開只有日期與地點、一句事實和出處，沒有其他互動。位置約略的寫「位置為約略」。2015 年以後的事件，從那一季才出現。</p>
   <p class="en">A small plaque by day and night. It opens to the date and place, one fact and the sources, with no other interaction. An approximate pin says so. Events from 2015 on appear from their quarter.</p>
   <div class="fit"><div class="screen night" data-scale>
@@ -358,7 +486,7 @@
   </div></div>
 
   <!-- 9 -->
-  <h2><span class="zh">9. 城市檔案</span><span class="en">9. The City_Archive</span></h2>
+  <h2><span class="zh">10. 城市檔案</span><span class="en">10. The City_Archive</span></h2>
   <p class="zh">從選單「我與城市」打開。四個分頁：找到的紀錄（依地點，每份標「史實」或「虛構」和出處；還沒調查的寫「還讀不出來」）、紀念點、文化資產計畫、任務紀錄（每個任務的結果、期限和提出的人）。</p>
   <p class="en">Opened from "Me and the city" in the menu. Four tabs: records found (by place, each labelled "fact" or "invented" with its sources; not yet investigated: "Not readable yet"), memorial points, the Heritage_Plan, and the Mission history (result, Deadline and who asked for each Mission).</p>
   <div class="row">
@@ -380,7 +508,7 @@
   </div>
 
   <!-- 10 -->
-  <h2><span class="zh">10. 和市民聊聊，以及市民的請求</span><span class="en">10. Talking with a citizen, and a citizen's request</span></h2>
+  <h2><span class="zh">11. 和市民聊聊，以及市民的請求</span><span class="en">11. Talking with a citizen, and a citizen's request</span></h2>
   <p class="zh">市民的對話（已核准）多一句依「最在意的事」和結果選的話，放在原本的家戶描述前面。進行中的任務少於 2 個時，市民可能提出請求：接下後一樣算在 2 個任務裡，結果也由同一位市民說。</p>
   <p class="en">The citizen talk gains one approved line chosen by the Concern and its result, before the household text of today. When fewer than 2 Missions are open, the citizen may ask for one; accepted, it counts toward the 2 open Missions, and the same citizen tells its result.</p>
   <div class="row">
@@ -402,7 +530,7 @@
   </div>
 
   <!-- 11 -->
-  <h2><span class="zh">11. 新的介面文字（請核准）</span><span class="en">11. New interface texts (for approval)</span></h2>
+  <h2><span class="zh">12. 新的介面文字（請核准）</span><span class="en">12. New interface texts (for approval)</span></h2>
   <p class="zh">任務、台詞、市民和場景的文字已在第一到第九批核准；下面是畫面需要的其他文字。</p>
   <p class="en">Mission, line, citizen and scene texts were approved in batches 1 to 9; these are the other texts the screens need.</p>
   <table class="t">
@@ -454,7 +582,7 @@
     </tbody>
   </table>
 
-  <h2><span class="zh">12. 無障礙與沒有 WebGL 時</span><span class="en">12. Accessibility and without WebGL</span></h2>
+  <h2><span class="zh">13. 無障礙與沒有 WebGL 時</span><span class="en">13. Accessibility and without WebGL</span></h2>
   <ul>
     <li><span class="zh">每個鬼、場景和紀念點都能從行政區小卡的「這一區夜裡的地點」用鍵盤打開；沒有 WebGL 時，夜晚就是這份清單。</span><span class="en">Every ghost, scene and memorial point opens by keyboard from "Night places in this district" in the District_Card; without WebGL the night is that list.</span></li>
     <li><span class="zh">減少動態：沒有天色漸變、沒有人影淡出、沒有舊景象動畫，改成靜止的圖，文字相同；計時條不動畫。</span><span class="en">Reduced motion: no light transition, no fading figure, no animated landscape, a still image with the same text; the timer bar does not animate.</span></li>
