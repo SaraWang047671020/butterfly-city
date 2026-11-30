@@ -131,6 +131,7 @@ export function buildRealTrack(options: RealTrackOptions = {}): PolicyTimeline {
       rentSubsidy: { households, amount: amountField },
       sublease: { unitsMatched },
       holdingTax: { lowestRate, highestRate },
+      urbanRenewal: { projects: { Taipei: 10, 'New Taipei': 5 }, bonusCap: { Taipei: 50, 'New Taipei': 50 } },
       childcare:
         options.care === false
           ? { allowance: { Taipei: 0, 'New Taipei': 0 }, places: { Taipei: 0, 'New Taipei': 0 } }

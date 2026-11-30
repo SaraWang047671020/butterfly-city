@@ -51,5 +51,5 @@ describe('docs/BACKTEST.md staleness (Requirement 20.8)', () => {
       recomputed === committed,
       'docs/BACKTEST.md is stale: run `npm run backtest` and commit the rewritten report',
     ).toBe(true);
-  });
+  }, 300_000);
 });

@@ -188,6 +188,8 @@ export const ZH: UiStrings = {
       // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
       'commuterPass.mrtFareChange': '捷運單程票價增減',
       'commuterPass.busFareChange': '公車單程票價增減',
+      'urbanRenewal.projects': '每季核定都更案',
+      'urbanRenewal.bonusCap': '容積獎勵上限',
       'childcare.allowance': '育兒津貼（未滿 2 歲）',
       'childcare.places': '公共托育名額',
       'elderCare.places': '長照服務人數（居家與日照）',
@@ -238,6 +240,11 @@ export const ZH: UiStrings = {
       rentSubsidy: {
         benefits: ['受補貼的租屋家戶：經過此工具顯示的延遲後，房租負擔可能下降。'],
         costs: ['沒有受補貼的租屋者：經過此工具顯示的延遲後，部分補貼可能反映在更高的房租上。'],
+      },
+      // more-policies section 5, approved 2026-11-25.
+      urbanRenewal: {
+        benefits: ['參與都更的屋主：房子改建，容積獎勵可能讓分回的面積變大。', '租屋家庭：完工後住宅變多，房租可能下降，約 4 年半後。'],
+        costs: ['租在舊建物的房客：施工期間要搬走，附近的房租可能上升。', '鄰居與市府預算：建物變高、密度增加；市府負擔每案的都更補助。'],
       },
       // more-policies sections 3 and 4, approved 2026-11-25.
       childcare: {
@@ -439,6 +446,8 @@ export const ZH: UiStrings = {
     // more-policies, approved 2026-11-25.
     fareFloor: '下限 {value}（基本票價）',
     careNeed: '上限 {value}（需要照顧的人數）',
+    renewalEffect: '多核定的 {n} 案約有 {dwellings} 戶新住宅，預計 {quarter} 完工；施工期間約 {old} 戶要先搬走。',
+    renewalPending: '2025 年底時還有 {pending} 戶沒完工，遊戲裡看不到它們完工後的效果。',
     childcareEffect: '多 {n} 個名額：有幼兒的家庭每月托育開銷平均少約 NT${saving}。這個政策只改變開銷；對就業或生育的影響找不到可靠研究，所以沒有計算。',
     careEffect: '需要照顧的家庭中，約 {share}% 拿得到長照服務；拿到的家庭每月照顧開銷平均少約 NT${saving}。',
     fareEffect: '單程票價少 {n} 元，搭乘人數約增加 {low}% 到 {high}%（臺北捷運的研究：票價彈性約 −0.05 到 −0.3）。沒買月票的通勤族每月約省 NT${saving}。',
@@ -618,6 +627,8 @@ export const ZH: UiStrings = {
     'TWD per child per month': '元／人／月',
     places: '個',
     users: '人',
+    'projects per quarter': '案／季',
+    'percent of the base floor area': '%（占基準容積）',
     'percentage points of the care cost': '百分點',
     'ratio to city median of district medians': '相對全市各區中位數的中位數之比',
     'share of the 41-district total': '占 41 區合計的比例',

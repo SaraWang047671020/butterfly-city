@@ -1,4 +1,4 @@
-// Rule_Registry (Requirement 16): 7 tool rules and 7 indicator rules in a fixed order.
+// Rule_Registry (Requirement 16): 8 tool rules and 7 indicator rules in a fixed order.
 // The registry order drives every iteration in the engine (tools, then indicators by stage).
 
 import type { ParameterSpec, RuleRegistry } from '../types/simulation.ts';
@@ -16,10 +16,11 @@ import { rentSubsidyRule } from './rules/rent-subsidy.ts';
 import { rentRule } from './rules/rent.ts';
 import { socialHousingStockRule } from './rules/social-housing-stock.ts';
 import { socialHousingRule } from './rules/social-housing.ts';
+import { urbanRenewalRule } from './rules/urban-renewal.ts';
 import { subleaseRule } from './rules/sublease.ts';
 
 export const RULE_REGISTRY: RuleRegistry = Object.freeze({
-  tools: Object.freeze([socialHousingRule, commuterPassRule, rentSubsidyRule, subleaseRule, holdingTaxRule, childcareRule, elderCareRule]),
+  tools: Object.freeze([socialHousingRule, commuterPassRule, rentSubsidyRule, subleaseRule, holdingTaxRule, urbanRenewalRule, childcareRule, elderCareRule]),
   indicators: Object.freeze([
     // pre-migration
     socialHousingStockRule,

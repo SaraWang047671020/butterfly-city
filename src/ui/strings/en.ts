@@ -191,6 +191,8 @@ export const EN = {
       // more-policies, approved 2026-11-25 (docs/design-proposal/more-policies-proposal.html).
       'commuterPass.mrtFareChange': 'MRT single fare change',
       'commuterPass.busFareChange': 'Bus single fare change',
+      'urbanRenewal.projects': 'Renewal projects approved per quarter',
+      'urbanRenewal.bonusCap': 'Floor-area bonus cap',
       'childcare.allowance': 'Allowance (children under 2)',
       'childcare.places': 'Public childcare places',
       'elderCare.places': 'Care users (home and day care)',
@@ -257,6 +259,17 @@ export const EN = {
         ],
         costs: [
           'Renters who are not subsidised: part of the subsidy can be passed into higher rents, after the lag shown for this tool.',
+        ],
+      },
+      // more-policies section 5, approved 2026-11-25.
+      urbanRenewal: {
+        benefits: [
+          'Owners in a project: a rebuilt home; the floor-area bonus can enlarge what they get back.',
+          'Renter households: more homes after completion can lower rent, about four and a half years later.',
+        ],
+        costs: [
+          'Tenants of the old buildings: they must move during construction, and nearby rents can rise.',
+          'Neighbours and the city budget: taller, denser buildings; the city pays a subsidy per project.',
         ],
       },
       // more-policies sections 3 and 4, approved 2026-11-25.
@@ -478,6 +491,8 @@ export const EN = {
     // more-policies, approved 2026-11-25.
     fareFloor: 'lower limit {value} (the base fare)',
     careNeed: 'upper limit {value} (residents who need care)',
+    renewalEffect: 'The {n} extra projects add about {dwellings} new dwellings, completed around {quarter}; about {old} households move out during construction.',
+    renewalPending: 'At the end of 2025, {pending} dwellings are not finished, so the game cannot show their effect after completion.',
     childcareEffect: '{n} more places: households with a young child spend about NT${saving} less a month on childcare on average. The tool changes costs only; no reliable study of effects on employment or births was found, so none is computed.',
     careEffect: 'About {share} % of households that need care get a service; those that do spend about NT${saving} less a month on care on average.',
     fareEffect: '{n} TWD less per ride raises ridership by about {low} % to {high} % (Taipei MRT studies: fare elasticity about −0.05 to −0.3). Commuters without a pass save about NT${saving} a month.',
@@ -665,6 +680,8 @@ export const EN = {
     'TWD per child per month': 'TWD per child per month',
     places: 'places',
     users: 'users',
+    'projects per quarter': 'projects per quarter',
+    'percent of the base floor area': '% of the base floor area',
     'percentage points of the care cost': 'percentage points',
     'ratio to city median of district medians': 'ratio to city median of district medians',
     'share of the 41-district total': 'share of the 41-district total',

@@ -34,13 +34,14 @@ describe('mean commute time rule', () => {
       'rentSubsidy',
       'sublease',
       'holdingTax',
+      'urbanRenewal',
       'childcare',
       'elderCare',
       'migration',
       'bound',
     ]);
     // Every tool Cause is 0 in this spec.
-    expect(breakdown.causes.slice(1, 8).map((c) => c.contribution)).toEqual([0, 0, 0, 0, 0, 0, 0]);
+    expect(breakdown.causes.slice(1, 9).map((c) => c.contribution)).toEqual([0, 0, 0, 0, 0, 0, 0, 0]);
     expect(breakdown.causes[0]?.parameterIds).toHaveLength(41);
   });
 

@@ -280,7 +280,7 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
     }
     // No effect line for a value that is rejected (it will not be applied).
     const draftRejected = f.draft !== null && !['ok', 'unchanged', 'pending-range'].includes(f.draft.check.status);
-    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f) ?? fareEffectText(f) ?? childcareEffectText(f) ?? careEffectText(f));
+    const eff = draftRejected ? null : (subleaseEffectText(f) ?? holdingTaxEffectText(f) ?? fareEffectText(f) ?? renewalEffectText(f) ?? childcareEffectText(f) ?? careEffectText(f));
     setText(parts.effect, eff ?? '');
     parts.effect.hidden = eff === null;
     const msg = f.draft === null ? null : (overText(f, props.policy) ?? checkMessage(f.draft.check, name));
@@ -497,6 +497,14 @@ function subleaseEffectText(f: FieldView): string | null {
     saving: formatAmount(Math.round(e.saving)),
     lag: formatAmount(e.lag),
   });
+}
+
+/** The effect line of the renewal projects field (approved design, section 5); the unfinished sentence only when some are. */
+function renewalEffectText(f: FieldView): string | null {
+  const e = f.renewalEffect;
+  if (e === undefined || e === null) return null;
+  const main = fillTemplate(D.renewalEffect, { n: formatAmount(e.n), dwellings: formatAmount(e.dwellings), quarter: quarterLabel(e.quarter), old: formatAmount(e.old) });
+  return e.pending > 0 ? `${main}${main.endsWith('。') ? '' : ' '}${fillTemplate(D.renewalPending, { pending: formatAmount(e.pending) })}` : main;
 }
 
 /** The effect line of the childcare places field (approved design, section 3). */

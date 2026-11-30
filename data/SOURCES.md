@@ -1348,6 +1348,22 @@ This section covers the parameter entries of type 1 (values taken from published
 - Inputs and steps (method): The city cannot pay more than the whole central copayment of a general household (16 %), which would make the service free.
 - Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
 
+#### `renewal.realBonus`
+
+- Value: 50 percent of the base floor area. Status: secondary.
+- Study or page cited: Urban Renewal Act art. 65: floor-area bonus up to 1.5 times the base floor area (https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226).
+- Range: none.
+- Inputs and steps (method): The cap in force over 2015-2025; renewal.dwellingsPerProject (Taipei completed projects) is read as dwellings at this bonus.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
+#### `limit.urbanRenewal.bonusCap.max`
+
+- Value: 50 percent of the base floor area. Status: secondary.
+- Study or page cited: Urban Renewal Act art. 65: the bonus may not exceed 1.5 times the base floor area (https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226).
+- Range: none.
+- Inputs and steps (method): The statutory cap; the higher caps of some special cases are not modelled.
+- Data that would replace each assumption: The assumptions are those stated in the method text. A published measurement of the same quantity for Taipei City and New Taipei City would replace them.
+
 ### Type 2 entries: computed from our own data
 
 #### `socialHousing.lag`
@@ -1570,7 +1586,7 @@ Regression: least squares with an intercept of the adult full fare (TWD) on the 
 
 ## 12. Parameter table
 
-The file public/data/params.json holds 289 parameter ids. Parameter_Source_Type 1 is a value from published research (154 ids), type 2 is a value computed from the open data of this pipeline (98 ids), and type 3 is a gap value (37 ids).
+The file public/data/params.json holds 295 parameter ids. Parameter_Source_Type 1 is a value from published research (156 ids), type 2 is a value computed from the open data of this pipeline (98 ids), and type 3 is a gap value (41 ids).
 
 ### All parameter ids
 
@@ -1844,6 +1860,7 @@ The file public/data/params.json holds 289 parameter ids. Parameter_Source_Type 
 | `limit.socialHousing.unitsStarted.max.Taipei.2023` | 1 | units started per city and year | secondary | Taichung City UDD, report on central and city social housing in Taichung (2024-03-08), table 1: central social housing plan 2017-2024, direct-construction allocation, 2nd revision (Executive Yuan 2022-04-07), https://www.rdec.taichung.gov.tw/media/1031650/1130308-1-中央與市政府於臺中市境內興建社會住宅執行情形專案報告-都發.pdf |
 | `limit.socialHousing.unitsStarted.max.Taipei.2024` | 1 | units started per city and year | secondary | Taichung City UDD, report on central and city social housing in Taichung (2024-03-08), table 1: central social housing plan 2017-2024, direct-construction allocation, 2nd revision (Executive Yuan 2022-04-07), https://www.rdec.taichung.gov.tw/media/1031650/1130308-1-中央與市政府於臺中市境內興建社會住宅執行情形專案報告-都發.pdf |
 | `limit.socialHousing.unitsStarted.max.Taipei.2025` | 1 | units started per city and year | secondary | Taichung City UDD, report on central and city social housing in Taichung (2024-03-08), table 1: central social housing plan 2017-2024, direct-construction allocation, 2nd revision (Executive Yuan 2022-04-07), https://www.rdec.taichung.gov.tw/media/1031650/1130308-1-中央與市政府於臺中市境內興建社會住宅執行情形專案報告-都發.pdf |
+| `limit.urbanRenewal.bonusCap.max` | 1 | percent of the base floor area | secondary | Urban Renewal Act art. 65: the bonus may not exceed 1.5 times the base floor area, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226 |
 | `migration.commuteCostPerMinute` | 2 | TWD per minute per commuter per month | secondary | TDX Rail/Metro ODFare, Taipei Metro (TRTC), New Taipei Metro (NTMC), Danhai LRT (NTDLRT) and Ankeng LRT (NTALRT), adult single-journey full fare, Ministry of Transport and Communications, https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/ODFare/{TRTC,NTMC,NTDLRT,NTALRT}?%24format=JSON |
 | `migration.exitShare` | 3 | share of registered move-outs | gap | Ministry of the Interior, Department of Household Registration, registered move-in and move-out by village (ODRP002 for 2016 to 2017, ODRP011 from 2018) and population by village; Open Government Data License 1.0, https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP011 |
 | `migration.share` | 3 | share of residents per quarter | gap | Ministry of the Interior, Department of Household Registration, registered move-in and move-out by village (ODRP002 for 2016 to 2017, ODRP011 from 2018) and population by village; Open Government Data License 1.0, https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP011 |
@@ -1851,6 +1868,11 @@ The file public/data/params.json holds 289 parameter ids. Parameter_Source_Type 
 | `migration.weightBurden` | 3 | weight (dimensionless) | gap | Project assumption of equal weights; no study of destination choice for Taipei was found, .kiro/specs/data-pipeline/design.md |
 | `migration.weightCost` | 3 | weight (dimensionless) | gap | Project assumption of equal weights; no study of destination choice for Taipei was found, .kiro/specs/data-pipeline/design.md |
 | `migration.weightTime` | 3 | weight (dimensionless) | gap | Project assumption of equal weights; no study of destination choice for Taipei was found, .kiro/specs/data-pipeline/design.md |
+| `renewal.dwellingsPerProject` | 3 | new dwellings per project | gap | Taipei: 72,144 new dwellings from 320 completed projects, 1998-2025 (Taipei Urban Renewal Office via LTN), https://ec.ltn.com.tw/article/breakingnews/5651901 |
+| `renewal.lag` | 3 | quarters | gap | UR Foundation: mean construction of 3.51 years (Taipei, 89 projects); about one year from approval to the start of construction assumed, https://www.ur.org.tw/mynews/view/345 |
+| `renewal.oldDwellingsShare` | 3 | old dwellings as a share of the new ones | gap | Project assumption from the statutory bonus of 1.5 times the base floor area, https://ec.ltn.com.tw/article/breakingnews/5651901 |
+| `renewal.realBonus` | 1 | percent of the base floor area | secondary | Urban Renewal Act art. 65: floor-area bonus up to 1.5 times the base floor area, https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226 |
+| `renewal.subsidyPerProject` | 3 | TWD of city subsidy per project | gap | Project assumption; the city subsidy rules were not read, data/research/more-policies-2026-11-25.md |
 | `rentSubsidy.lag` | 1 | quarters | secondary | GVM (2022), expanded central rent subsidy program: applications opened 2022-07-01, first payments in October 2022, https://city.gvm.com.tw/article/88542 |
 | `rentSubsidy.nationalBudget` | 1 | TWD per year | verified | TechNews (2022-06-30), expanded central rent subsidy program from 2022-07-01, https://finance.technews.tw/2022/06/30/expanded-rental-subsidy-program/ |
 | `rentSubsidy.nationalHouseholds` | 1 | households | verified | TechNews (2022-06-30), expanded central rent subsidy program from 2022-07-01 (target of 500,000 households, up from about 120,000), https://finance.technews.tw/2022/06/30/expanded-rental-subsidy-program/ |
@@ -1943,6 +1965,10 @@ The values below are game defaults or approximations chosen where no suitable me
 | `migration.weightBurden` | 1 weight (dimensionless) | The rent-burden term counts as much as each of the other two terms in the destination score. | The assumption is: The rent-burden term counts as much as each of the other two terms in the destination score.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.weightCost` | 1 weight (dimensionless) | The commute-cost term counts as much as each of the other two terms in the destination score. | The assumption is: The commute-cost term counts as much as each of the other two terms in the destination score.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `migration.weightTime` | 1 weight (dimensionless) | The commute-time term counts as much as each of the other two terms in the destination score. | The assumption is: The commute-time term counts as much as each of the other two terms in the destination score.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `renewal.dwellingsPerProject` | 225 new dwellings per project | A renewal project in either city builds about 225 dwellings. | The assumption is: A renewal project in either city builds about 225 dwellings.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `renewal.lag` | 18 quarters | From approval to completion takes about four and a half years. | The assumption is: From approval to completion takes about four and a half years.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `renewal.oldDwellingsShare` | 0.67 old dwellings as a share of the new ones | A project replaces two old dwellings for every three new ones (the bonus of 50 % on the base floor area). | The assumption is: A project replaces two old dwellings for every three new ones (the bonus of 50 % on the base floor area).. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
+| `renewal.subsidyPerProject` | 5000000 TWD of city subsidy per project | The city subsidises planning and old-building costs of a project by about 5 million TWD. | The assumption is: The city subsidises planning and old-building costs of a project by about 5 million TWD.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `rentSubsidy.unitCost` | 1 TWD of budget per TWD of subsidy | One TWD of budget pays one TWD of subsidy, with no administration overhead. | The assumption is: One TWD of budget pays one TWD of subsidy, with no administration overhead.. A cited study or dataset that measures this quantity for Taipei City and New Taipei City would replace it. |
 | `socialHousing.costSchedule` | offset 0: 0.066667; offset 1: 0.066667; offset 2: 0.066667; offset 3: 0.066667; offset 4: 0.066667; offset 5: 0.066667; offset 6: 0.066667; offset 7: 0.066667; offset 8: 0.066667; offset 9: 0.066667; offset 10: 0.066667; offset 11: 0.066667; offset 12: 0.066667; offset 13: 0.066667; offset 14: 0.066662 (share of the project cost per quarter after the start) | Even payment: the cost of a project is paid in equal amounts in every quarter from start to completion. Payment schedules of completed projects would replace this assumption. | A published payment profile for the tool would replace the even payment assumption. |
 | `sublease.costSchedule` | offset 0: 0.083333; offset 1: 0.083333; offset 2: 0.083333; offset 3: 0.083333; offset 4: 0.083333; offset 5: 0.083333; offset 6: 0.083333; offset 7: 0.083333; offset 8: 0.083333; offset 9: 0.083333; offset 10: 0.083333; offset 11: 0.083337 (share of the cost of one matched home per quarter after the match) | Even payment: the one-off matching fee is spread over the contract like the monthly fees. Payment records of the programme would replace this assumption. | A published payment profile for the tool would replace the even payment assumption. |

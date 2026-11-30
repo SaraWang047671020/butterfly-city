@@ -46,6 +46,7 @@ export function toolEffects(
     rentSubsidy: overrides['rentSubsidy'] ?? EMPTY_EFFECTS,
     sublease: overrides['sublease'] ?? EMPTY_EFFECTS,
     holdingTax: overrides['holdingTax'] ?? EMPTY_EFFECTS,
+    urbanRenewal: overrides['urbanRenewal'] ?? EMPTY_EFFECTS,
     childcare: overrides['childcare'] ?? EMPTY_EFFECTS,
     elderCare: overrides['elderCare'] ?? EMPTY_EFFECTS,
   };

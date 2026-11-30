@@ -38,6 +38,8 @@ export const FIXED_TYPE1_IDS: readonly string[] = [
   'childcare.privateFee',
   'care.copayShare',
   'limit.elderCare.copayTopUp.max',
+  'renewal.realBonus',
+  'limit.urbanRenewal.bonusCap.max',
 ];
 
 /** Type 3 gap ids held as fixed values. `migration.threshold`, `.share`, `.exitShare`, `ghost.shareBoth`, `socialHousing.costSchedule` and `sublease.costSchedule` are computed elsewhere. */
@@ -72,6 +74,10 @@ export const FIXED_TYPE3_IDS: readonly string[] = [
   'care.privateCost',
   'care.needShare',
   'care.lag',
+  'renewal.dwellingsPerProject',
+  'renewal.oldDwellingsShare',
+  'renewal.lag',
+  'renewal.subsidyPerProject',
 ];
 
 export type FixedType1Params = Readonly<Record<string, ScalarParameter>>;

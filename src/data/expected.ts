@@ -60,6 +60,8 @@ export const TRACK_FIELDS: Readonly<Record<string, { readonly tool: string; read
   childcarePlaces: { tool: 'childcare', field: 'places' },
   carePlaces: { tool: 'elderCare', field: 'places' },
   careCopayTopUp: { tool: 'elderCare', field: 'copayTopUp' },
+  renewalProjects: { tool: 'urbanRenewal', field: 'projects' },
+  renewalBonusCap: { tool: 'urbanRenewal', field: 'bonusCap' },
   subleaseUnitsMatched: { tool: 'sublease', field: 'unitsMatched' },
   holdingTaxRateLowestTier: { tool: 'holdingTax', field: 'lowestRate' },
   holdingTaxRateHighestTier: { tool: 'holdingTax', field: 'highestRate' },

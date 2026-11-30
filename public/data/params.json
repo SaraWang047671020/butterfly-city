@@ -2235,6 +2235,14 @@
       "source": { "citation": "Taichung City UDD, report on central and city social housing in Taichung (2024-03-08), table 1: central social housing plan 2017-2024, direct-construction allocation, 2nd revision (Executive Yuan 2022-04-07)", "url": "https://www.rdec.taichung.gov.tw/media/1031650/1130308-1-中央與市政府於臺中市境內興建社會住宅執行情形專案報告-都發.pdf" },
       "estimated": { "method": "Allocation of the city in the central plan after the 2nd revision (26,000 units over 8 years) divided by 8; used from 2022. The allocation counts contract awards, not construction starts. No per-year series of starts is published." }
     },
+    "limit.urbanRenewal.bonusCap.max": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "status": "secondary",
+      "source": { "citation": "Urban Renewal Act art. 65: the bonus may not exceed 1.5 times the base floor area", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226" },
+      "estimated": { "method": "The statutory cap; the higher caps of some special cases are not modelled." }
+    },
     "migration.commuteCostPerMinute": {
       "kind": "scalar",
       "value": 30.602311,
@@ -2302,6 +2310,74 @@
       "assumption": "The commute-time term counts as much as each of the other two terms in the destination score.",
       "source": { "citation": "Project assumption of equal weights; no study of destination choice for Taipei was found", "url": ".kiro/specs/data-pipeline/design.md" },
       "estimated": { "method": "Equal weights 1, 1, 1 for time, burden and cost (design gap table). Data that would replace it: a destination-choice study or survey of moves between Taipei City and New Taipei City districts. Not a research result." }
+    },
+    "renewal.dwellingsPerProject": {
+      "kind": "scalar",
+      "value": 225,
+      "unit": "new dwellings per project",
+      "status": "gap",
+      "assumption": "A renewal project in either city builds about 225 dwellings.",
+      "source": { "citation": "Taipei: 72,144 new dwellings from 320 completed projects, 1998-2025 (Taipei Urban Renewal Office via LTN)", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" },
+      "range": {
+        "low": 120,
+        "high": 300,
+        "lowSource": { "citation": "project assumption", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" },
+        "highSource": { "citation": "project assumption", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" }
+      },
+      "estimated": { "method": "72,144 / 320 = 225; used for both cities. Data that would replace it: the dwellings of the approved projects by year." }
+    },
+    "renewal.lag": {
+      "kind": "scalar",
+      "value": 18,
+      "unit": "quarters",
+      "status": "gap",
+      "assumption": "From approval to completion takes about four and a half years.",
+      "source": { "citation": "UR Foundation: mean construction of 3.51 years (Taipei, 89 projects); about one year from approval to the start of construction assumed", "url": "https://www.ur.org.tw/mynews/view/345" },
+      "range": {
+        "low": 14,
+        "high": 24,
+        "lowSource": { "citation": "project assumption", "url": "https://www.ur.org.tw/mynews/view/345" },
+        "highSource": { "citation": "project assumption", "url": "https://www.ur.org.tw/mynews/view/345" }
+      },
+      "estimated": { "method": "3.51 years of construction + 1 year = 18 quarters." }
+    },
+    "renewal.oldDwellingsShare": {
+      "kind": "scalar",
+      "value": 0.67,
+      "unit": "old dwellings as a share of the new ones",
+      "status": "gap",
+      "assumption": "A project replaces two old dwellings for every three new ones (the bonus of 50 % on the base floor area).",
+      "source": { "citation": "Project assumption from the statutory bonus of 1.5 times the base floor area", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" },
+      "range": {
+        "low": 0.5,
+        "high": 0.9,
+        "lowSource": { "citation": "project assumption", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" },
+        "highSource": { "citation": "project assumption", "url": "https://ec.ltn.com.tw/article/breakingnews/5651901" }
+      },
+      "estimated": { "method": "Assumed 1 / 1.5. Data that would replace it: the old and new dwellings of completed projects." }
+    },
+    "renewal.realBonus": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "status": "secondary",
+      "source": { "citation": "Urban Renewal Act art. 65: floor-area bonus up to 1.5 times the base floor area", "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226" },
+      "estimated": { "method": "The cap in force over 2015-2025; renewal.dwellingsPerProject (Taipei completed projects) is read as dwellings at this bonus." }
+    },
+    "renewal.subsidyPerProject": {
+      "kind": "scalar",
+      "value": 5000000,
+      "unit": "TWD of city subsidy per project",
+      "status": "gap",
+      "assumption": "The city subsidises planning and old-building costs of a project by about 5 million TWD.",
+      "source": { "citation": "Project assumption; the city subsidy rules were not read", "url": "data/research/more-policies-2026-11-25.md" },
+      "range": {
+        "low": 0,
+        "high": 10000000,
+        "lowSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" },
+        "highSource": { "citation": "project assumption", "url": "data/research/more-policies-2026-11-25.md" }
+      },
+      "estimated": { "method": "Assumed 5,000,000. Data that would replace it: the renewal subsidies paid per year divided by the projects." }
     },
     "rentSubsidy.lag": {
       "kind": "scalar",

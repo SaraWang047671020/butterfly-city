@@ -143,8 +143,10 @@ describe('engine errors', () => {
     // Real social housing charges of 2015 after the four-quarter Cost_Schedule: 1 + 3/4 + 2/4 + 1/4 quarters.
     // Sublease: 2 cities x 100 homes x 160,000 TWD, on the same four-quarter Cost_Schedule.
     const subleaseQuarter = 2 * 100 * 160_000;
-    const annualBudget = realQuarter * 2.5 + 4 * rentSubsidyQuarter + subleaseQuarter * 2.5;
-    const committed = realQuarter + nTaipei * 70 * unitCost + rentSubsidyQuarter + subleaseQuarter;
+    // Urban renewal: (10 + 5) projects a quarter × 5,000,000 TWD of subsidy, charged in the quarter itself.
+    const renewalQuarter = (10 + 5) * 5_000_000;
+    const annualBudget = realQuarter * 2.5 + 4 * rentSubsidyQuarter + subleaseQuarter * 2.5 + 4 * renewalQuarter;
+    const committed = realQuarter + nTaipei * 70 * unitCost + rentSubsidyQuarter + subleaseQuarter + renewalQuarter;
     expect(result.error.details).toEqual({
       year: 2015,
       annualBudget,

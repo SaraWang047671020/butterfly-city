@@ -131,6 +131,12 @@ function buildEntries(): Record<string, ParameterEntry> {
   p['childcare.publicFee'] = scalar(9_500, { unit: 'TWD per month' });
   p['childcare.placeCost'] = scalar(15_000, { unit: 'TWD per month' });
   p['care.lag'] = scalar(1, { unit: 'quarters' });
+  p['renewal.lag'] = scalar(2, { unit: 'quarters' });
+  p['renewal.dwellingsPerProject'] = scalar(225, { unit: 'dwellings' });
+  p['renewal.oldDwellingsShare'] = scalar(0.67, { unit: 'share' });
+  p['renewal.subsidyPerProject'] = scalar(5_000_000, { unit: 'TWD' });
+  p['renewal.realBonus'] = scalar(50, { unit: 'percent' });
+  p['limit.urbanRenewal.bonusCap.max'] = scalar(50, { unit: 'percent' });
   p['care.valuePerUserMonth'] = scalar(12_000, { unit: 'TWD per month' });
   p['care.copayShare'] = scalar(0.16, { unit: 'share' });
   p['care.privateCost'] = scalar(25_000, { unit: 'TWD per month' });
@@ -222,7 +228,7 @@ function buildEntries(): Record<string, ParameterEntry> {
   }
 
   // Budget ceilings: present for every tool and year, far above any fixture spending.
-  for (const tool of ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax', 'childcare', 'elderCare']) {
+  for (const tool of ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax', 'urbanRenewal', 'childcare', 'elderCare']) {
     for (let year = 2015; year <= 2025; year++) {
       p[`budget.ceiling.${tool}.${year}`] = scalar(1_000_000_000_000_000, { unit: 'TWD' });
     }

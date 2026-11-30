@@ -16,6 +16,7 @@ export const ENGINE_EXTRA_IDS: readonly string[] = [
   'limit.commuterPass.busFareChange.min',
   'limit.commuterPass.busFareChange.max',
   'limit.elderCare.copayTopUp.max',
+  'limit.urbanRenewal.bonusCap.max',
 ];
 
 /** The fixed Omitted_Optional_Ids; every `budget.ceiling.` id is also omitted, by prefix. */

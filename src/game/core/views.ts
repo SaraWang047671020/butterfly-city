@@ -71,6 +71,7 @@ import { scalar } from '../../simulation/params.ts';
 import { citySaving, SUBLEASE_RENT_SHARE_ID } from '../../simulation/rules/sublease.ts';
 import { childcareSaving } from '../../simulation/rules/childcare.ts';
 import { cityCareHouseholds } from '../../simulation/rules/elder-care.ts';
+import { newPerProject, oldPerProject, RENEWAL_LAG_ID } from '../../simulation/rules/urban-renewal.ts';
 import { cityLowUseHomes, HT_FRENCH_SHARE_ID, HT_LOW_TIER_SHARE_ID, revenueChange, vacancyChange } from '../../simulation/rules/holding-tax.ts';
 import { quarterAt, quarterIndex, quarterYear } from '../../simulation/quarter.ts';
 import { affordableValue, refOf } from './checks.ts';
@@ -663,6 +664,7 @@ function fieldView(p: PanelCtx, rule: ToolRule, field: ToolField, area: AreaKey,
     ...(rule.id === 'commuterPass' && (field.id === 'mrtFareChange' || field.id === 'busFareChange')
       ? { fareEffect: fareEffect(p, field.id, real?.value ?? 0, draft?.text ?? null, player) }
       : {}),
+    ...(rule.id === 'urbanRenewal' && field.id === 'projects' ? { renewalEffect: renewalEffect(p, area as CityName, real?.value ?? 0, draft?.text ?? null, player) } : {}),
     ...(rule.id === 'childcare' && field.id === 'places' ? { childcareEffect: childcareEffect(p, area as CityName, real?.value ?? 0, draft?.text ?? null, player) } : {}),
     ...(rule.id === 'elderCare' ? { careEffect: careEffect(p, field.id, area as CityName, draft?.text ?? null) } : {}),
     ...(rule.id === 'holdingTax' ? { holdingTaxEffect: holdingTaxEffect(p, field.id, area as CityName, draft?.text ?? null), tierCap } : {}),
@@ -673,6 +675,28 @@ function fieldView(p: PanelCtx, rule: ToolRule, field: ToolField, area: AreaKey,
 function shownValue(draftText: string | null, player: number | null): number | null {
   const drafted = draftText === null || draftText.trim() === '' ? NaN : Number(draftText);
   return Number.isFinite(drafted) ? drafted : player;
+}
+
+/**
+ * The effect line of the renewal projects field WHEN more projects than real are shown (approved design, section 5):
+ * new dwellings at the player's bonus cap, the completion quarter (planning quarter + `renewal.lag`), the households of
+ * the old buildings who move out, and the dwellings still unfinished at the end of 2025.
+ */
+function renewalEffect(p: PanelCtx, city: CityName, real: number, draftText: string | null, player: number | null): FieldView['renewalEffect'] {
+  const s = p.c.session;
+  const shown = shownValue(draftText, player);
+  if (shown === null || !(shown > real)) return null;
+  const n = shown - real;
+  const bonus = playerValue(s.realTrack, s.diffs, { tool: 'urbanRenewal', field: 'bonusCap', area: city }, p.planning);
+  const dwellings = n * newPerProject(p.rctx, bonus ?? scalar(s.params, 'renewal.realBonus'));
+  const done = quarterIndex(p.planning) + scalar(s.params, RENEWAL_LAG_ID);
+  return {
+    n,
+    dwellings: Math.round(dwellings),
+    quarter: quarterAt(done),
+    old: Math.round(n * oldPerProject(p.rctx)),
+    pending: done > quarterIndex(LAST_QUARTER) ? Math.round(dwellings) : 0,
+  };
 }
 
 /** The effect line of the childcare places field WHEN more places than real are shown (approved design, section 3). */

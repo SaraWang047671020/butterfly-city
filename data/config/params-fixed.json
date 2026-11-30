@@ -1110,6 +1110,32 @@
       "estimated": {
         "method": "The city cannot pay more than the whole central copayment of a general household (16 %), which would make the service free."
       }
+    },
+    "renewal.realBonus": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "status": "secondary",
+      "source": {
+        "citation": "Urban Renewal Act art. 65: floor-area bonus up to 1.5 times the base floor area",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226"
+      },
+      "estimated": {
+        "method": "The cap in force over 2015-2025; renewal.dwellingsPerProject (Taipei completed projects) is read as dwellings at this bonus."
+      }
+    },
+    "limit.urbanRenewal.bonusCap.max": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "status": "secondary",
+      "source": {
+        "citation": "Urban Renewal Act art. 65: the bonus may not exceed 1.5 times the base floor area",
+        "url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0070226"
+      },
+      "estimated": {
+        "method": "The statutory cap; the higher caps of some special cases are not modelled."
+      }
     }
   }
 }

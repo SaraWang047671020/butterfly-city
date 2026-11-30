@@ -45,7 +45,7 @@ import type { ParameterEntry } from './fixtures/index.ts';
 // Small helpers
 // ---------------------------------------------------------------------------
 
-const TOOLS: readonly ToolId[] = ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax', 'childcare', 'elderCare'];
+const TOOLS: readonly ToolId[] = ['socialHousing', 'commuterPass', 'rentSubsidy', 'sublease', 'holdingTax', 'urbanRenewal', 'childcare', 'elderCare'];
 
 function dbl(min: number, max: number): fc.Arbitrary<number> {
   return fc.double({ min, max, noNaN: true, noDefaultInfinity: true });
@@ -369,6 +369,7 @@ export function arbRealTrack(quarters: number, pass: PassSetup = DEFAULT_PASS_SE
             sublease: { unitsMatched },
             // Rates stay on the real track in every generated timeline (not in EDITABLE): lowest <= highest always.
             holdingTax: { lowestRate: { Taipei: 2.4, 'New Taipei': 1.5 }, highestRate: { Taipei: 3.6, 'New Taipei': 1.5 } },
+            urbanRenewal: { projects: { Taipei: 10, 'New Taipei': 5 }, bonusCap: { Taipei: 50, 'New Taipei': 50 } },
             childcare: { allowance: { Taipei: 2500, 'New Taipei': 2500 }, places: { Taipei: 2000, 'New Taipei': 3000 } },
             elderCare: { places: { Taipei: 20000, 'New Taipei': 30000 }, copayTopUp: { Taipei: 0, 'New Taipei': 0 } },
           },

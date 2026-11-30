@@ -3339,6 +3339,16 @@
         "method": "Test fixture: set far above the synthetic real values of the fixture policy track, so the fixture real track stays feasible."
       }
     },
+    "limit.urbanRenewal.bonusCap.max": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
     "migration.commuteCostPerMinute": {
       "kind": "scalar",
       "value": 10,
@@ -3447,6 +3457,120 @@
         "method": "Fixture estimate."
       },
       "assumption": "Fixture assumption."
+    },
+    "renewal.dwellingsPerProject": {
+      "kind": "scalar",
+      "value": 225,
+      "unit": "new dwellings per project",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 120,
+        "high": 300,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "renewal.lag": {
+      "kind": "scalar",
+      "value": 18,
+      "unit": "quarters",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 14,
+        "high": 24,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "renewal.oldDwellingsShare": {
+      "kind": "scalar",
+      "value": 0.67,
+      "unit": "old dwellings as a share of the new ones",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0.5,
+        "high": 0.9,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
+    },
+    "renewal.realBonus": {
+      "kind": "scalar",
+      "value": 50,
+      "unit": "percent of the base floor area",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "verified"
+    },
+    "renewal.subsidyPerProject": {
+      "kind": "scalar",
+      "value": 5000000,
+      "unit": "TWD of city subsidy per project",
+      "source": {
+        "citation": "Test fixture",
+        "url": "https://example.org/fixture"
+      },
+      "status": "gap",
+      "estimated": {
+        "method": "Fixture estimate."
+      },
+      "assumption": "Fixture assumption.",
+      "range": {
+        "low": 0,
+        "high": 10000000,
+        "lowSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        },
+        "highSource": {
+          "citation": "Test fixture",
+          "url": "https://example.org/fixture"
+        }
+      }
     },
     "rentSubsidy.lag": {
       "kind": "scalar",

@@ -181,6 +181,8 @@ export interface FieldView {
    * Fare fields only (more-policies Requirement 3): for a fare cut shown in the field, the ridership rise in percent at
    * the two ends of the elasticity range and the monthly saving of a commuter without a pass, TWD.
    */
+  /** Urban renewal projects (more-policies Requirement 6): extra projects, their net new dwellings, completion, movers. */
+  readonly renewalEffect?: { readonly n: number; readonly dwellings: number; readonly quarter: string; readonly old: number; readonly pending: number } | null;
   /** Childcare places (more-policies Requirement 4): extra places shown and the mean monthly saving of a child household. */
   readonly childcareEffect?: { readonly n: number; readonly saving: number } | null;
   /** Long-term care fields (Requirement 5): the share of need households served and the saving of a served household. */
