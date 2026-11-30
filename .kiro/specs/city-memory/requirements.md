@@ -1,6 +1,6 @@
 # Requirements Document
 
-Draft by Claude Code, 2026-11-30, for the user's approval.
+Drafted by Claude Code; approved by the user on 2026-11-30 (「需求核准，照建議」): the three open questions as proposed (one Mystery_Line adapted to the player's city; CITY CORE in the Quarter_Brief and a City report tab; the proposed thresholds).
 
 ## Introduction
 
