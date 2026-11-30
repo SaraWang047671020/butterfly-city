@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 8 (draft, 2026-11-30): Scene_Database records, Kind C part 3 (disasters, 4.1, 4.2)
+# night-ghosts texts, batch 8 (2026-11-30): Scene_Database records, Kind C part 3 (disasters, 4.1, 4.2)
 
-Drafted by Claude Code for task 6.4 after batch 7 was approved (「第七批核准，保留人影」). Facts and sources from `data/research/night-ghosts-scenes-disasters-memory-2026-11-24.md`, Part 1 (accessed 2026-11-24). The three mine records share the Control Yuan report: 監察院 調查報告「海山、煤山及海一煤礦三大礦災真相、善款管理、罹難及倖存礦工家庭照護等情案」, https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/72322, and its press release of 2025-09-23, https://www.cy.gov.tw/News_Content.aspx?n=125&s=34859 ("CY report", "CY release"). Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 after batch 7 was approved (「第七批核准，保留人影」). Facts and sources from `data/research/night-ghosts-scenes-disasters-memory-2026-11-24.md`, Part 1 (accessed 2026-11-24). The three mine records share the Control Yuan report: 監察院 調查報告「海山、煤山及海一煤礦三大礦災真相、善款管理、罹難及倖存礦工家庭照護等情案」, https://cybsbox.cy.gov.tw/CYBSBoxSSL/edoc/download/72322, and its press release of 2025-09-23, https://www.cy.gov.tw/News_Content.aspx?n=125&s=34859 ("CY report", "CY release"). Approved by the user on 2026-11-30 (「第八批核准」), with the four proposals (no figure at 納莉; 4.1 in 大安區; the 1928 activist unnamed; 海山 74 dead).
 
 Same form as batches 6 and 7. Self-review (task 6.5): no banned term; no victim, miner, patient or prisoner named (proposal 3); casualty figures only from official sources, with the differences between sources stated; no cause beyond the official findings (海一: undetermined); no blame on any person; no horror framing of Hansen's disease; the mine pins are approximate and say so.
 
