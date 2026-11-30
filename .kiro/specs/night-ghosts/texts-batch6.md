@@ -1,6 +1,6 @@
-# night-ghosts texts, batch 6 (draft, 2026-11-30): Scene_Database records, Kind C part 1 (1.1 to 1.9)
+# night-ghosts texts, batch 6 (2026-11-30): Scene_Database records, Kind C part 1 (1.1 to 1.9)
 
-Drafted by Claude Code for task 6.4 after batch 5 was approved (「第五批核准」). Facts and sources from `data/research/night-ghosts-scenes-political-2026-11-24.md` (accessed 2026-11-24). Awaiting the user's approval.
+Drafted by Claude Code for task 6.4 after batch 5 was approved (「第五批核准」). Facts and sources from `data/research/night-ghosts-scenes-political-2026-11-24.md` (accessed 2026-11-24). Approved by the user on 2026-11-30 (「第六批核准」).
 
 Each record holds: the night sign (a description, no words of any person; "figure" only where batch 3 kept it), the Investigation steps (place, fact, source), and the Heritage_Plan text. The shared labels and the heritageNote are those of batch 5. Kind C has no Ghost_Line, no Mission and no invented person.
 
