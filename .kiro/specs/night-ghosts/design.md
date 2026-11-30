@@ -1,6 +1,6 @@
 # Design Document
 
-Approved by the user on 2026-11-24 ("設計核准"), with the `product.md` amendment below (applied). **Revision 2 (draft, 2026-11-30, awaiting approval)** follows requirements revision 2 (approved 2026-11-30, 「需求核准，照建議」): outcome Missions, citizen talks. Changed sections are marked "(revision 2)".
+Approved by the user on 2026-11-24 ("設計核准"), with the `product.md` amendment below (applied). **Revision 2, approved by the user on 2026-11-30 (「設計核准」)** follows requirements revision 2 (approved 2026-11-30, 「需求核准，照建議」): outcome Missions, citizen talks. Changed sections are marked "(revision 2)".
 
 ## Overview
 
