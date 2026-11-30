@@ -28,7 +28,7 @@ import { createDistrictList } from './panels/district-list.ts';
 import { createDistrictPanel } from './panels/district-panel.ts';
 import { createPolicyCards } from './policy/policy-cards.ts';
 import { shortBudgetText } from './budget/budget-bar.ts';
-import { createQuarterBrief, type BriefStoryHook, type GoThere } from './brief/quarter-brief.ts';
+import { createQuarterBrief, type BriefNightHook, type BriefStoryHook, type GoThere } from './brief/quarter-brief.ts';
 import { createCityReport } from './report/city-report.ts';
 import { createDistrictCard } from './district-card.ts';
 import { createTimelineView } from './timeline/timeline-view.ts';
@@ -87,6 +87,14 @@ export interface App {
   addReportTab(name: string, title: string, onShow: (host: HTMLElement) => void): HTMLElement;
   /** The Character's part of the Quarter_Brief (life-story Requirement 5.4). */
   setBriefStory(hook: BriefStoryHook | null): void;
+  /** night-ghosts: the Mission results and the night title of the Quarter_Brief. */
+  setBriefNight(hook: BriefNightHook | null): void;
+  /** night-ghosts: a block inside the Turn_Bar block, after the quarter (Day_Timer, open Missions, Start the day). */
+  addTurnBlock(block: HTMLElement): void;
+  /** night-ghosts: the night places section of the District_Card; returns a refresh function. */
+  setDistrictCardSection(render: ((code: string, host: HTMLElement) => void) | null): () => void;
+  /** night-ghosts: marks the game screen as day or night (the night hides Next quarter for Start the day). */
+  setNight(night: boolean): void;
   /** Renders `controller.screen()` now and after every publish. Returns a detach function. */
   attach(controller: AppController): () => void;
 }
@@ -445,6 +453,20 @@ export function createApp(doc: Document, host: HTMLElement, options: AppOptions)
     },
     menuSection: (name) => menu.section(name),
     setBriefStory: (hook) => quarterBrief.setStory(hook),
+    setBriefNight: (hook) => quarterBrief.setNight(hook),
+    addTurnBlock(block) {
+      // Inside the Turn_Bar panel, as a full row before the disclosure (which moves out on wide screens).
+      const bar = headerHost.querySelector('.turn-bar');
+      if (bar !== null) bar.appendChild(block);
+      else headerHost.insertBefore(block, headerHost.querySelector('.ui-turn-steps'));
+    },
+    setDistrictCardSection(render) {
+      districtCard.setSection(render);
+      return () => districtCard.refreshSection();
+    },
+    setNight(night) {
+      gameScreen.classList.toggle('is-night', night);
+    },
     addTurnButton(label, className, onClick) {
       const b = button(doc, `ui-turn-button ${className}`, label, onClick);
       headerHost.insertBefore(b, headerHost.querySelector('.ui-turn-steps'));

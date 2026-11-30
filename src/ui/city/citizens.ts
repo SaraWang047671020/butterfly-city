@@ -12,6 +12,13 @@ export interface CityCitizen {
   readonly homeCode: string;
   /** The text to show when the player talks to the citizen: the intro and the filled story lines of this quarter. */
   readonly story: () => { readonly paragraphs: readonly string[] };
+  /** night-ghosts Requirement 10A: the talk title and label, the Concern line and a request (accept or decline). */
+  readonly talk?: () => {
+    readonly title: string;
+    readonly kicker: string;
+    readonly line: string | null;
+    readonly request: { readonly text: string; readonly meta: string; readonly accept: string; readonly decline: string; readonly onAccept: () => void } | null;
+  };
 }
 
 export const TALK_DISTANCE = 4;

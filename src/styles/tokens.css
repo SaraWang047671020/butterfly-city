@@ -118,10 +118,24 @@
   --focus-ring-offset: 2px;
   --focus-ring: var(--focus-ring-width) solid var(--color-focus);
 
+  /* night-ghosts (approved Design_Proposal 2026-11-30): phase badges, the Day_Timer, the "invented" and "fact" labels,
+     Mission results. Always paired with words. */
+  --night-day-bg: #ffe5a3;
+  --night-day-ink: #2b1d00;
+  --night-night-bg: #2b3566;
+  --night-night-ink: #dfe6ff;
+  --night-night-line: #5b6bb0;
+  --night-timer: #ffd27a;
+  --night-invented: #c9a7ff;
+  --night-fact: #e8dcc0;
+  --night-mission: #ffb347;
+
   /* Motion */
   --motion-fast: 120ms;
   --motion-base: 200ms;
   --motion-slow: 400ms;
+  /* The Day_Timer bar moves once a second (night-ghosts). */
+  --motion-timer: 1000ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -129,6 +143,7 @@
     --motion-fast: 0ms;
     --motion-base: 0ms;
     --motion-slow: 0ms;
+    --motion-timer: 0ms;
   }
 }
 
@@ -156,6 +171,14 @@
   --city-road: #14161f;
   --city-ghost: #dcebff;
   --city-ghost-eye: #0a0e28;
+  /* night-ghosts (approved Design_Proposal 2026-11-30): the day light, the Mission ghosts and a swallowed district. */
+  --city-day-sky: #7ea6d6;
+  --city-day-fog: #9db8da;
+  --city-day-ambient-sky: #e8eeff;
+  --city-day-ambient-ground: #5a5e6c;
+  --city-day-sun: #fff1d6;
+  --city-mission-ghost: #ffb347;
+  --city-swallow: #04050d;
   --city-tyre: #111114;
   --city-glass: #1c2433;
   --city-headlight: #fff1c4;

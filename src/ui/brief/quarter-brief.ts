@@ -29,9 +29,16 @@ export interface BriefStoryHook {
   readonly actions: () => readonly HTMLElement[];
 }
 
+/** night-ghosts: the Mission results part of the brief and its night title (Design_Proposal section 3). */
+export interface BriefNightHook {
+  readonly build: (quarter: QuarterKey) => HTMLElement | null;
+  readonly title: (quarter: QuarterKey) => string | null;
+}
+
 export interface QuarterBrief extends Component<QuarterBriefProps> {
   readonly root: HTMLDialogElement;
   setStory(hook: BriefStoryHook | null): void;
+  setNight(hook: BriefNightHook | null): void;
 }
 
 /** Text of one Brief_Item. Pure; exported for tests. */
@@ -68,6 +75,7 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
   dialog.root.classList.add('ui-brief-dialog');
   let shownKey: string | null = null;
   let story: BriefStoryHook | null = null;
+  let night: BriefNightHook | null = null;
 
   const close = (): void => {
     shownKey = null;
@@ -125,6 +133,8 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
       list.append(li);
     }
     if (brief.items.length > 0) body.append(list);
+    const results = night?.build(brief.quarter) ?? null;
+    if (results !== null) body.append(results);
     const rule = doc.createElement('p');
     rule.className = 'ui-brief__rule';
     rule.textContent = B.rule;
@@ -146,6 +156,9 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
     setStory(hook) {
       story = hook;
     },
+    setNight(hook) {
+      night = hook;
+    },
     update({ brief, blocked }) {
       if (brief === null || blocked) {
         if (brief === null) close();
@@ -161,7 +174,7 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
       shownKey = key;
       dialog.open({
         kicker: B.kicker,
-        title: quarterLabel(brief.quarter),
+        title: night?.title(brief.quarter) ?? quarterLabel(brief.quarter),
         body: build(brief),
         actions: [...(story?.actions() ?? []), next],
         opener: null,

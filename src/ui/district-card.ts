@@ -16,6 +16,10 @@ export interface DistrictCardProps {
 
 export interface DistrictCard extends Component<DistrictCardProps> {
   readonly root: HTMLElement;
+  /** night-ghosts: a section before the buttons, filled by the caller for the shown district (night places). */
+  setSection(render: ((code: string, host: HTMLElement) => void) | null): void;
+  /** Re-renders the section for the shown district (after a change outside the game view). */
+  refreshSection(): void;
   /** The district the card shows, or null when it is hidden. */
   shown(): string | null;
 }
@@ -70,7 +74,10 @@ export function createDistrictCard(doc: Document, actions: UiActions, on: { read
   report.className = 'dialog__button';
   report.textContent = K.report;
   buttons.append(walk, report);
-  root.append(head, rows, housing, buttons);
+  const section = doc.createElement('div');
+  section.className = 'ui-district-card__night';
+  let renderSection: ((code: string, host: HTMLElement) => void) | null = null;
+  root.append(head, rows, housing, section, buttons);
 
   let code: string | null = null;
   let closedFor: string | null = null;
@@ -88,6 +95,14 @@ export function createDistrictCard(doc: Document, actions: UiActions, on: { read
   return {
     root,
     shown: () => (root.hidden ? null : code),
+    setSection(render) {
+      renderSection = render;
+      this.refreshSection();
+    },
+    refreshSection() {
+      if (code === null || renderSection === null) section.replaceChildren();
+      else renderSection(code, section);
+    },
     update({ panel, construction }) {
       const d = panel.district;
       if (d === null || panel.mode === 'prompt') {
@@ -121,6 +136,7 @@ export function createDistrictCard(doc: Document, actions: UiActions, on: { read
         items.push(dt, dd);
       }
       rows.replaceChildren(...items);
+      if (renderSection !== null) renderSection(d.code, section);
       const mine = construction.filter((r) => r.district === d.code);
       housing.hidden = mine.length === 0;
       setText(

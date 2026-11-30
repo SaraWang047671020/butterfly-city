@@ -40,6 +40,7 @@ import { mountCityView, type CityCitizen, type CityView, type SiteView } from '.
 import { formatNumber } from './ui/format/number.ts';
 import { UI_STRINGS, fillTemplate, quarterLabel, unitLabel, LOCALE } from './ui/strings.ts';
 import type { MapDistrictView, MapViewModel } from './types/view.ts';
+import { mountNight, type NightMount } from './night-main.ts';
 
 const BASE_URL = import.meta.env.BASE_URL;
 /** The life-story screens are mounted (the Fast-forward stop is on only when the Life_Event dialog can ask). */
@@ -70,6 +71,12 @@ let city: CityView | null = null;
 let controller: GameController | null = null;
 /** The player's Character next to the game (play-loop task 5); null when the character files did not load. */
 let life: LifeController | null = null;
+/** night-ghosts: the day and the night; null when the night files did not load. */
+let nightMount: NightMount | null = null;
+/** Re-checks whether a Life_Event can open (set by the life story; called when the night ends). */
+let refreshStory: () => void = () => {};
+/** Labels of the Walk_Mode prompt next to a place (the C and memorial labels come from scenes.json). */
+const placeButtons = { A: UI_STRINGS.night.talk, B: UI_STRINGS.night.talk, C: '', memorial: '' };
 
 /** localStorage adapter, or null when access throws (private mode, blocked storage). */
 function storagePort(): StoragePort | null {
@@ -115,6 +122,7 @@ function citizensOf(data: LoadedData, story: StoryFiles, ctl: () => GameControll
     id: persona.id,
     name: persona.name,
     homeCode: persona.homeCode,
+    talk: () => nightMount?.talk(persona.id) ?? { title: persona.name, kicker: '', line: null, request: null },
     story: () => {
       const session = ctl()?.storySession() ?? null;
       const ranges = session?.computed?.ranges ?? [];
@@ -171,7 +179,10 @@ async function start(): Promise<void> {
     scheduler: { defer: (fn) => window.setTimeout(fn, 0) },
     demo: demoPort(data),
     // A new game asks for a new Character (play-loop Requirement 2.1).
-    onNewGame: () => life?.clearCharacter(),
+    onNewGame: () => {
+      life?.clearCharacter();
+      nightMount?.reset();
+    },
     // Fast-forward stops before a quarter with a Life_Event (life-story Requirement 7.3); the Life_Event dialog then asks.
     lifeEventAhead: (s) => (storyUi && life !== null ? life.lifeEventAhead(s) : false),
   });
@@ -267,6 +278,8 @@ async function start(): Promise<void> {
     },
     accessibleName,
     citizens: story.ok ? citizensOf(data, story.value, () => controller) : [],
+    openPlace: (id) => nightMount?.openPlace(id),
+    placePrompt: { text: '{place}', button: placeButtons },
   });
   const cityView = city;
   // Menu (☰, approved design 2026-11-24): "Walk the streets" goes to "You and the city", the view toggles to "View"
@@ -564,15 +577,38 @@ async function start(): Promise<void> {
           !creation.isOpen() &&
           !guide.running() &&
           !ending!.root.open &&
-          !myStory.root.open;
+          !myStory.root.open &&
+          // A Life_Event belongs to the day (night-ghosts): it waits for Start the day.
+          !(nightMount?.isNight() ?? false);
         eventDialog.update(free);
         ending!.update(free && !eventDialog.isOpen());
       };
       lifeCtl.subscribe(renderStory);
       ctl.subscribe(renderStory);
+      refreshStory = renderStory;
       storyUi = true;
       renderStoryNow();
     }
+  }
+  // night-ghosts (task 9): the day and the night, Missions, the night places and the City_Archive.
+  nightMount = await mountNight({
+    doc: document,
+    host,
+    base: BASE_URL,
+    lang: LOCALE,
+    data,
+    ctl,
+    app,
+    city: cityView,
+    citizens: story.ok ? story.value.citizens : null,
+    port: storagePort(),
+    districtName: (code) => districtNameOf.get(code) ?? code,
+    onPhase: () => refreshStory(),
+  });
+  if (nightMount !== null) {
+    const labels = await fetch(`${BASE_URL}data/scenes.json`).then((r) => r.json() as Promise<{ labels: Record<string, Record<string, string>> }>);
+    placeButtons.C = labels.labels['investigate']?.[LOCALE] ?? '';
+    placeButtons.memorial = labels.labels['memorial.kind']?.[LOCALE] ?? '';
   }
   app.attach(ctl);
 }

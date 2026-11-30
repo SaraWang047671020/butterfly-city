@@ -224,7 +224,7 @@ export interface FolkloreScene extends SceneBase {
   readonly today: LocalText;
   readonly flag: boolean;
   readonly sources: readonly Citation[];
-  readonly ghost: { readonly lines: string; readonly theme: 'transit' | null };
+  readonly ghost: { readonly lines: string; readonly theme: 'transit' | null; readonly name?: LocalText };
 }
 export interface LocalMemoryScene extends SceneBase {
   readonly kind: 'B';

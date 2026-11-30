@@ -244,6 +244,11 @@ function baselineOf(s: GameSession): Baseline {
   return result;
 }
 
+/** Central Sim_States of the real track by quarter index (night-ghosts: Mission Outcomes); null when the run failed. */
+export function realRunStates(s: GameSession): readonly SimState[] | null {
+  return baselineOf(s).states;
+}
+
 interface Ctx {
   readonly data: LoadedData;
   readonly session: GameSession;

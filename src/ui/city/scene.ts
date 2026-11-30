@@ -12,6 +12,8 @@ export interface CityScene {
   readonly scene: THREE.Scene;
   readonly camera: THREE.PerspectiveCamera;
   readonly moon: THREE.DirectionalLight;
+  /** night-ghosts Requirement 2.1: 0 is the night look (the city as before), 1 the day light; values between blend. */
+  setDaylight(t: number): void;
   resize(width: number, height: number): void;
   setQuality(q: QualityLevel): void;
   dispose(): void;
@@ -40,7 +42,8 @@ export function createScene(host: HTMLElement, tokens: CityTokens, quality: Qual
 
   const camera = new THREE.PerspectiveCamera(45, 1, 1, 6000);
 
-  scene.add(new THREE.HemisphereLight(tokens.color('--city-ambient-sky'), tokens.color('--city-ambient-ground'), 1.1));
+  const ambient = new THREE.HemisphereLight(tokens.color('--city-ambient-sky'), tokens.color('--city-ambient-ground'), 1.1);
+  scene.add(ambient);
   const moon = new THREE.DirectionalLight(tokens.color('--city-moon-light'), 1.1);
   moon.position.set(-400, 600, -300);
   moon.shadow.mapSize.set(2048, 2048);
@@ -66,9 +69,8 @@ export function createScene(host: HTMLElement, tokens: CityTokens, quality: Qual
   }
   const starGeo = new THREE.BufferGeometry();
   starGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  scene.add(
-    new THREE.Points(starGeo, new THREE.PointsMaterial({ color: tokens.color('--city-stars'), size: 3, sizeAttenuation: false, fog: false })),
-  );
+  const stars = new THREE.Points(starGeo, new THREE.PointsMaterial({ color: tokens.color('--city-stars'), size: 3, sizeAttenuation: false, fog: false, transparent: true }));
+  scene.add(stars);
 
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(8000, 8000),
@@ -85,12 +87,45 @@ export function createScene(host: HTMLElement, tokens: CityTokens, quality: Qual
   };
   setQuality(quality);
 
+  // Day and night (night-ghosts): the night colours are the tokens above; the day colours are the --city-day-* tokens.
+  const night = {
+    sky: tokens.color('--city-sky'),
+    fog: tokens.color('--city-fog'),
+    ambientSky: tokens.color('--city-ambient-sky'),
+    ambientGround: tokens.color('--city-ambient-ground'),
+    light: tokens.color('--city-moon-light'),
+  };
+  const day = {
+    sky: tokens.color('--city-day-sky'),
+    fog: tokens.color('--city-day-fog'),
+    ambientSky: tokens.color('--city-day-ambient-sky'),
+    ambientGround: tokens.color('--city-day-ambient-ground'),
+    light: tokens.color('--city-day-sun'),
+  };
+  const sky = new THREE.Color();
+  const setDaylight = (t: number) => {
+    const k = Math.min(1, Math.max(0, t));
+    sky.copy(night.sky).lerp(day.sky, k);
+    scene.background = sky;
+    (scene.fog as THREE.FogExp2).color.copy(night.fog).lerp(day.fog, k);
+    (scene.fog as THREE.FogExp2).density = 0.0016 - 0.0011 * k;
+    ambient.color.copy(night.ambientSky).lerp(day.ambientSky, k);
+    ambient.groundColor.copy(night.ambientGround).lerp(day.ambientGround, k);
+    ambient.intensity = 1.1 + 0.4 * k;
+    moon.color.copy(night.light).lerp(day.light, k);
+    moon.intensity = 1.1 + 0.9 * k;
+    (stars.material as THREE.PointsMaterial).opacity = 1 - k;
+    stars.visible = k < 0.99;
+    moonBall.visible = k < 0.5;
+  };
+
   return {
     renderer,
     labels,
     scene,
     camera,
     moon,
+    setDaylight,
     resize(width, height) {
       camera.aspect = width / Math.max(1, height);
       camera.updateProjectionMatrix();

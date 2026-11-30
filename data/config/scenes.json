@@ -780,7 +780,11 @@
    ],
    "ghost": {
     "lines": "5.2",
-    "theme": "transit"
+    "theme": "transit",
+    "name": {
+     "zh-Hant": "招計程車的乘客",
+     "en": "the passenger who hails a taxi"
+    }
    }
   },
   {
@@ -1122,7 +1126,11 @@
    ],
    "ghost": {
     "lines": "5.3.23",
-    "theme": "transit"
+    "theme": "transit",
+    "name": {
+     "zh-Hant": "路邊的老婆婆",
+     "en": "the old woman by the road"
+    }
    }
   },
   {
@@ -1158,7 +1166,11 @@
    ],
    "ghost": {
     "lines": "5.3.24",
-    "theme": "transit"
+    "theme": "transit",
+    "name": {
+     "zh-Hant": "山上的霧",
+     "en": "the mountain fog"
+    }
    }
   },
   {
@@ -1194,7 +1206,11 @@
    ],
    "ghost": {
     "lines": "5.3.25",
-    "theme": "transit"
+    "theme": "transit",
+    "name": {
+     "zh-Hant": "海風裡的遊魂",
+     "en": "the wanderer in the sea wind"
+    }
    }
   },
   {

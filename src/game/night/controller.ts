@@ -47,6 +47,8 @@ export interface NightControllerDeps {
   readonly store: NightStorePort;
   readonly subscribeGame: (listener: () => void) => () => void;
   readonly newSeed?: () => number;
+  /** Model_Ghosts shown in a district at night (the City_View figures); default: the ghost count of the state. */
+  readonly modelGhosts?: (district: string) => number;
 }
 
 export interface MissionView {
@@ -106,6 +108,11 @@ export class NightController {
     });
     this.state = this.restore(deps.store.read()) ?? fresh(this.newSeed());
     deps.subscribeGame(() => this.publish());
+  }
+
+  /** The seed of this game's offers and lines. */
+  get seed(): number {
+    return this.state.seed;
   }
 
   private newSeed(): number {
@@ -292,7 +299,7 @@ export class NightController {
     const night = this.state.phase === 'night' ? this.state.night : null;
     const failed = night === null ? [] : failedIn(this.state.missions, w, night);
     const central = this.deps.session()?.computed?.central.find((s) => s.quarter === night);
-    const model = (d: string) => Number(central?.values['ghostCount']?.[d] ?? 0);
+    const model = this.deps.modelGhosts ?? ((d: string) => Number(central?.values['ghostCount']?.[d] ?? 0));
     const districtsOf = (city: string) => this.deps.districts.filter((d) => d.city === city).map((d) => d.code);
     const ghosts = night === null ? [] : missionGhosts(failed, districtsOf, model);
     return {

@@ -24,6 +24,8 @@ import { readTokens } from './tokens.ts';
 import { buildModels, createTraffic, moverMaterial } from './traffic.ts';
 import { AVATAR_RADIUS, createWalker, nearestFree } from './walk.ts';
 import { createCitizens, type CityCitizen } from './citizens.ts';
+import { createNightLayer, type NightPlace, type NightPlaceKind } from './night-layer.ts';
+import type { FigureId } from './ghost-art.ts';
 
 export type { CityCitizen } from './citizens.ts';
 import { createDialogManager } from '../a11y/dialog.ts';
@@ -33,6 +35,16 @@ import { METRO_DATA } from './metro/station-data.ts';
 import type { MetroStation } from './metro/types.ts';
 
 export type CityMode = 'overview' | 'walk';
+
+/** A place of the Scene_Database for the City_View (night-ghosts). */
+export interface CityNightPlace {
+  readonly id: string;
+  readonly kind: NightPlaceKind;
+  readonly name: string;
+  readonly lat: number;
+  readonly lon: number;
+  readonly figure: FigureId | null;
+}
 
 export type { QualityLevel } from './scene.ts';
 
@@ -95,6 +107,10 @@ export interface CityViewOptions {
   readonly citizens?: readonly CityCitizen[];
   /** Called when the mode changes, also when Escape leaves Walk_Mode (city-3d 8.1). */
   readonly onModeChange?: (mode: CityMode) => void;
+  /** night-ghosts: opens a place of the Scene_Database (from the Walk_Mode prompt). */
+  readonly openPlace?: (id: string) => void;
+  /** night-ghosts: the prompt next to a place in Walk_Mode; {place} is filled; the button label by kind. */
+  readonly placePrompt?: { readonly text: string; readonly button: Readonly<Record<NightPlaceKind, string>> };
 }
 
 /** Where a Go_There_Action puts the Avatar: next to the player's social housing site, at the metro exit, or the centre. */
@@ -119,6 +135,14 @@ export interface CityView {
   setAvatar(look: { readonly colour: string; readonly body: string; readonly hair: string }): void;
   /** The household other than the Character, standing at the home (play-loop task 7.3). */
   setHousehold(home: string | null, members: readonly { readonly kind: string; readonly colour: string }[]): void;
+  /** night-ghosts Requirement 2.1: day light or the night look; `instant` skips the transition (reduced motion). */
+  setPhase(phase: 'day' | 'night', instant: boolean): void;
+  /** night-ghosts: the places shown (Memorial_Points of a later quarter are left out by the caller). */
+  setNightPlaces(places: readonly CityNightPlace[]): void;
+  /** night-ghosts: Mission_Ghosts per district, swallowed districts and the Heritage_Plan. */
+  setNightState(state: { readonly missionGhosts: readonly { readonly district: string; readonly count: number }[]; readonly swallowed: readonly string[]; readonly heritage: readonly string[] }): void;
+  /** night-ghosts: Walk_Mode next to a place of the Scene_Database. */
+  walkToPlace(id: string): void;
   /** Viewport position of a district's centre, a little above the ground; null when behind the camera (District_Card). */
   project(code: string): { readonly x: number; readonly y: number } | null;
   readonly mode: () => CityMode;
@@ -144,7 +168,7 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
     p.className = 'city-fallback';
     p.textContent = o.strings.fallback;
     root.appendChild(p);
-    return { root, webgl: false, update() {}, setPaused() {}, setQuality() {}, setMode() {}, setSites() {}, walkTo() {}, setAvatar() {}, setHousehold() {}, project: () => null, mode: () => 'overview', dispose: () => root.remove() };
+    return { root, webgl: false, update() {}, setPaused() {}, setQuality() {}, setMode() {}, setSites() {}, walkTo() {}, setAvatar() {}, setHousehold() {}, setPhase() {}, setNightPlaces() {}, setNightState() {}, walkToPlace() {}, project: () => null, mode: () => 'overview', dispose: () => root.remove() };
   }
 
   const canvas = s.renderer.domElement;
@@ -287,12 +311,36 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
     if (nearCitizen === null) return;
     const body = doc.createElement('div');
     body.className = 'city-talk-body';
-    for (const text of nearCitizen.story().paragraphs) {
+    const extra = nearCitizen.talk?.() ?? null;
+    const para = (text: string, cls = '') => {
       const p = doc.createElement('p');
+      if (cls !== '') p.className = cls;
       p.textContent = text;
       body.appendChild(p);
+    };
+    if (extra?.line != null) para(extra.line, 'night-say');
+    for (const text of nearCitizen.story().paragraphs) para(text);
+    const actions: HTMLElement[] = [];
+    const req = extra?.request ?? null;
+    if (req !== null) {
+      para(req.text, 'night-say');
+      para(req.meta, 'night-small');
+      const no = doc.createElement('button');
+      no.type = 'button';
+      no.className = 'dialog__button';
+      no.textContent = req.decline;
+      no.addEventListener('click', () => dialog.close());
+      const yes = doc.createElement('button');
+      yes.type = 'button';
+      yes.className = 'dialog__button dialog__button--primary';
+      yes.textContent = req.accept;
+      yes.addEventListener('click', () => {
+        req.onAccept();
+        dialog.close();
+      });
+      actions.push(no, yes);
     }
-    dialog.open({ title: nearCitizen.name, body, opener: talkButton });
+    dialog.open({ title: extra?.title ?? nearCitizen.name, kicker: extra?.kicker, body, actions, opener: talkButton });
   };
   talkButton.addEventListener('click', openTalk);
   const rand = mulberry32(20151);
@@ -304,6 +352,45 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
     rand,
   );
   const indexOf = new Map(statics.map((d, i) => [d.code, i]));
+  // --- night (night-ghosts): places of the Scene_Database, Mission_Ghosts, swallowed districts, day light
+  let nightPlaces: NightPlace[] = [];
+  const night = createNightLayer(
+    s.scene,
+    (code) => districts.byCode.get(code)?.center ?? null,
+    (code) => {
+      // The nearest Kind A place within 3 km (about 30 scene units) of the district centre, else none.
+      const c = districts.byCode.get(code)?.center;
+      if (c === undefined) return null;
+      let best: THREE.Vector3 | null = null;
+      let bestD = 30;
+      for (const p of nightPlaces) {
+        if (p.kind !== 'A') continue;
+        const d = Math.hypot(p.x - c.x, p.z - c.z);
+        if (d < bestD) {
+          bestD = d;
+          best = new THREE.Vector3(p.x, c.y, p.z);
+        }
+      }
+      return best;
+    },
+    tokens,
+    mulberry32(1947),
+  );
+  let daylight = 1;
+  let daylightTarget = 1;
+  s.setDaylight(daylight);
+  let nearPlace: NightPlace | null = null;
+  const placePrompt = doc.createElement('div');
+  placePrompt.className = 'city-prompt city-place-prompt';
+  placePrompt.hidden = true;
+  const placeText = doc.createElement('span');
+  const placeButton = doc.createElement('button');
+  placeButton.type = 'button';
+  placePrompt.append(placeText, placeButton);
+  root.appendChild(placePrompt);
+  placeButton.addEventListener('click', () => {
+    if (nearPlace !== null) o.openPlace?.(nearPlace.id);
+  });
   const rig = createCamera(s.camera, canvas, boundsOf(inputs.flatMap((p) => p.polygons)));
 
   // --- state
@@ -402,6 +489,8 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
       prompt.hidden = true;
       nearCitizen = null;
       talk.hidden = true;
+      nearPlace = null;
+      placePrompt.hidden = true;
       rig.controls.enabled = true;
       rig.flyTo(walker.position.clone(), 200, tokens.seconds('--city-motion-flight'));
     }
@@ -514,6 +603,15 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
         prompt.hidden = st === null;
         if (st !== null) promptText.textContent = o.strings.metro.prompt.replace('{station}', stationName(st));
       }
+      const place = night.near(walker.position.x, walker.position.z);
+      if (place !== nearPlace) {
+        nearPlace = place;
+        placePrompt.hidden = place === null || o.placePrompt === undefined;
+        if (place !== null && o.placePrompt !== undefined) {
+          placeText.textContent = o.placePrompt.text.replace('{place}', place.name);
+          placeButton.textContent = o.placePrompt.button[place.kind];
+        }
+      }
       const who = citizens.near(walker.position.x, walker.position.z);
       if (who !== nearCitizen) {
         nearCitizen = who;
@@ -532,6 +630,12 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
     buildings.step(dt, heightDuration > 0 ? 4 / heightDuration : Infinity);
     if (motion()) traffic.step(dt, time);
     ghosts.step(time, motion());
+    if (daylight !== daylightTarget) {
+      // The transition takes about two seconds (instant under reduced motion, set by the caller).
+      daylight = daylightTarget > daylight ? Math.min(daylightTarget, daylight + dt / 2) : Math.max(daylightTarget, daylight - dt / 2);
+      s.setDaylight(daylight);
+    }
+    night.step(time, motion(), s.camera, mode === 'walk' ? walker.position : null);
     landmarks.step(time, motion());
     // In Walk_Mode only the Landmarks around the Avatar are named.
     landmarks.setLabelVisibility(s.camera, mode === 'walk' ? 45 : undefined);
@@ -755,6 +859,36 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
       return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height };
     },
     mode: () => mode,
+    setPhase(phase, instant) {
+      daylightTarget = phase === 'day' ? 1 : 0;
+      if (instant) {
+        daylight = daylightTarget;
+        s.setDaylight(daylight);
+      }
+      ghosts.setShown(phase === 'night');
+      night.setNight(phase === 'night');
+    },
+    setNightPlaces(list) {
+      nightPlaces = list.map((p) => {
+        // The real pin; only the Avatar is moved to free ground when it walks there.
+        const [x, z] = project([p.lon, p.lat]);
+        return { id: p.id, kind: p.kind, name: p.name, figure: p.figure, x, z };
+      });
+      night.setPlaces(nightPlaces);
+    },
+    setNightState(state) {
+      night.setMissionGhosts(state.missionGhosts);
+      night.setSwallowed(state.swallowed);
+      night.setHeritage(state.heritage);
+    },
+    walkToPlace(id) {
+      const p = nightPlaces.find((x) => x.id === id);
+      if (p === undefined) return;
+      if (mode !== 'walk') setMode('walk');
+      const [wx, wz] = nearestFree(collider, p.x + 2, p.z + 2, 0.5, 12) ?? [p.x + 2, p.z + 2];
+      walker.start(wx, wz, 0);
+      canvas.focus();
+    },
     setQuality(q) {
       quality = q;
       applyQuality();

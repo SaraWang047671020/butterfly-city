@@ -75,6 +75,8 @@ export interface GhostLayer {
   setCounts(counts: readonly (number | null)[]): void;
   /** Shows min(12, count) butterflies above each district. */
   setButterflies(counts: readonly number[]): void;
+  /** night-ghosts Requirement 2.2: the simulation's ghosts appear in the Night_Phase only. */
+  setShown(on: boolean): void;
   /** Street level (Walk_Mode): figures drift a few metres above the streets instead of high above the district. */
   setStreetLevel(on: boolean): void;
   step(time: number, moving: boolean): void;
@@ -110,7 +112,19 @@ export function createGhosts(scene: THREE.Scene, centers: readonly THREE.Vector3
     }),
   );
   let lift = 0;
+  let shown = true;
+  let lastCounts: readonly (number | null)[] = [];
+  const applyCounts = () => {
+    perDistrict.forEach((list, d) => {
+      const n = shown ? Math.min(MAX_GHOSTS_PER_DISTRICT, Math.max(0, Math.round(lastCounts[d] ?? 0))) : 0;
+      list.forEach((g, k) => (g.sprite.visible = k < n));
+    });
+  };
   return {
+    setShown(on) {
+      shown = on;
+      applyCounts();
+    },
     setStreetLevel(on) {
       // The sky figures float 70 to 110 units up; at street level they hover 2 to 6 units above the ground.
       lift = on ? -1 : 0;
@@ -122,10 +136,8 @@ export function createGhosts(scene: THREE.Scene, centers: readonly THREE.Vector3
       });
     },
     setCounts(counts) {
-      perDistrict.forEach((list, d) => {
-        const n = Math.min(MAX_GHOSTS_PER_DISTRICT, Math.max(0, Math.round(counts[d] ?? 0)));
-        list.forEach((g, k) => (g.sprite.visible = k < n));
-      });
+      lastCounts = counts;
+      applyCounts();
     },
     step(time, moving) {
       for (const list of perDistrict) {
