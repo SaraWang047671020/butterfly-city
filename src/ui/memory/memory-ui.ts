@@ -17,6 +17,8 @@ const STAGES = ['normal', 'dissonance', 'absence', 'echo', 'reveal'] as const;
 const AVERAGES = ['rentBurden', 'livingCostBurden', 'commuteTime'] as const;
 const ZH = LOCALE === 'zh-Hant';
 const LIST_SEP = ZH ? '、' : ', ';
+/** A label inside an English sentence starts in lower case ("average rent burden"); acronyms stay. */
+const mid = (s: string): string => (ZH || s.length < 2 || s[1] === s[1]!.toUpperCase() ? s : s[0]!.toLowerCase() + s.slice(1));
 
 export interface MemoryUiDeps {
   /** The view handed to the last publish (never rebuilt here). */
@@ -129,7 +131,7 @@ export function createMemoryUi(doc: Document, d: MemoryUiDeps): MemoryUi {
           const a = core.averages[city]?.[id];
           if (a === undefined) continue;
           box.append(
-            el(doc, 'span', 'memory-core__line', fillTemplate(t('core.averageRow'), { city: cityLabel(city), unit: averageName(id), value: averageValue(id, a.player), real: averageValue(id, a.real) })),
+            el(doc, 'span', 'memory-core__line', fillTemplate(t('core.averageRow'), { city: cityLabel(city), unit: mid(averageName(id)), value: averageValue(id, a.player), real: averageValue(id, a.real) })),
           );
         }
       }
@@ -172,7 +174,7 @@ export function createMemoryUi(doc: Document, d: MemoryUiDeps): MemoryUi {
       const q = a.reached[s];
       if (q === undefined) continue;
       const values: Record<string, string> = { quarter: quarterLabel(q), district, persons: persons(groupAt(q)) };
-      if (s === 'echo') Object.assign(values, { recordQuarter: first === undefined ? '' : quarterLabel(first.quarter), tool: first === undefined ? '' : d.toolName(first.tool) });
+      if (s === 'echo') Object.assign(values, { recordQuarter: first === undefined ? '' : quarterLabel(first.quarter), tool: first === undefined ? '' : mid(d.toolName(first.tool)) });
       const p = el(doc, 'div', 'memory-row');
       const line = el(doc, 'p', 'memory-row__head');
       line.append(stagePill(s), doc.createTextNode(fillTemplate(t(`anomalies.${s}`), values)));
@@ -209,7 +211,7 @@ export function createMemoryUi(doc: Document, d: MemoryUiDeps): MemoryUi {
             doc,
             'p',
             'memory-small',
-            fillTemplate(t('records.after'), { quarter: quarterLabel(after.quarter), city: cityLabel(city), unit: averageName(id), delta: formatNumber(Math.abs(avg[id]), 2), n: String(r.reached.length), persons: persons(after.persons) }),
+            fillTemplate(t('records.after'), { quarter: quarterLabel(after.quarter), city: cityLabel(city), unit: mid(averageName(id)), delta: formatNumber(Math.abs(avg[id]), 2), n: String(r.reached.length), persons: persons(after.persons) }),
           ),
         );
       }
@@ -227,7 +229,7 @@ export function createMemoryUi(doc: Document, d: MemoryUiDeps): MemoryUi {
     const city = d.cityOf(code);
     const from = a?.reached.normal ?? v.quarter ?? '2015Q1';
     const reached = recordsReaching(v, code);
-    const tools = [...new Set(reached.map((r) => r.tool))].map(d.toolName);
+    const tools = [...new Set(reached.map((r) => r.tool))].map((x) => mid(d.toolName(x)));
     return {
       district: d.districtName(code),
       city: cityLabel(city),
@@ -301,7 +303,7 @@ export function createMemoryUi(doc: Document, d: MemoryUiDeps): MemoryUi {
   };
 
   // ---- the Truth_Choice -------------------------------------------------------------------------------------------------
-  const toolsText = (v: MemoryView, o: TruthOption) => v.tools[o].map(d.toolName).join(LIST_SEP);
+  const toolsText = (v: MemoryView, o: TruthOption) => v.tools[o].map((x) => mid(d.toolName(x))).join(LIST_SEP);
   const outcomeBox = (v: MemoryView): HTMLElement => {
     const c = v.choice!;
     const box = el(doc, 'div', 'memory-outcome');

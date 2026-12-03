@@ -38,4 +38,4 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 7.3 Night marker (drawn figure) and its District_Card entry; the Mystery_Line Investigation and the Truth_Choice dialog
   - [x] 7.4 Wiring (`src/memory-main.ts` or the night wiring), the approved texts in the Data_File
 
-- [ ] 8. Finish: neutrality review of every shown text; browser checks (1280 and 360 px, keyboard, reduced motion, both languages, without WebGL, a game that reaches the Truth_Choice); docs (`product.md`, `structure.md`); KIRO-LOG
+- [x] 8. Finish: neutrality review of every shown text; browser checks (1280 and 360 px, keyboard, reduced motion, both languages, without WebGL, a game that reaches the Truth_Choice); docs (`product.md`, `structure.md`); KIRO-LOG
