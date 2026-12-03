@@ -31,8 +31,11 @@ export interface HiddenQuarter {
 
 export type MemoryDistrict = { readonly code: string; readonly city: string };
 
+/** The Engine indicator of each reported average (the commute average is `meanCommuteTime` in the Engine). */
+export const ENGINE_ID: Readonly<Record<AverageId, string>> = { rentBurden: 'rentBurden', livingCostBurden: 'livingCostBurden', commuteTime: 'meanCommuteTime' };
+
 /** Population-weighted average of an indicator over a city's districts; null when no population is known. */
-function cityAverage(s: SimState, codes: readonly string[], id: string): number | null {
+export function cityAverage(s: SimState, codes: readonly string[], id: string): number | null {
   let sum = 0;
   let weight = 0;
   for (const c of codes) {
@@ -76,8 +79,8 @@ export function hiddenCosts(
       const row = {} as Record<AverageId, number>;
       let ok = true;
       for (const id of AVERAGE_IDS) {
-        const a = cityAverage(p, codes, id);
-        const b = cityAverage(r, codes, id);
+        const a = cityAverage(p, codes, ENGINE_ID[id]);
+        const b = cityAverage(r, codes, ENGINE_ID[id]);
         const d = a === null || b === null ? 0 : a - b;
         row[id] = d;
         if (d >= config.step[id]) ok = false;

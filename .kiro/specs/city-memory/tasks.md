@@ -11,11 +11,11 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 2.2 `scripts/city-memory/probe.ts` (`npm run memory-probe`): the strategies of the measurement of 2026-12-03, printing the districts and quarters with a Hidden_Cost
   - [x] 2.3 Tests: the probe as a real test (rent subsidy at 50 %: at least one district with 4 quarters; only additions: none); hand-worked cases; pure (frozen inputs)
 
-- [ ] 3. Records, stages, CITY CORE
-  - [ ] 3.1 `records.ts`: Policy_Records from the player timeline, the districts reached by tool Causes, the averages and groups after
-  - [ ] 3.2 `anomalies.ts` and `defensiveness.ts`: stages that advance with an unbroken Hidden_Cost and never go back; Defensiveness from uninvestigated Anomalies and choices
-  - [ ] 3.3 `core.ts`: the Core_Report of a quarter (averages, the districts left out, the wording level)
-  - [ ] 3.4 Tests: no Anomaly without a Hidden_Cost; stages monotonic; Defensiveness only from its two inputs; records deterministic; no Engine import beyond types
+- [x] 3. Records, stages, CITY CORE
+  - [x] 3.1 `records.ts`: Policy_Records from the player timeline, the districts reached by tool Causes, the averages and groups after
+  - [x] 3.2 `anomalies.ts` (stages and Defensiveness in one module): stages that advance with an unbroken Hidden_Cost and never go back; Defensiveness from uninvestigated Anomalies and choices
+  - [x] 3.3 `core.ts`: the Core_Report of a quarter (averages, the districts left out, the wording level)
+  - [x] 3.4 Tests: no Anomaly without a Hidden_Cost; stages monotonic; Defensiveness only from its two inputs; records deterministic; no Engine import beyond types
 
 - [ ] 4. Mystery_Line, Truth_Choice, controller
   - [ ] 4.1 `mystery.ts`: the subject (absence or later, longest, ties by code, fixed once found) and the 6 steps in order

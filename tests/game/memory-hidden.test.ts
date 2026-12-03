@@ -23,7 +23,7 @@ function state(i: number, o: { rent?: Record<string, number>; ghosts?: Record<st
   );
   return {
     quarter: quarterAt(i),
-    values: { rentBurden: per(30, o.rent), livingCostBurden: per(6), commuteTime: per(40), population: per(1000) },
+    values: { rentBurden: per(30, o.rent), livingCostBurden: per(6), meanCommuteTime: per(40), population: per(1000) },
     causes: { ghostCount: causes },
     migration: { displaced: per(0, o.displaced), movedIn: per(0), exits: 0 },
   } as unknown as SimState;
