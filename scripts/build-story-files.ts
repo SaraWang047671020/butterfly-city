@@ -6,6 +6,7 @@
  * - copies data/config/life-events.json, life-story.json and application-supply.json (life-story task 2.2).
  * - validates and copies data/config/missions.json, scenes.json and ghost-lines.json, and writes data/NIGHT-SOURCES.md
  *   (night-ghosts task 7.1).
+ * - validates and copies data/config/city-memory.json (city-memory task 1).
  * Exits 1 on any error and writes nothing.
  */
 import fs from 'node:fs';
@@ -21,11 +22,12 @@ import { surveyCheck } from './pipeline/commute/survey-check.ts';
 import { WAGES_FILE } from './sources/wages.ts';
 import { parseWagesXml, serializeWageFile, wageFileOf } from './story/wages.ts';
 import { homeRentFileOf, serializeHomeRentFile } from './story/home-rent.ts';
+import { validateMemoryConfig } from '../src/data/memory-loader.ts';
 import { nightFilesProblem, renderNightSources } from './story/night-sources.ts';
 import { lvrPaths } from './pipeline/indicators/lvr-input.ts';
 import { dedupeById, filterLvr, parseLvrCsv } from './pipeline/parsers/lvr.ts';
 
-const COPIES = ['citizens.json', 'model-limits.json', 'characters.json', 'life-events.json', 'life-story.json', 'application-supply.json', 'missions.json', 'scenes.json', 'ghost-lines.json'] as const;
+const COPIES = ['citizens.json', 'model-limits.json', 'characters.json', 'life-events.json', 'life-story.json', 'application-supply.json', 'missions.json', 'scenes.json', 'ghost-lines.json', 'city-memory.json'] as const;
 
 try {
   const outputs = new Map<string, string>();
@@ -38,6 +40,8 @@ try {
   const codes = new Set(DISTRICTS.map((d) => d.code));
   const night = nightFilesProblem(config('missions.json'), config('scenes.json'), config('ghost-lines.json'), config('citizens.json'), codes);
   if (typeof night === 'string') throw new Error(night);
+  const memory = validateMemoryConfig(config('city-memory.json'));
+  if (!memory.ok) throw new Error(memory.error);
   outputs.set(path.join(ROOT, 'data', 'NIGHT-SOURCES.md'), renderNightSources(night));
   const fia = raw(FIA_REFERENCE_FILE);
   const rows = parseFiaQuartiles(fs.readFileSync(fia, 'utf8'), `data/raw/${FIA_REFERENCE_FILE}`, GHOST_REFERENCE_YEAR);

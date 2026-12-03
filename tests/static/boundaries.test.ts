@@ -109,6 +109,7 @@ const PLAY_LOOP_MODULES = [
   'src/data/life-story-loader.ts',
   'src/data/life-text-loader.ts',
   'src/data/night-loader.ts',
+  'src/data/memory-loader.ts',
   'src/save/character-store.ts',
   'src/save/night-store.ts',
   'src/game/brief.ts',

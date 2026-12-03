@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    "city-memory spec (design approved by the user on 2026-12-03, 「設計核准」): the rules of Hidden_Costs, Anomaly stages and CITY CORE's Defensiveness. Game rules, not policy targets; they change no Engine input or result.",
+    "Hidden_Cost (requirements revised 2026-12-03, user choice 「平均「看不出來」版」): in a district, at least `persons` more people than in real history above a line or moved out (cumulative), while the city averages of rent burden, cost-of-living burden and commute time stay within `step` of real history (the shown step of the reports). The first stage comes after `firstStage` quarters of an unbroken Hidden_Cost, each next one `nextStage` quarters later.",
+    "Measured on 2026-12-03 (KIRO-LOG): the rule fires in 7 to 11 districts under moderate cuts of the rent subsidy or the sublease, never when the player only adds.",
+    "Invented names: composites for the letters and records of the Mystery_Line, common names, checked against the names of the Banned_Term_List (public persons). Their status turns to approved with the texts (task 5)."
+  ],
+  "rule": {
+    "en": "Game rule, not a policy target.",
+    "zh-Hant": "遊戲規則，不是政策目標。"
+  },
+  "persons": 10,
+  "step": { "rentBurden": 0.1, "livingCostBurden": 0.1, "commuteTime": 0.1 },
+  "firstStage": 4,
+  "nextStage": 2,
+  "ignoredAfter": 4,
+  "stages": ["normal", "dissonance", "absence", "echo", "reveal"],
+  "names": {
+    "status": { "en": "draft", "zh-Hant": "draft" },
+    "list": [
+      { "en": "Wang Mei-ling", "zh-Hant": "王美玲" },
+      { "en": "Lin Chih-ming", "zh-Hant": "林志明" },
+      { "en": "Chang Ya-ting", "zh-Hant": "張雅婷" },
+      { "en": "Li Chien-hung", "zh-Hant": "李建宏" },
+      { "en": "Chen Yi-chun", "zh-Hant": "陳怡君" },
+      { "en": "Huang Chun-chieh", "zh-Hant": "黃俊傑" }
+    ]
+  }
+}

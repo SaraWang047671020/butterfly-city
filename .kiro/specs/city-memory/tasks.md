@@ -1,10 +1,10 @@
 # Implementation Plan
 
-Draft by Claude Code, 2026-12-03, for the user's approval. Follows `design.md` (approved 2026-12-03). After each task: the full suite in parts, the backtest, a browser check where screens change, a commit on main, KIRO-LOG.
+Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (approved 2026-12-03). After each task: the full suite in parts, the backtest, a browser check where screens change, a commit on main, KIRO-LOG.
 
-- [ ] 1. Data_File and loader
-  - [ ] 1.1 `data/config/city-memory.json` (thresholds, stages, `ignoredAfter`, invented names) and `src/data/memory-loader.ts` with its validator; copied and checked by `npm run story-files`
-  - [ ] 1.2 File tests: thresholds in range, names not on the public-person list, status field present
+- [x] 1. Data_File and loader
+  - [x] 1.1 `data/config/city-memory.json` (thresholds, stages, `ignoredAfter`, invented names) and `src/data/memory-loader.ts` with its validator; copied and checked by `npm run story-files`
+  - [x] 1.2 File tests: thresholds in range, names not on the public-person list, status field present
 
 - [ ] 2. Hidden_Costs and the probe
   - [ ] 2.1 `src/game/memory/hidden.ts`: the group of a district (persons above a line, residents moved out) against real history, the city averages within one step, the Hidden_Cost per quarter; cached per computed run
