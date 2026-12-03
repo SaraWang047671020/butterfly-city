@@ -1,6 +1,6 @@
 # Design Document
 
-Draft by Claude Code, 2026-12-03, for the user's approval. Follows `requirements.md` (approved 2026-11-30, revised 2026-12-03).
+Approved by the user on 2026-12-03 (「設計核准」). Follows `requirements.md` (approved 2026-11-30, revised 2026-12-03).
 
 ## Overview
 
