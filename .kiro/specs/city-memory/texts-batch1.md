@@ -1,6 +1,6 @@
-# city-memory texts, batch 1 (draft, 2026-12-03): CITY CORE
+# city-memory texts, batch 1 (2026-12-03): CITY CORE
 
-Drafted by Claude Code for task 5.1; awaiting the user's approval.
+Drafted by Claude Code for task 5.1; approved by the user on 2026-12-03 (「第一批核准」), the level-3 tone included.
 
 **Rules kept**
 - CITY CORE is a fictional AI advisor, labelled as such on every screen where it speaks (Principle 2).
