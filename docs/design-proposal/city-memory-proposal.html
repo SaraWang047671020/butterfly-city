@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Memory Proposal</title>
+<style>
+  :root {
+    --bg: #0a1020; --panel: #111a2e; --raised: #1a2540; --line: #7183a8; --line-subtle: #2c3a5c;
+    --text: #eaf0fb; --text2: #b4c0d9; --muted: #98a6c4; --accent: #55c1ff; --accent-ink: #06121f;
+    --focus: #ffd23f; --ok: #62e0a0; --warn: #ffb454; --risk-text: #ffa3aa; --risk-bg: #3b0f1a; --risk-line: #ff7b86;
+    --ghost: #cfd8ff; --mission-ghost: #ffb347; --memory: #e8dcc0; --invented: #c9a7ff;
+    --glass: rgba(17, 26, 46, 0.95);
+    --font: system-ui, "Segoe UI", "Microsoft JhengHei", "PingFang TC", Roboto, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html[data-lang="zh"] .en, html[data-lang="en"] .zh { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+  main { max-width: 1120px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 6px; border-top: 1px solid var(--line-subtle); padding-top: 24px; }
+  h3 { font-size: 16px; margin: 22px 0 6px; color: var(--accent); }
+  p, li { color: var(--text2); }
+  .lead { font-size: 17px; color: var(--text); }
+  .muted { color: var(--muted); font-size: 14px; }
+  .note { background: var(--raised); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; margin: 12px 0; color: var(--text); }
+  .note.warn { border-left-color: var(--warn); }
+  code { font-size: 13px; color: var(--text); background: var(--raised); padding: 1px 5px; border-radius: 4px; }
+  .toolbar { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; align-items: center; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line-subtle); flex-wrap: wrap; }
+  .toolbar button { min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 14px var(--font); cursor: pointer; }
+  .toolbar button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .row { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+
+  /* frames */
+  .fit { position: relative; width: 100%; max-width: 1088px; aspect-ratio: 1280 / 800; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 10px; }
+  .screen { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; transform-origin: 0 0; background: #0a1020 url("life-story/city-1280.png") center / cover no-repeat; font-size: 14px; }
+  .phone { position: relative; width: 360px; height: 740px; overflow: hidden; border: 1px solid var(--line-subtle); border-radius: 18px; background: #0a1020 url("life-story/city-360.png") center / cover no-repeat; font-size: 14px; flex: 0 0 auto; }
+  .dim::before, .night::before { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  .dim::before { background: rgba(5, 8, 18, 0.62); }
+  .night::before { background: linear-gradient(rgba(6, 10, 34, .78), rgba(4, 6, 22, .86)); }
+  .day::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(255, 236, 190, .10), rgba(255, 255, 255, 0)); }
+  .cap { color: var(--muted); font-size: 14px; margin: 8px 0 0; }
+
+  /* game blocks */
+  .block { position: absolute; background: var(--panel); border: 1px solid rgba(113, 131, 168, .45); border-radius: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .turn { left: 320px; top: 12px; width: 640px; padding: 10px 14px 12px; }
+  .turn .q { display: flex; align-items: center; gap: 12px; }
+  .turn .qt { font-size: 19px; font-weight: 700; }
+  .turn .tn { font-size: 13px; color: var(--muted); }
+  .phase { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; }
+  .phase.d { background: #ffe5a3; color: #2b1d00; } .phase.n { background: #2b3566; color: #dfe6ff; border: 1px solid #5b6bb0; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 15px var(--font); white-space: nowrap; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.small { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .btn.focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .menu-btn { position: absolute; right: 12px; top: 12px; width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; }
+  .chip-left { position: absolute; left: 12px; top: 12px; width: 300px; height: 52px; padding: 6px 12px; font-size: 13px; }
+
+  /* Day_Timer */
+  .timer { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--text2); }
+  .timer .t { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; min-width: 72px; }
+  .tbar { flex: 1; height: 8px; border-radius: 4px; background: var(--line-subtle); overflow: hidden; }
+  .tbar i { display: block; height: 100%; background: #ffd27a; }
+  .open-list { margin-top: 8px; border-top: 1px solid var(--line-subtle); padding-top: 6px; font-size: 13px; }
+  .open-list .h { font-size: 12px; color: var(--muted); }
+  .open-list .m { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; color: var(--text2); }
+  .open-list .m b { color: var(--text); font-weight: 600; }
+  .pill { font-size: 11px; border-radius: 999px; padding: 0 8px; border: 1px solid var(--line); color: var(--text2); white-space: nowrap; }
+  .pill.easy { border-color: var(--ok); color: var(--ok); } .pill.hard { border-color: var(--warn); color: var(--warn); }
+  .pill.inv { border-color: var(--invented); color: var(--invented); } .pill.fact { border-color: var(--memory); color: var(--memory); }
+
+  /* dialogs */
+  .dlg { position: absolute; background: var(--glass); border: 1px solid rgba(113, 131, 168, 0.45); border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,.5); display: flex; flex-direction: column; overflow: hidden; }
+  .dlg .hd { padding: 18px 22px 6px; position: relative; }
+  .dlg .eyebrow { font-size: 12px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+  .dlg .title { font-size: 22px; font-weight: 700; margin: 2px 0 0; line-height: 1.25; }
+  .dlg .x { position: absolute; top: 14px; right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--text); }
+  .dlg .bd { padding: 6px 22px 14px; overflow: hidden; display: flex; flex-direction: column; gap: 10px; }
+  .dlg .ft { margin-top: auto; padding: 12px 22px; border-top: 1px solid var(--line-subtle); display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+  .offer { border: 1px solid var(--line-subtle); border-radius: 12px; padding: 10px 14px; background: rgba(26,37,64,.6); display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; }
+  .offer.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .offer .who { font-size: 12px; color: var(--muted); }
+  .offer .tt { font-weight: 700; font-size: 15px; color: var(--text); }
+  .offer .ln { font-size: 13px; color: var(--text2); }
+  .offer .meta { font-size: 12px; color: var(--muted); }
+  .face { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; background: var(--raised); border: 1px solid var(--line-subtle); }
+  .sm { font-size: 12px; color: var(--muted); }
+  .say { background: var(--raised); border-radius: 10px; padding: 10px 72px 10px 14px; color: var(--text); position: relative; }
+  .say .lb { position: absolute; top: 8px; right: 10px; }
+  .fact { border-left: 3px solid var(--memory); padding: 6px 12px; background: rgba(232,220,192,.06); border-radius: 6px; color: var(--text); font-size: 14px; }
+  .src { font-size: 12px; color: var(--muted); }
+  .steps { display: flex; gap: 6px; }
+  .steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--line-subtle); }
+  .steps span.on { background: var(--memory); }
+  .item { display: grid; grid-template-columns: 96px 1fr; gap: 12px; border: 1px solid var(--line-subtle); border-radius: 10px; padding: 8px; }
+  .item .ph { height: 72px; border-radius: 6px; background: repeating-linear-gradient(45deg, #3a3426 0 6px, #4a4231 6px 12px); display: grid; place-items: center; font-size: 11px; color: var(--memory); text-align: center; }
+  .item .lk { height: 72px; border-radius: 6px; border: 1px dashed var(--line); display: grid; place-items: center; font-size: 11px; color: var(--muted); text-align: center; padding: 4px; }
+  .bud { font-size: 13px; color: var(--text2); background: rgba(85,193,255,.08); border: 1px solid rgba(85,193,255,.35); border-radius: 8px; padding: 6px 10px; }
+
+  /* night figures */
+  .mg { position: absolute; width: 26px; height: 44px; }
+  .mg::before { content: ""; position: absolute; left: 5px; top: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--mission-ghost); box-shadow: 0 0 18px 6px rgba(255,179,71,.55); }
+  .mg::after { content: ""; position: absolute; left: 3px; top: 16px; width: 20px; height: 26px; border-radius: 10px 10px 4px 4px; background: rgba(255,214,160,.75); }
+  .model { position: absolute; width: 22px; height: 30px; border-radius: 11px 11px 6px 6px; background: rgba(207,216,255,.55); box-shadow: 0 0 10px rgba(207,216,255,.5); }
+  .fog { position: absolute; border-radius: 50%; background: radial-gradient(rgba(130,140,190,.45), rgba(130,140,190,0) 70%); }
+  .fade { position: absolute; width: 22px; height: 40px; border-radius: 11px; background: linear-gradient(rgba(232,220,192,.55), rgba(232,220,192,0)); }
+  .pin { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--memory); background: rgba(232,220,192,.2); }
+  .lamp { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #fff1c4; box-shadow: 0 0 16px 6px rgba(255,241,196,.6); }
+  .tag { position: absolute; font-size: 12px; background: rgba(10,16,32,.85); border: 1px solid var(--line-subtle); border-radius: 6px; padding: 2px 8px; color: var(--text); white-space: nowrap; }
+  .legend { position: absolute; left: 12px; bottom: 12px; width: 360px; padding: 10px 14px; font-size: 12px; color: var(--text2); }
+  .legend .r { display: flex; gap: 8px; align-items: flex-start; margin: 3px 0; }
+  .legend .s { width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; margin-top: 3px; }
+
+  .fig { position: absolute; overflow: visible; }
+  .bob { animation: bob 3.2s ease-in-out infinite; }
+  .bob2 { animation: bob 3.8s ease-in-out -1.1s infinite; }
+  @keyframes bob { 50% { transform: translateY(-3px); } }
+  @media (prefers-reduced-motion: reduce) { .bob, .bob2 { animation: none; } }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 12px; }
+  .gcard { background: radial-gradient(circle at 50% 35%, #1c2550, #0b1024 70%); border: 1px solid var(--line-subtle); border-radius: 14px; padding: 12px 14px 14px; }
+  .gcard .stage { height: 170px; display: flex; align-items: flex-end; justify-content: center; gap: 10px; }
+  .gcard h4 { margin: 8px 0 2px; font-size: 15px; }
+  .gcard p { margin: 0; font-size: 13px; }
+  /* narrow */
+  .ph-top { position: absolute; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; align-items: center; }
+  .ph-chip { flex: 1; padding: 6px 10px; font-size: 12px; position: static; }
+  .ph-menu { position: static; width: 44px; height: 44px; display: grid; place-items: center; font-size: 20px; }
+  .ph-bottom { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 10px 12px; }
+  .sheet { position: absolute; left: 0; right: 0; top: 60px; bottom: 0; background: var(--glass); border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 14px; overflow: hidden; display: flex; flex-direction: column; gap: 8px; }
+  .sheet h4 { margin: 0; font-size: 17px; }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tabs span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text2); }
+  .tabs span.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .arow { border-bottom: 1px solid var(--line-subtle); padding: 8px 0; font-size: 13px; color: var(--text2); }
+  .arow b { color: var(--text); }
+  table.t { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  table.t th, table.t td { border-bottom: 1px solid var(--line-subtle); padding: 6px 8px; text-align: left; vertical-align: top; color: var(--text2); }
+  table.t th { color: var(--text); }
+  table.t td:first-child { white-space: nowrap; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="rec-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b8ff" stop-opacity=".55"/><stop offset=".6" stop-color="#9c8bd6" stop-opacity=".25"/><stop offset="1" stop-color="#9c8bd6" stop-opacity="0"/></linearGradient>
+  <symbol id="g-record" viewBox="0 0 40 100">
+    <circle cx="20" cy="15" r="8" fill="url(#rec-fill)" stroke="#c9b8ff" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <path d="M20 25c-8 0-12 5-13 12L5 70q3 18 15 28 12-10 15-28l-2-33c-1-7-5-12-13-12Z" fill="url(#rec-fill)" stroke="#c9b8ff" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity=".8"/>
+    <text x="20" y="58" text-anchor="middle" font-size="9" fill="#e9e1ff" font-family="monospace">404</text>
+  </symbol>
+</defs></svg>
+<style>
+  .core { border-left: 3px solid var(--invented); background: rgba(201,167,255,.08); border-radius: 6px; padding: 8px 12px; color: var(--text); }
+  .core .lbl { font-size: 12px; color: var(--invented); display: block; }
+  .full { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); text-decoration: underline; }
+  .rec { border-bottom: 1px solid var(--line-subtle); padding: 8px 0; font-size: 14px; color: var(--text2); }
+  .rec b { color: var(--text); }
+  .stage { font-size: 11px; border-radius: 999px; padding: 0 8px; border: 1px solid var(--invented); color: var(--invented); margin-right: 6px; }
+  .letter { background: #f3ecdc; color: #2b2418; border-radius: 4px; padding: 12px 16px; font-family: "Noto Serif TC", "PMingLiU", serif; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .letter .sig { text-align: right; margin-top: 6px; }
+  .memo { background: #0e1a14; color: #9fe6c0; border: 1px solid #2f6b4f; border-radius: 6px; padding: 10px 14px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+  .opt { border: 1px solid var(--line-subtle); border-radius: 12px; padding: 10px 14px; display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: rgba(26,37,64,.6); }
+  .opt.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .opt b { color: var(--text); }
+  .radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); margin-top: 3px; }
+  .opt.sel .radio { border-color: var(--accent); background: radial-gradient(var(--accent) 45%, transparent 50%); }
+</style>
+<div class="toolbar" role="toolbar" aria-label="Language">
+  <button type="button" data-set="zh" aria-pressed="true">繁體中文</button>
+  <button type="button" data-set="en" aria-pressed="false">English</button>
+  <span class="muted"><span class="zh">設計稿：city-memory Requirement 1.1 · 2026-12-03</span><span class="en">Design proposal: city-memory Requirement 1.1 · 2026-12-03</span></span>
+</div>
+
+<h1 class="zh">城市記憶與謎團線：設計稿</h1>
+<h1 class="en">City memory and the mystery line: design proposal</h1>
+<p class="lead zh">城市記住你的每一次政策調整。CITY CORE（虛構的 AI 顧問）只報告平均數；平均背後被留下的人，會以異象出現在城市檔案和夜裡。調查之後，你決定怎麼處理這些紀錄。</p>
+<p class="lead en">The city remembers every change of your policies. CITY CORE (an invented AI advisor) reports averages only; the people left behind them appear as anomalies in the City Archive and at night. After an investigation you decide what to do with the records.</p>
+<p class="note"><span class="zh">文字都是已核准的版本（第一到第四批）；地點和數字是示意（以「租金補貼只發 80%」的實測為例，中和區）。新的造型只有一個：夜裡「資料庫裡找不到的居民」，虛線邊框的淡紫色輪廓。</span><span class="en">Every text is the approved version (batches 1 to 4); places and numbers are illustrative (the measured "rent subsidy at 80 %", Zhonghe). One new drawing: the night marker "a resident not in the database", a faint violet outline with a dashed edge.</span></p>
+
+<!-- 1 -->
+<h2><span class="zh">1. 季報最上方：CITY CORE 的一句話</span><span class="en">1. The top of the Quarter_Brief: one line of CITY CORE</span></h2>
+<p class="zh">每一季的季報開頭多一句 CITY CORE 的話，前面一定標「虛構的 AI 顧問」；只要有區被略過，後面就接遊戲的「完整數字」連結。語氣依防衛程度變化。</p>
+<p class="en">Every brief starts with one line of CITY CORE, always labelled "an invented AI advisor"; when it leaves a district out, the game's "Full numbers" link follows. Its tone follows Defensiveness.</p>
+<div class="fit"><div class="screen dim" data-scale>
+  <div class="dlg" style="left:330px; top:80px; width:620px; height:600px">
+    <div class="hd"><div class="eyebrow"><span class="zh">這一季的變化</span><span class="en">What changed</span></div><div class="title"><span class="zh">2017 年第 3 季 的夜晚</span><span class="en">The night of 2017 Q3</span></div></div>
+    <div class="bd">
+      <div class="core"><span class="lbl"><span class="zh">CITY CORE（虛構的 AI 顧問）</span><span class="en">CITY CORE (an invented AI advisor)</span></span><span class="zh">城市運作穩定，平均指標在正常範圍內。</span><span class="en">The city runs steadily; the averages are within the normal range.</span><br><span class="full"><span class="zh">完整數字</span><span class="en">Full numbers</span></span></div>
+      <div class="sm"><span class="zh">中和區房租、通勤或生活開銷超過界線的人，比真實歷史多約 30 人。</span><span class="en">In Zhonghe, about 30 more people than in real history are above a rent, commute or cost-of-living line.</span></div>
+      <div class="sm"><span class="zh">（其餘已核准的季報內容、任務結果……）</span><span class="en">(The rest of the approved brief, Mission results …)</span></div>
+    </div>
+    <div class="ft"><span class="btn primary"><span class="zh">繼續</span><span class="en">Continue</span></span></div>
+  </div>
+</div></div>
+<p class="cap"><span class="zh">防衛程度 1 的例子。程度 0 會說「平均指標穩定。有 2 個區的資料值得再看一次。」，程度 3 會說「城市表現良好，沒有需要注意的事項。」</span><span class="en">Defensiveness 1. At 0 it says "The averages are stable. The data of 2 districts are worth another look."; at 3, "The city performs well. Nothing requires attention."</span></p>
+
+<!-- 2 -->
+<h2><span class="zh">2. 城市報告的「CITY CORE」分頁</span><span class="en">2. The "CITY CORE" tab of the City report</span></h2>
+<p class="zh">上面是遊戲自己的說明；中間是 CITY CORE 報告的平均數，真實歷史並排；下面是它略過的區，每一區有它的說法和遊戲的完整數字。</p>
+<p class="en">At the top the game's own explanation; then CITY CORE's averages with real history beside them; then the districts it leaves out, each with its words and the game's full numbers.</p>
+<div class="fit"><div class="screen dim" data-scale>
+  <div class="dlg" style="left:190px; top:30px; width:900px; height:740px">
+    <div class="hd"><div class="title"><span class="zh">城市報告</span><span class="en">City report</span></div><div class="x">×</div></div>
+    <div class="bd">
+      <div class="tabs"><span><span class="zh">各區數據</span><span class="en">Districts</span></span><span><span class="zh">地圖顏色</span><span class="en">Map colours</span></span><span><span class="zh">時間軸</span><span class="en">Timeline</span></span><span><span class="zh">市民</span><span class="en">People</span></span><span class="on">CITY CORE</span></div>
+      <p class="sm" style="color:var(--text2)"><span class="zh">CITY CORE 是遊戲裡虛構的城市 AI 顧問。它只報告平均數；被它略過的區，完整數字列在下面，數字都來自模擬。</span><span class="en">CITY CORE is an invented city AI advisor in the game. It reports averages only; the full numbers of the districts it leaves out are listed below, and every number comes from the simulation.</span></p>
+      <div class="core"><span class="lbl"><span class="zh">CITY CORE（虛構的 AI 顧問）・2017 年第 3 季</span><span class="en">CITY CORE (an invented AI advisor) · 2017 Q3</span></span>
+        <span class="zh">新北市平均房租負擔：28.4%（真實歷史 28.4%）<br>新北市平均生活開銷負擔：6.1%（真實歷史 6.1%）<br>新北市平均通勤時間：41.2 分鐘（真實歷史 41.2 分鐘）</span>
+        <span class="en">New Taipei average rent burden: 28.4 % (real history 28.4 %)<br>New Taipei average cost-of-living burden: 6.1 % (real history 6.1 %)<br>New Taipei average commute time: 41.2 min (real history 41.2 min)</span></div>
+      <h3 style="margin:6px 0 0"><span class="zh">CITY CORE 略過的區</span><span class="en">Districts CITY CORE leaves out</span></h3>
+      <div class="rec"><span class="stage"><span class="zh">不協調</span><span class="en">Dissonance</span></span><b><span class="zh">中和區</span><span class="en">Zhonghe</span></b> · <span class="zh">「中和區有少量資料偏離平均，影響在正常範圍內。」</span><span class="en">"A small amount of data in Zhonghe deviates from the average; the effect is within the normal range."</span><br><span class="zh">完整數字：中和區：比真實歷史多 31 人超過房租、通勤或生活開銷的界線，多 0 人搬離這一區。</span><span class="en">Full numbers: Zhonghe: 31 more people than in real history above a rent, commute or cost-of-living line, and 0 more who moved out of the district.</span></div>
+      <div class="rec"><span class="stage"><span class="zh">正常</span><span class="en">Normal</span></span><b><span class="zh">板橋區</span><span class="en">Banqiao</span></b> · <span class="zh">「板橋區有少量資料偏離平均，影響在正常範圍內。」</span><span class="en">"A small amount of data in Banqiao deviates from the average; the effect is within the normal range."</span><br><span class="zh">完整數字：板橋區：比真實歷史多 18 人超過房租、通勤或生活開銷的界線，多 0 人搬離這一區。</span><span class="en">Full numbers: Banqiao: 18 more people … and 0 more who moved out.</span></div>
+      <p class="sm"><span class="zh">CITY CORE 的語氣會隨著你放著不調查的異象和你的選擇而改變；它說的數字不會變。</span><span class="en">CITY CORE's tone changes with the anomalies you leave uninvestigated and with your choices; the numbers it states do not.</span></p>
+    </div>
+  </div>
+</div></div>
+
+<!-- 3 -->
+<h2><span class="zh">3. 城市檔案的「城市記憶」分頁</span><span class="en">3. The "City memory" tab of the City Archive</span></h2>
+<p class="zh">政策紀錄依季列出：改了什麼，以及之後平均和被留下的人。異象紀錄依區和階段列出；「查看紀錄」算打開了這個異象（4 季內打開，CITY CORE 不會因此變得更防衛）。調查線開啟時在最上面。</p>
+<p class="en">Policy records by quarter: what changed and what followed for the averages and for the people left behind. Anomaly records by district and stage; "Open the record" counts as opening the anomaly (opened within 4 quarters, it does not raise CITY CORE's defensiveness). The mystery line, when open, is at the top.</p>
+<div class="row">
+  <div class="phone dim">
+    <div class="ph-top"><div class="block ph-chip"><span class="zh">城市檔案</span><span class="en">City Archive</span></div><div class="block ph-menu">×</div></div>
+    <div class="sheet">
+      <div class="tabs"><span><span class="zh">找到的紀錄</span><span class="en">Records found</span></span><span><span class="zh">紀念點</span><span class="en">Memorials</span></span><span class="on"><span class="zh">城市記憶</span><span class="en">City memory</span></span></div>
+      <div class="core" style="font-size:13px"><span class="zh">城市記憶裡多了一條線索：中和區。</span><span class="en">A new lead in the city's memory: Zhonghe.</span><br><span class="btn small primary" style="margin-top:6px"><span class="zh">調查中和區</span><span class="en">Investigate Zhonghe</span></span></div>
+      <h4 style="font-size:14px;margin-top:4px"><span class="zh">異象紀錄</span><span class="en">Anomaly records</span></h4>
+      <div class="rec" style="font-size:12px"><span class="stage"><span class="zh">缺席</span><span class="en">Absence</span></span><span class="zh">2018 年第 1 季：中和區有 38 位居民，在 CITY CORE 的資料庫裡找不到紀錄。</span><span class="en">2018 Q1: 38 residents of Zhonghe have no record in CITY CORE's database.</span></div>
+      <div class="rec" style="font-size:12px"><span class="stage"><span class="zh">正常</span><span class="en">Normal</span></span><span class="zh">2017 年第 2 季：CITY CORE 的報告裡，板橋區有一筆數字無法核對，報告用平均值補上了它。</span><span class="en">2017 Q2: in CITY CORE's report, a figure of Banqiao could not be checked, and the report filled it with the average.</span> <span class="btn small"><span class="zh">查看紀錄</span><span class="en">Open the record</span></span></div>
+      <h4 style="font-size:14px;margin-top:4px"><span class="zh">政策紀錄</span><span class="en">Policy records</span></h4>
+      <div class="rec" style="font-size:12px"><b><span class="zh">2015 年第 1 季・租金補貼・新北市：比真實歷史少 365 元／戶／月</span><span class="en">2015 Q1 · Rent subsidy · New Taipei: 365 TWD per household per month less than real history</span></b><br><span class="zh">到 2018 年第 1 季：新北市的平均房租負擔和真實歷史相差 0.06；碰到的 29 個區，比真實歷史多 142 人超過界線或搬離。</span><span class="en">By 2018 Q1: New Taipei's average rent burden differs from real history by 0.06; in the 29 districts it reached, 142 more people than real history are above a line or moved out.</span></div>
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    <p class="zh">360 px 全螢幕；1280 px 時是和夜晚設計稿相同大小的城市檔案視窗。五個階段名稱是文字標籤，不只靠顏色。</p>
+    <p class="en">Full screen at 360 px; at 1280 px the City Archive dialog of the night proposal. The five stage names are text labels, never colour alone.</p>
+  </div>
+</div>
+
+<!-- 4 -->
+<h2><span class="zh">4. 夜裡：資料庫裡找不到的居民</span><span class="en">4. At night: a resident not in the database</span></h2>
+<p class="zh">「缺席」階段以上的區，夜裡多一個新造型：虛線邊框的淡紫色輪廓，胸口有 404。它不算進夜晚的壓力，不會動，減少動態時一樣靜止。行政區小卡的「這一區夜裡的地點」也列出它，鍵盤和沒有 WebGL 時都能打開。</p>
+<p class="en">A district at "absence" or later shows a new drawing at night: a faint violet outline with a dashed edge and "404" on its chest. It never counts toward the night pressure, does not move, and stays still under reduced motion. The District_Card lists it among the night places, so it opens by keyboard and without WebGL.</p>
+<div class="fit"><div class="screen night" data-scale>
+  <svg class="fig" style="left:600px; top:330px" width="44" height="110"><use href="#g-record"/></svg>
+  <svg class="fig" style="left:660px; top:350px" width="38" height="96"><use href="#g-record"/></svg>
+  <div class="tag" style="left:560px; top:300px"><span class="zh">資料庫裡找不到的居民</span><span class="en">A resident not in the database</span></div>
+  <div class="block" style="right:12px; top:90px; width:340px; padding:14px 16px">
+    <div style="font-weight:700;font-size:16px"><span class="zh">中和區</span><span class="en">Zhonghe</span></div>
+    <div class="sm" style="margin-top:8px"><span class="zh">這一區夜裡的地點</span><span class="en">Night places in this district</span></div>
+    <div class="arow"><b><span class="zh">中和區・資料庫裡找不到的居民</span><span class="en">Zhonghe · a resident not in the database</span></b></div>
+  </div>
+  <div class="dlg" style="left:180px; top:470px; width:520px; height:250px">
+    <div class="hd"><div class="title" style="font-size:18px"><span class="zh">資料庫裡找不到的居民</span><span class="en">A resident not in the database</span></div><div class="x">×</div></div>
+    <div class="bd"><div class="fact"><span class="zh">這位居民住在中和區，但 CITY CORE 的資料庫裡沒有他的紀錄。這一區比真實歷史多 38 人超過界線或搬離。（標記是虛構的；人數來自模擬。）</span><span class="en">This resident lives in Zhonghe, but CITY CORE's database has no record of them. The district has 38 more people than real history above a line or moved out. (The marker is invented; the number comes from the simulation.)</span></div></div>
+  </div>
+</div></div>
+
+<!-- 5 -->
+<h2><span class="zh">5. 調查線的一步：兩封信</span><span class="en">5. A step of the mystery line: the two letters</span></h2>
+<p class="zh">沿用夜晚的調查視窗：上方進度，已找到的步驟依序排列。備忘錄是終端機樣式、來信是信紙樣式，都標「虛構」。</p>
+<p class="en">The Investigation dialog of the night: progress on top, found steps in order. The memo looks like a terminal, the letters like paper; both labelled "invented".</p>
+<div class="fit"><div class="screen dim" data-scale>
+  <div class="dlg" style="left:230px; top:30px; width:820px; height:740px">
+    <div class="hd"><div class="eyebrow"><span class="zh">城市記憶・調查</span><span class="en">City memory · Investigation</span></div><div class="title"><span class="zh">中和區</span><span class="en">Zhonghe</span></div><div class="x">×</div></div>
+    <div class="bd">
+      <div class="steps"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="memo"><span class="zh">CITY CORE 內部備忘錄（虛構）・2018 年第 2 季<br>主旨：中和區的資料處理<br>依照目前的目標「提升平均指標」，中和區有 38 筆和平均不一致的樣本，不列入季度報告，以免影響整體判讀。<br>建議：維持目前的處理方式。</span><span class="en">CITY CORE internal memo (invented) · 2018 Q2<br>Subject: data handling for Zhonghe<br>Under the current goal, "raise the averages", 38 samples of Zhonghe that do not match the average are kept out of the quarterly report so as not to distort the overall reading.<br>Recommendation: keep the current handling.</span></div>
+      <div class="sm"><span class="zh">一位居民的兩封信（虛構）・綜合多位居民的虛構人物</span><span class="en">Two letters from a resident (invented) · an invented composite of many residents</span></div>
+      <div class="row" style="gap:14px">
+        <div class="letter" style="flex:1"><b><span class="zh">第一封信</span><span class="en">First letter</span></b><br><span class="zh">我住在中和區。這兩年房租和生活開銷一直往上，我把能省的都省了，還是不夠。新聞說城市的平均很好，我不知道我算在哪裡。</span><span class="en">I live in Zhonghe. For two years the rent and the cost of living kept rising; I cut everything I could, and it is still not enough. The news says the city's averages are good. I don't know where I am counted.</span><div class="sig"><span class="zh">——陳怡君</span><span class="en">— Chen Yi-chun</span></div></div>
+        <div class="letter" style="flex:1"><b><span class="zh">第二封信</span><span class="en">Second letter</span></b><br><span class="zh">又寫信了。我隔壁的鄰居，還有樓下的那一家，日子都和我差不多。如果這座城市在算平均的時候，也能算到我們就好了。</span><span class="en">Writing again. My neighbour next door and the family downstairs live much like me. I wish that when this city works out its averages, it would count us too.</span><div class="sig"><span class="zh">——陳怡君</span><span class="en">— Chen Yi-chun</span></div></div>
+      </div>
+    </div>
+    <div class="ft"><span class="btn"><span class="zh">離開</span><span class="en">Leave</span></span><span class="btn primary"><span class="zh">下一步</span><span class="en">Next step</span></span></div>
+  </div>
+</div></div>
+
+<!-- 6 -->
+<h2><span class="zh">6. 怎麼處理這些紀錄</span><span class="en">6. What to do with these records</span></h2>
+<p class="zh">調查完成後打開。五個選項是單選清單，每個都寫會做什麼；「補償」「重新規劃」列出實際碰到這一區的政策，按下後打開那個政策視窗，不預設任何數值。</p>
+<p class="en">Opens when the investigation is complete. The five options are a single-select list, each saying what it does; "Compensate" and "Replan" list the policies that actually reached the district and open that policy's dialog with no value preset.</p>
+<div class="row">
+  <div class="phone dim">
+    <div class="sheet" style="top:0">
+      <h4><span class="zh">怎麼處理這些紀錄</span><span class="en">What to do with these records</span></h4>
+      <div class="sm" style="color:var(--text2)"><span class="zh">調查完成了。中和區比真實歷史多 38 人被留下，CITY CORE 的報告裡看不到他們。你可以選擇怎麼處理。</span><span class="en">The investigation is complete. Zhonghe has 38 more people than real history left behind, and CITY CORE's report does not show them. You can choose what to do.</span></div>
+      <div class="opt"><span class="radio"></span><span style="font-size:12px"><b><span class="zh">公開紀錄</span><span class="en">Make the records public</span></b><br><span class="zh">把中和區的完整數字列入 CITY CORE 的報告和城市檔案。</span><span class="en">Put the full numbers of Zhonghe into CITY CORE's report and the City Archive.</span></span></div>
+      <div class="opt sel"><span class="radio"></span><span style="font-size:12px"><b><span class="zh">補償</span><span class="en">Compensate</span></b><br><span class="zh">打開能支持這一區居民的政策：租金補貼、社會住宅包租代管。調多少由你決定，結果由模擬算出。</span><span class="en">Open the policies that can support the people of this district: rent subsidy, sublease. How much is up to you; the simulation computes the result.</span></span></div>
+      <div class="opt"><span class="radio"></span><span style="font-size:12px"><b><span class="zh">重新規劃</span><span class="en">Replan</span></b><br><span class="zh">打開能改變這一區住宅和交通的政策：興建社會住宅、大眾運輸票價。……</span><span class="en">Open the policies that can change housing and transport in this district: social housing, fares. …</span></span></div>
+      <div class="opt"><span class="radio"></span><span style="font-size:12px"><b><span class="zh">紀錄留在內部</span><span class="en">Keep the records internal</span></b><br><span class="zh">紀錄留在城市檔案裡，不列入 CITY CORE 的報告。CITY CORE 的語氣會更防衛。</span><span class="en">… CITY CORE's tone becomes more defensive.</span></span></div>
+      <div class="opt"><span class="radio"></span><span style="font-size:12px"><b><span class="zh">交給 CITY CORE</span><span class="en">Leave it to CITY CORE</span></b><br><span class="zh">讓 CITY CORE 依它的目標處理這些紀錄。CITY CORE 的語氣會更防衛。</span><span class="en">… CITY CORE's tone becomes more defensive.</span></span></div>
+      <div class="sm"><span class="zh">這個選擇一局只能做一次。</span><span class="en">This choice can be made once per game.</span></div>
+      <div style="margin-top:auto;display:flex;justify-content:flex-end"><span class="btn primary small"><span class="zh">做出選擇</span><span class="en">Choose</span></span></div>
+    </div>
+  </div>
+  <div style="flex:1;min-width:260px">
+    <p class="zh">360 px。選了「補償」後，下一個畫面是兩個政策的按鈕，各自打開原本的政策視窗；城市檔案記下「你選擇了『補償』，打開了租金補貼、社會住宅包租代管。」，CITY CORE 回一句「收到。新的政策設定會反映在下一季的報告。」</p>
+    <p class="en">360 px. After "Compensate", the next screen shows one button per policy, each opening its usual policy dialog; the City Archive records "you chose 'Compensate' and opened rent subsidy, sublease", and CITY CORE answers "Noted. The new policy settings will show in next quarter's report."</p>
+    <p class="zh">結局那一句：「城市記憶：2018 年，你在調查中和區之後，選擇了『補償』。」</p>
+    <p class="en">The Ending sentence: "City memory: in 2018, after investigating Zhonghe, you chose 'Compensate'."</p>
+  </div>
+</div>
+
+<h2><span class="zh">7. 無障礙</span><span class="en">7. Accessibility</span></h2>
+<ul>
+  <li><span class="zh">每個畫面都能用鍵盤操作；夜裡的標記從行政區小卡打開，不需要 WebGL。</span><span class="en">Every screen works by keyboard; the night marker opens from the District_Card, without WebGL.</span></li>
+  <li><span class="zh">減少動態時標記靜止；沒有閃爍或全螢幕效果。</span><span class="en">The marker stays still under reduced motion; no flicker or full-screen effect.</span></li>
+  <li><span class="zh">階段、虛構和 CITY CORE 都有文字標示，不只靠顏色。</span><span class="en">Stages, "invented" and CITY CORE always carry words, never colour alone.</span></li>
+</ul>
+
+</main>
+<script>
+  const root = document.documentElement;
+  document.querySelectorAll('[data-set]').forEach((b) => b.addEventListener('click', () => {
+    root.dataset.lang = b.dataset.set;
+    root.lang = b.dataset.set === 'zh' ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  }));
+  const fit = () => document.querySelectorAll('[data-scale]').forEach((s) => { s.style.transform = `scale(${s.parentElement.clientWidth / 1280})`; });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

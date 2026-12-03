@@ -23,12 +23,12 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 4.3 `controller.ts` (`MemoryController`) and `src/save/memory-store.ts` (`butterflycity.memory.v1`); a new game resets it
   - [x] 4.4 Tests: never changes the session or an Engine result (deep-frozen); restore cleans a malformed record; subject stable; choices only change wording and opened tools
 
-- [ ] 5. Texts (drafts for the user's approval, both languages; batches 1 and 2 approved one by one, batches 3 and 4 together at the user's request)
-  - [ ] 5.1 CITY CORE lines by report part and Defensiveness 0 to 3; the brief line
-  - [ ] 5.2 Anomaly record texts by stage; the night marker text
-  - [ ] 5.3 The CITY CORE memo and the two letters (invented, labelled); the invented names
-  - [ ] 5.4 The Truth_Choice options, outcome lines and the Ending sentence; interface strings
-  - [ ] 5.5 Neutrality review and Banned_Term_List of every draft before it is shown
+- [x] 5. Texts (drafts for the user's approval, both languages; batches 1 and 2 approved one by one, batches 3 and 4 together at the user's request)
+  - [x] 5.1 CITY CORE lines by report part and Defensiveness 0 to 3; the brief line
+  - [x] 5.2 Anomaly record texts by stage; the night marker text
+  - [x] 5.3 The CITY CORE memo and the two letters (invented, labelled); the invented names
+  - [x] 5.4 The Truth_Choice options, outcome lines and the Ending sentence; interface strings
+  - [x] 5.5 Neutrality review and Banned_Term_List of every draft before it is shown
 
 - [ ] 6. Design_Proposal (Requirement 1.1), 1280 and 360 px, both languages, for approval: the brief line, the CITY CORE tab, the City_Memory tab, a night marker, a Mystery_Line step, the Truth_Choice
 

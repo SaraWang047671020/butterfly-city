@@ -1,6 +1,6 @@
-# city-memory texts, batch 4 (draft, 2026-12-03): the Truth_Choice, outcomes, the Ending, interface strings; neutrality review
+# city-memory texts, batch 4 (2026-12-03): the Truth_Choice, outcomes, the Ending, interface strings; neutrality review
 
-Drafted by Claude Code for tasks 5.4 and 5.5. The user asked to write the rest at once without batch-by-batch approval (「直接全部寫完，不用一批一批核准」); batches 3 and 4 are presented together for one approval.
+Drafted by Claude Code for tasks 5.4 and 5.5. The user asked to write the rest at once without batch-by-batch approval (「直接全部寫完，不用一批一批核准」); batches 3 and 4 were approved together on 2026-12-03 (「文字核准」).
 
 **Rules kept**
 - Each option is named by what it does. No option is called good, bad, honest or a cover-up.

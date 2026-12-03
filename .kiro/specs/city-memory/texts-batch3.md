@@ -1,6 +1,6 @@
-# city-memory texts, batch 3 (draft, 2026-12-03): the Mystery_Line, the memo, the letters, the names
+# city-memory texts, batch 3 (2026-12-03): the Mystery_Line, the memo, the letters, the names
 
-Drafted by Claude Code for task 5.3; awaiting the user's approval. Batch 2 was approved on 2026-12-03 (「第二批核准」).
+Drafted by Claude Code for task 5.3; approved by the user on 2026-12-03 with batch 4 (「文字核准」), the invented names included. Batch 2 was approved on 2026-12-03 (「第二批核准」).
 
 **Rules kept**
 - The memo and the letters are invented and labelled as such. Every number in them comes from the game state.
