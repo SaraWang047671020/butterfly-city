@@ -6,10 +6,10 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 1.1 `data/config/city-memory.json` (thresholds, stages, `ignoredAfter`, invented names) and `src/data/memory-loader.ts` with its validator; copied and checked by `npm run story-files`
   - [x] 1.2 File tests: thresholds in range, names not on the public-person list, status field present
 
-- [ ] 2. Hidden_Costs and the probe
-  - [ ] 2.1 `src/game/memory/hidden.ts`: the group of a district (persons above a line, residents moved out) against real history, the city averages within one step, the Hidden_Cost per quarter; cached per computed run
-  - [ ] 2.2 `scripts/city-memory/probe.ts` (`npm run memory-probe`): the strategies of the measurement of 2026-12-03, printing the districts and quarters with a Hidden_Cost
-  - [ ] 2.3 Tests: the probe as a real test (rent subsidy at 50 %: at least one district with 4 quarters; only additions: none); hand-worked cases; pure (frozen inputs)
+- [x] 2. Hidden_Costs and the probe
+  - [x] 2.1 `src/game/memory/hidden.ts`: the group of a district (persons above a line, residents moved out) against real history, the city averages within one step, the Hidden_Cost per quarter; cached per computed run
+  - [x] 2.2 `scripts/city-memory/probe.ts` (`npm run memory-probe`): the strategies of the measurement of 2026-12-03, printing the districts and quarters with a Hidden_Cost
+  - [x] 2.3 Tests: the probe as a real test (rent subsidy at 50 %: at least one district with 4 quarters; only additions: none); hand-worked cases; pure (frozen inputs)
 
 - [ ] 3. Records, stages, CITY CORE
   - [ ] 3.1 `records.ts`: Policy_Records from the player timeline, the districts reached by tool Causes, the averages and groups after

@@ -124,6 +124,7 @@ const PLAY_LOOP_MODULES = [
   'src/game/life/story-model.ts',
   'src/game/life/story.ts',
   'src/game/life/tracks.ts',
+  'src/game/memory/hidden.ts',
   'src/game/night/citizens.ts',
   'src/game/night/controller.ts',
   'src/game/night/lines.ts',
