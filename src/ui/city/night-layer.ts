@@ -21,6 +21,8 @@ export interface NightPlace {
   readonly z: number;
   /** The drawn ghost of a Kind A or B place; the fading figure of a Kind C place when approved; null otherwise. */
   readonly figure: FigureId | null;
+  /** The Walk_Mode prompt button of this place, when not the one of its kind (city-memory marker). */
+  readonly button?: string;
 }
 
 export const NEAR_DISTANCE = 5;
@@ -264,7 +266,8 @@ export function createNightLayer(
           // The figure fades as the Avatar comes near and is gone within 4 units; it never moves.
           const d = avatar === null ? Infinity : Math.hypot(avatar.x - it.p.x, avatar.z - it.p.z);
           (it.figure.material as THREE.SpriteMaterial).opacity = Math.max(0, Math.min(0.85, (d - 4) / 10));
-        } else if (moving) {
+        } else if (moving && it.p.figure !== 'record') {
+          // The city-memory marker never moves.
           it.figure.position.y = it.base + Math.sin(time * 1.6 + it.phase) * 0.25;
         }
       }

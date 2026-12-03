@@ -39,6 +39,8 @@ export interface QuarterBrief extends Component<QuarterBriefProps> {
   readonly root: HTMLDialogElement;
   setStory(hook: BriefStoryHook | null): void;
   setNight(hook: BriefNightHook | null): void;
+  /** city-memory: one line at the very top of the brief (CITY CORE). */
+  setLead(build: ((quarter: QuarterKey) => HTMLElement | null) | null): void;
 }
 
 /** Text of one Brief_Item. Pure; exported for tests. */
@@ -76,6 +78,7 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
   let shownKey: string | null = null;
   let story: BriefStoryHook | null = null;
   let night: BriefNightHook | null = null;
+  let lead: ((quarter: QuarterKey) => HTMLElement | null) | null = null;
 
   const close = (): void => {
     shownKey = null;
@@ -85,6 +88,8 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
   const build = (brief: BriefView): HTMLElement => {
     const body = doc.createElement('div');
     body.className = 'ui-brief';
+    const top = lead?.(brief.quarter) ?? null;
+    if (top !== null) body.append(top);
     const mine = story?.build(brief.quarter) ?? null;
     if (mine !== null) body.append(mine);
     const list = doc.createElement('ul');
@@ -158,6 +163,9 @@ export function createQuarterBrief(doc: Document, actions: UiActions, goThere: (
     },
     setNight(hook) {
       night = hook;
+    },
+    setLead(build) {
+      lead = build;
     },
     update({ brief, blocked }) {
       if (brief === null || blocked) {

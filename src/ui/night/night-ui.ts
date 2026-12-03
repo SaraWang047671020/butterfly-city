@@ -127,6 +127,10 @@ export interface NightUi {
   renderCard(code: string, host: HTMLElement): void;
   openPlace(id: string, opener: HTMLElement | null): void;
   openArchive(opener: HTMLElement | null): void;
+  /** city-memory: an extra tab of the City_Archive, built when shown. */
+  addArchiveTab(name: string, render: () => readonly HTMLElement[]): void;
+  /** city-memory: extra night places of a district (the night marker), listed in the District_Card. */
+  setExtraPlaces(provider: ((code: string) => readonly { readonly label: string; readonly open: (opener: HTMLElement) => void }[]) | null): void;
   /** The day after a night (Start the day). */
   startDay(): void;
   /** Called after every game or night publish. */
@@ -403,6 +407,8 @@ export function createNightUi(doc: Document, d: NightUiDeps): NightUi {
   const visibleScenes = (q: QuarterKey | null): UiScene[] => d.scenes.filter((s) => s.from === null || (q !== null && qi(s.from) <= qi(q)));
   const kindName = (k: UiScene['kind']) => (k === 'A' ? N.kindA : k === 'B' ? N.kindB : k === 'C' ? N.kindC : (S['memorial.kind'] ?? ''));
 
+  const extraTabs: { readonly name: string; readonly render: () => readonly HTMLElement[] }[] = [];
+  let extraPlaces: ((code: string) => readonly { readonly label: string; readonly open: (opener: HTMLElement) => void }[]) | null = null;
   const renderCard = (code: string, host: HTMLElement): void => {
     const items: HTMLElement[] = [];
     const nightNow = view.phase === 'night';
@@ -418,13 +424,21 @@ export function createNightUi(doc: Document, d: NightUiDeps): NightUi {
       );
     }
     const places = visibleScenes(nowQuarter()).filter((s) => s.district === code && (nightNow || s.kind === 'memorial'));
-    if (places.length > 0) {
+    const extra = nightNow ? (extraPlaces?.(code) ?? []) : [];
+    if (places.length > 0 || extra.length > 0) {
       items.push(el(doc, 'p', 'night-card__head', N.cardNightPlaces));
       const ul = el(doc, 'ul', 'night-card__places');
       for (const s of places) {
         const li = el(doc, 'li', '');
         const b = button(doc, 'night-card__place', '', (btn) => openPlace(s.id, btn));
         b.append(el(doc, 'b', '', s.name), doc.createTextNode(` · ${kindName(s.kind)}`));
+        li.append(b);
+        ul.append(li);
+      }
+      for (const x of extra) {
+        const li = el(doc, 'li', '');
+        const b = button(doc, 'night-card__place', '', (btn) => x.open(btn));
+        b.append(el(doc, 'b', '', x.label));
         li.append(b);
         ul.append(li);
       }
@@ -580,7 +594,7 @@ export function createNightUi(doc: Document, d: NightUiDeps): NightUi {
     tabs.setAttribute('role', 'tablist');
     const panel = el(doc, 'div', 'night-archive__panel');
     panel.setAttribute('role', 'tabpanel');
-    const names = [N.archiveRecords, N.archiveMemorials, N.archiveHeritage, N.archiveMissions];
+    const names = [N.archiveRecords, N.archiveMemorials, N.archiveHeritage, N.archiveMissions, ...extraTabs.map((t) => t.name)];
     const buttons = names.map((name, i) => {
       const b = button(doc, 'night-archive__tab', name, () => show(i));
       b.setAttribute('role', 'tab');
@@ -607,6 +621,7 @@ export function createNightUi(doc: Document, d: NightUiDeps): NightUi {
     return r;
   };
   const archivePanel = (i: number): HTMLElement[] => {
+    if (i >= 4) return [...(extraTabs[i - 4]?.render() ?? [])];
     const out: HTMLElement[] = [];
     if (i === 0) {
       for (const s of d.scenes) {
@@ -696,6 +711,12 @@ export function createNightUi(doc: Document, d: NightUiDeps): NightUi {
     renderCard,
     openPlace,
     openArchive,
+    addArchiveTab(name, render) {
+      extraTabs.push({ name, render });
+    },
+    setExtraPlaces(provider) {
+      extraPlaces = provider;
+    },
     startDay,
     update: renderAll,
     visibleScenes,

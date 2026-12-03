@@ -130,6 +130,16 @@
   --night-fact: #e8dcc0;
   --night-mission: #ffb347;
 
+  /* city-memory (approved Design_Proposal 2026-12-03): CITY CORE, the stages, the memo and the letters. Always with words. */
+  --memory-core: #c9a7ff;
+  --memory-core-bg: rgba(201, 167, 255, 0.08);
+  --memory-memo-bg: #0e1a14;
+  --memory-memo-ink: #9fe6c0;
+  --memory-memo-line: #2f6b4f;
+  --memory-paper: #f3ecdc;
+  --memory-paper-ink: #2b2418;
+  --memory-paper-shadow: rgba(0, 0, 0, 0.35);
+
   /* Motion */
   --motion-fast: 120ms;
   --motion-base: 200ms;

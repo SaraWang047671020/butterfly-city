@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MEMORY_STAGES, validateMemoryConfig } from '../../src/data/memory-loader.ts';
-import { BANNED_TERMS_FILE, parseTermList } from '../../scripts/pipeline/banned-terms.ts';
+import { BANNED_TERMS_FILE, checkBannedTerms, parseTermList } from '../../scripts/pipeline/banned-terms.ts';
 
 const ROOT = resolve(import.meta.dirname, '..', '..');
 const RAW = JSON.parse(readFileSync(resolve(ROOT, 'data/config/city-memory.json'), 'utf8')) as Record<string, unknown>;
@@ -35,14 +35,43 @@ describe('city-memory.json (task 1)', () => {
     expect(bad((x) => void delete (x['names'] as Record<string, unknown>)['status'])).toBe(false);
   });
 
-  it('keeps the invented names unshown until approved in both languages', () => {
+  it('shows the invented names and the texts only when approved in both languages (approved 2026-12-03)', () => {
     const r = validateMemoryConfig(RAW);
     if (!r.ok) throw new Error(r.error);
-    expect(r.value.names.approved).toBe(false);
+    expect(r.value.names.approved).toBe(true);
+    expect(r.value.texts).not.toBeNull();
     const x = clone();
-    (x['names'] as { status: Record<string, string> }).status = { en: 'approved', 'zh-Hant': 'approved' };
+    (x['names'] as { status: Record<string, string> }).status = { en: 'approved', 'zh-Hant': 'draft' };
+    (x['texts'] as { status: Record<string, string> }).status = { en: 'draft', 'zh-Hant': 'approved' };
     const a = validateMemoryConfig(x);
-    expect(a.ok && a.value.names.approved).toBe(true);
+    expect(a.ok && a.value.names.approved).toBe(false);
+    expect(a.ok && a.value.texts).toBeNull();
+  });
+
+  it('rejects a text in one language, different Placeholders, or a missing text group', () => {
+    const at = (f: (t: Record<string, Record<string, unknown>>) => void) => {
+      const x = clone();
+      f(x['texts'] as Record<string, Record<string, unknown>>);
+      return validateMemoryConfig(x).ok;
+    };
+    expect(at(() => undefined)).toBe(true);
+    expect(at((t) => void ((t['core']!['label'] as Record<string, string>)['en'] = ''))).toBe(false);
+    expect(at((t) => void ((t['core']!['fullRow'] as Record<string, string>)['en'] = 'no placeholders'))).toBe(false);
+    expect(at((t) => void delete t['letters'])).toBe(false);
+  });
+
+  it('no approved text contains a banned term', () => {
+    const terms = parseTermList(readFileSync(resolve(ROOT, BANNED_TERMS_FILE), 'utf8'));
+    const out: string[] = [];
+    const walk = (n: unknown): void => {
+      if (typeof n === 'string') out.push(n);
+      else if (Array.isArray(n)) n.forEach(walk);
+      else if (n !== null && typeof n === 'object') Object.entries(n).forEach(([k, v]) => k !== 'status' && k !== 'approval' && walk(v));
+    };
+    walk(RAW['texts']);
+    expect(out.length).toBeGreaterThan(100);
+    const hits = out.flatMap((t) => checkBannedTerms(t, terms).map((h) => `${h.term}: ${t.slice(0, 30)}`));
+    expect(hits).toEqual([]);
   });
 
   it('no invented name is the name of a public person of the Banned_Term_List', () => {

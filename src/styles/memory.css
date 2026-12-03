@@ -1,0 +1,36 @@
+/* city-memory screens (task 7, approved Design_Proposal 2026-12-03). Colours from tokens.css. */
+.memory-core { display: flex; flex-direction: column; gap: 2px; border-left: 3px solid var(--memory-core); background: var(--memory-core-bg); border-radius: 6px; padding: 8px 12px; color: var(--color-text-primary); }
+.memory-core__label { font-size: 0.75rem; color: var(--memory-core); }
+.memory-core--brief { margin-bottom: 8px; }
+.memory-core--lead { gap: 8px; }
+.memory-lead__button { align-self: flex-start; }
+.memory-link { align-self: flex-start; background: none; border: 0; padding: 4px 0 0; color: var(--color-accent); text-decoration: underline; font: inherit; font-size: 0.8125rem; cursor: pointer; }
+.memory-intro { color: var(--color-text-secondary); }
+.memory-small { font-size: 0.8125rem; color: var(--color-text-muted); }
+.memory-head { margin: 12px 0 4px; font-size: 1rem; }
+.memory-row { border-bottom: 1px solid var(--color-line-subtle); padding: 6px 0; display: flex; flex-direction: column; gap: 4px; }
+.memory-row__head { margin: 0; color: var(--color-text-secondary); }
+.memory-row__head--strong { color: var(--color-text-primary); font-weight: 600; }
+.memory-full { margin: 0; font-size: 0.875rem; color: var(--color-text-secondary); }
+.memory-stage { display: inline-block; font-size: 0.6875rem; border-radius: 999px; padding: 0 8px; border: 1px solid var(--memory-core); color: var(--memory-core); margin-right: 6px; white-space: nowrap; }
+.memory-anomaly { padding: 4px 0 8px; }
+.memory-anomaly__district { margin: 6px 0 0; font-weight: 700; }
+.memory-open { margin-top: 4px; }
+.memory-step { margin-top: 12px; }
+.memory-step__title { font-size: 0.9375rem; margin: 0 0 4px; }
+.memory-memo { background: var(--memory-memo-bg); color: var(--memory-memo-ink); border: 1px solid var(--memory-memo-line); border-radius: 6px; padding: 10px 14px; font-family: ui-monospace, Consolas, monospace; font-size: 0.8125rem; }
+.memory-memo p { margin: 0 0 4px; }
+.memory-letters { display: flex; flex-wrap: wrap; gap: 12px; }
+.memory-letter { flex: 1 1 220px; background: var(--memory-paper); color: var(--memory-paper-ink); border-radius: 4px; padding: 12px 16px; font-family: "Noto Serif TC", "PMingLiU", serif; box-shadow: 0 6px 18px var(--memory-paper-shadow); }
+.memory-letter p { margin: 4px 0 0; }
+.memory-letter .memory-letter__sig { text-align: right; margin-top: 6px; }
+.memory-options { display: flex; flex-direction: column; gap: 8px; margin: 8px 0; }
+.memory-option { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; border: 1px solid var(--color-line-subtle); border-radius: 12px; padding: 10px 14px; background: var(--color-bg-raised); cursor: pointer; }
+.memory-option.is-selected { border-color: var(--color-accent); box-shadow: inset 0 0 0 1px var(--color-accent); }
+.memory-option:has(input:disabled) { opacity: 0.6; cursor: default; }
+.memory-option input { margin-top: 4px; accent-color: var(--color-accent); }
+.memory-option__words { display: flex; flex-direction: column; gap: 2px; font-size: 0.875rem; color: var(--color-text-secondary); }
+.memory-option__words b { color: var(--color-text-primary); }
+.memory-outcome { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.memory-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.ls-ending__memory { margin-top: 12px; }

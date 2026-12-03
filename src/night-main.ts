@@ -33,6 +33,24 @@ export interface NightMount {
   isNight(): boolean;
   /** The citizen talk additions (Concern line and request) for a Persona. */
   talk(personaId: string): ReturnType<NonNullable<import('./ui/city/citizens.ts').CityCitizen['talk']>> | undefined;
+  /** city-memory: extra night places (the night marker); kept out of the night pressure and the Missions. */
+  setExtraPlaces(provider: (() => readonly ExtraPlace[]) | null): void;
+  /** Rebuilds the night places (the city memory changed). */
+  refreshPlaces(): void;
+  /** The NightUi hooks the city memory adds to (City_Archive tab, District_Card entries). */
+  readonly ui: Pick<import('./ui/night/night-ui.ts').NightUi, 'addArchiveTab' | 'setExtraPlaces' | 'openArchive'>;
+}
+
+/** A night place outside the Scene_Database (city-memory). */
+export interface ExtraPlace {
+  readonly id: string;
+  readonly district: string;
+  readonly name: string;
+  readonly lat: number;
+  readonly lon: number;
+  /** The Walk_Mode prompt button. */
+  readonly button: string;
+  readonly open: (opener: HTMLElement | null) => void;
 }
 
 const DECIMALS: Readonly<Record<MissionTypeId, number>> = { fewerAbove: 0, rentBurden: 2, livingCost: 2, metroRiders: 1 };
@@ -188,11 +206,14 @@ export async function mountNight(o: {
   // ---- the City_View and the phase ------------------------------------------------------------------------------
   const reduced = () => o.doc.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches ?? false;
   let placesFor: string | null = null;
-  const placesOf = (q: QuarterKey | null): CityNightPlace[] =>
-    ui.visibleScenes(q).map((s) => {
+  let extraPlaces: (() => readonly ExtraPlace[]) | null = null;
+  const placesOf = (q: QuarterKey | null): CityNightPlace[] => [
+    ...ui.visibleScenes(q).map((s) => {
       const r = sceneFile.scenes.find((x) => x.id === s.id)!;
       return { id: s.id, kind: s.kind, name: s.name, lat: r.lat, lon: r.lon, figure: s.figure };
-    });
+    }),
+    ...(extraPlaces?.() ?? []).map((x) => ({ id: x.id, kind: 'B' as const, name: x.name, lat: x.lat, lon: x.lon, figure: 'record' as const, button: x.button })),
+  ];
   let phase: 'day' | 'night' | null = null;
   const sync = (): void => {
     const v = night.view();
@@ -261,7 +282,21 @@ export async function mountNight(o: {
     return { title: fillTemplate(UI_STRINGS.night.talkTitle, { name }), kicker: UI_STRINGS.night.talkInvented, line, request };
   };
   return {
-    openPlace: (id) => ui.openPlace(id, null),
+    openPlace: (id) => {
+      const x = extraPlaces?.().find((p) => p.id === id);
+      if (x !== undefined) x.open(null);
+      else ui.openPlace(id, null);
+    },
+    setExtraPlaces(provider) {
+      extraPlaces = provider;
+      placesFor = null;
+      sync();
+    },
+    refreshPlaces() {
+      placesFor = null;
+      sync();
+    },
+    ui,
     promptLabels: { investigate: sceneLabels['investigate'] ?? '', memorial: sceneLabels['memorial.kind'] ?? '' },
     reset: () => night.reset(),
     isNight: () => night.view().phase === 'night',

@@ -50,6 +50,8 @@ export interface PolicyCardsProps {
 export interface PolicyCards extends Component<PolicyCardsProps> {
   /** The dialog element; the outer container mounts it next to the cards. */
   readonly dialogRoot: HTMLDialogElement;
+  /** city-memory Truth_Choice: opens a tool's Policy_Dialog from outside the cards, with no value preset. */
+  openTool(toolId: string, opener: HTMLElement | null): void;
 }
 
 type ActiveTool = Extract<ToolView, { kind: 'active' }>;
@@ -413,6 +415,7 @@ export function createPolicyCards(doc: Document, actions: UiActions): PolicyCard
   return {
     root,
     dialogRoot: dialog.root,
+    openTool: (toolId, opener) => open(toolId, opener),
     update(props) {
       last = props;
       const tools = activeTools(props.policy);

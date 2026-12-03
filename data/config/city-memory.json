@@ -4,27 +4,496 @@
     "city-memory spec (design approved by the user on 2026-12-03, 「設計核准」): the rules of Hidden_Costs, Anomaly stages and CITY CORE's Defensiveness. Game rules, not policy targets; they change no Engine input or result.",
     "Hidden_Cost (requirements revised 2026-12-03, user choice 「平均「看不出來」版」): in a district, at least `persons` more people than in real history above a line or moved out (cumulative), while the city averages of rent burden, cost-of-living burden and commute time stay within `step` of real history (the shown step of the reports). The first stage comes after `firstStage` quarters of an unbroken Hidden_Cost, each next one `nextStage` quarters later.",
     "Measured on 2026-12-03 (KIRO-LOG): the rule fires in 7 to 11 districts under moderate cuts of the rent subsidy or the sublease, never when the player only adds.",
-    "Invented names: composites for the letters and records of the Mystery_Line, common names, checked against the names of the Banned_Term_List (public persons). Their status turns to approved with the texts (task 5)."
+    "Invented names: composites for the letters and records of the Mystery_Line, common names, checked against the names of the Banned_Term_List (public persons); approved with the texts on 2026-12-03 (「文字核准」).",
+    "Texts approved by the user in .kiro/specs/city-memory/texts-batch1.md to texts-batch4.md (2026-12-03)."
   ],
   "rule": {
     "en": "Game rule, not a policy target.",
     "zh-Hant": "遊戲規則，不是政策目標。"
   },
   "persons": 10,
-  "step": { "rentBurden": 0.1, "livingCostBurden": 0.1, "commuteTime": 0.1 },
+  "step": {
+    "rentBurden": 0.1,
+    "livingCostBurden": 0.1,
+    "commuteTime": 0.1
+  },
   "firstStage": 4,
   "nextStage": 2,
   "ignoredAfter": 4,
-  "stages": ["normal", "dissonance", "absence", "echo", "reveal"],
+  "stages": [
+    "normal",
+    "dissonance",
+    "absence",
+    "echo",
+    "reveal"
+  ],
   "names": {
-    "status": { "en": "draft", "zh-Hant": "draft" },
+    "status": {
+      "en": "approved",
+      "zh-Hant": "approved"
+    },
     "list": [
-      { "en": "Wang Mei-ling", "zh-Hant": "王美玲" },
-      { "en": "Lin Chih-ming", "zh-Hant": "林志明" },
-      { "en": "Chang Ya-ting", "zh-Hant": "張雅婷" },
-      { "en": "Li Chien-hung", "zh-Hant": "李建宏" },
-      { "en": "Chen Yi-chun", "zh-Hant": "陳怡君" },
-      { "en": "Huang Chun-chieh", "zh-Hant": "黃俊傑" }
+      {
+        "en": "Wang Mei-ling",
+        "zh-Hant": "王美玲"
+      },
+      {
+        "en": "Lin Chih-ming",
+        "zh-Hant": "林志明"
+      },
+      {
+        "en": "Chang Ya-ting",
+        "zh-Hant": "張雅婷"
+      },
+      {
+        "en": "Li Chien-hung",
+        "zh-Hant": "李建宏"
+      },
+      {
+        "en": "Chen Yi-chun",
+        "zh-Hant": "陳怡君"
+      },
+      {
+        "en": "Huang Chun-chieh",
+        "zh-Hant": "黃俊傑"
+      }
     ]
+  },
+  "texts": {
+    "status": {
+      "en": "approved",
+      "zh-Hant": "approved"
+    },
+    "approval": "texts-batch1.md to texts-batch4.md (2026-12-03)",
+    "core": {
+      "label": {
+        "zh-Hant": "CITY CORE（虛構的 AI 顧問）",
+        "en": "CITY CORE (an invented AI advisor)"
+      },
+      "tabTitle": {
+        "zh-Hant": "CITY CORE",
+        "en": "CITY CORE"
+      },
+      "tabIntro": {
+        "zh-Hant": "CITY CORE 是遊戲裡虛構的城市 AI 顧問。它只報告平均數；被它略過的區，完整數字列在下面，數字都來自模擬。",
+        "en": "CITY CORE is an invented city AI advisor in the game. It reports averages only; the full numbers of the districts it leaves out are listed below, and every number comes from the simulation."
+      },
+      "averageRow": {
+        "zh-Hant": "{city}平均{unit}：{value}（真實歷史 {real}）",
+        "en": "{city} average {unit}: {value} (real history {real})"
+      },
+      "leftOutHead": {
+        "zh-Hant": "CITY CORE 略過的區",
+        "en": "Districts CITY CORE leaves out"
+      },
+      "fullNumbers": {
+        "zh-Hant": "完整數字",
+        "en": "Full numbers"
+      },
+      "fullRow": {
+        "zh-Hant": "{district}：比真實歷史多 {aboveLine} 人超過房租、通勤或生活開銷的界線，多 {movedOut} 人搬離這一區。",
+        "en": "{district}: {aboveLine} more people than in real history above a rent, commute or cost-of-living line, and {movedOut} more who moved out of the district."
+      },
+      "shownInFull": {
+        "zh-Hant": "你選擇公開的區，CITY CORE 會完整列出。",
+        "en": "Districts you chose to make public are listed in full by CITY CORE."
+      },
+      "levelNote": {
+        "zh-Hant": "CITY CORE 的語氣會隨著你放著不調查的異象和你的選擇而改變；它說的數字不會變。",
+        "en": "CITY CORE's tone changes with the anomalies you leave uninvestigated and with your choices; the numbers it states do not."
+      },
+      "district": [
+        {
+          "zh-Hant": "{district}有一些資料和平均不一致，建議再看一次。",
+          "en": "Some data in {district} do not match the average. Worth another look."
+        },
+        {
+          "zh-Hant": "{district}有少量資料偏離平均，影響在正常範圍內。",
+          "en": "A small amount of data in {district} deviates from the average; the effect is within the normal range."
+        },
+        {
+          "zh-Hant": "{district}的部分樣本可信度低，已排除在平均之外。",
+          "en": "Some samples in {district} have low reliability and are excluded from the average."
+        },
+        {
+          "zh-Hant": "{district}的異常資料屬於無效樣本，不影響城市表現。",
+          "en": "The irregular data in {district} are invalid samples and do not affect the city's performance."
+        }
+      ],
+      "briefNone": {
+        "zh-Hant": "本季的平均指標和上一季相近。",
+        "en": "This quarter's averages are close to last quarter's."
+      },
+      "brief": [
+        {
+          "zh-Hant": "平均指標穩定。有 {n} 個區的資料值得再看一次。",
+          "en": "The averages are stable. The data of {n} districts are worth another look."
+        },
+        {
+          "zh-Hant": "城市運作穩定，平均指標在正常範圍內。",
+          "en": "The city runs steadily; the averages are within the normal range."
+        },
+        {
+          "zh-Hant": "城市表現良好。少數可信度低的樣本已排除。",
+          "en": "The city performs well. A few low-reliability samples were excluded."
+        },
+        {
+          "zh-Hant": "城市表現良好，沒有需要注意的事項。",
+          "en": "The city performs well. Nothing requires attention."
+        }
+      ],
+      "briefPublic": {
+        "zh-Hant": "{district}的完整數字已列入報告。",
+        "en": "The full numbers of {district} are now in the report."
+      }
+    },
+    "anomalies": {
+      "normal": {
+        "zh-Hant": "{quarter}：CITY CORE 的報告裡，{district}有一筆數字無法核對，報告用平均值補上了它。",
+        "en": "{quarter}: in CITY CORE's report, a figure of {district} could not be checked, and the report filled it with the average."
+      },
+      "dissonance": {
+        "zh-Hant": "{quarter}：{district}居民說的，和 CITY CORE 的報告對不上。報告說平均沒有變化；這一區比真實歷史多 {persons} 人超過界線或搬離。",
+        "en": "{quarter}: what residents of {district} say does not match CITY CORE's report. The report says the average has not changed; this district has {persons} more people than real history above a line or moved out."
+      },
+      "dissonanceResident": {
+        "zh-Hant": "「大家都在講房租的事，可是報告上什麼都看不出來。」",
+        "en": "“Everyone is talking about the rent, but you can't see anything in the report.”"
+      },
+      "absence": {
+        "zh-Hant": "{quarter}：{district}有 {persons} 位居民，在 CITY CORE 的資料庫裡找不到紀錄。",
+        "en": "{quarter}: {persons} residents of {district} have no record in CITY CORE's database."
+      },
+      "absenceLead": {
+        "zh-Hant": "城市記憶裡多了一條線索：{district}。",
+        "en": "A new lead in the city's memory: {district}."
+      },
+      "echo": {
+        "zh-Hant": "{quarter}：{district}的情況，和 {recordQuarter} 的一筆政策紀錄重疊：{tool}從那一季起和真實歷史不同。",
+        "en": "{quarter}: what happens in {district} overlaps with a policy record of {recordQuarter}: from that quarter on, {tool} differs from real history."
+      },
+      "reveal": {
+        "zh-Hant": "{quarter}：CITY CORE 開始為{district}的報告解釋自己：它把這一區的部分居民列為「無效樣本」。",
+        "en": "{quarter}: CITY CORE begins to explain itself about its report on {district}: it lists some of the district’s residents as “invalid samples”."
+      },
+      "ended": {
+        "zh-Hant": "{quarter}：{district}被留下的人，回到和真實歷史相同或更少；這裡的異象不再推進。",
+        "en": "{quarter}: the people left behind in {district} are back to real history or fewer; the anomaly here no longer advances."
+      }
+    },
+    "marker": {
+      "name": {
+        "zh-Hant": "資料庫裡找不到的居民",
+        "en": "A resident not in the database"
+      },
+      "panel": {
+        "zh-Hant": "這位居民住在{district}，但 CITY CORE 的資料庫裡沒有他的紀錄。這一區比真實歷史多 {persons} 人超過界線或搬離。（標記是虛構的；人數來自模擬。）",
+        "en": "This resident lives in {district}, but CITY CORE's database has no record of them. The district has {persons} more people than real history above a line or moved out. (The marker is invented; the number comes from the simulation.)"
+      },
+      "cardEntry": {
+        "zh-Hant": "{district}・資料庫裡找不到的居民",
+        "en": "{district} · a resident not in the database"
+      }
+    },
+    "records": {
+      "tabTitle": {
+        "zh-Hant": "城市記憶",
+        "en": "City memory"
+      },
+      "tabIntro": {
+        "zh-Hant": "你的每一次政策調整都記在這裡：改了什麼，以及之後的平均和平均背後的人。",
+        "en": "Every change of your policies is recorded here: what changed, and what followed for the averages and for the people behind them."
+      },
+      "recordsHead": {
+        "zh-Hant": "政策紀錄",
+        "en": "Policy records"
+      },
+      "anomaliesHead": {
+        "zh-Hant": "異象紀錄",
+        "en": "Anomaly records"
+      },
+      "more": {
+        "zh-Hant": "{quarter}・{tool}・{area}：比真實歷史多 {change} {unit}",
+        "en": "{quarter} · {tool} · {area}: {change} {unit} more than real history"
+      },
+      "less": {
+        "zh-Hant": "{quarter}・{tool}・{area}：比真實歷史少 {change} {unit}",
+        "en": "{quarter} · {tool} · {area}: {change} {unit} less than real history"
+      },
+      "same": {
+        "zh-Hant": "{quarter}・{tool}・{area}：回到和真實歷史相同",
+        "en": "{quarter} · {tool} · {area}: back to real history"
+      },
+      "after": {
+        "zh-Hant": "到 {quarter}：{city}的平均{unit}和真實歷史相差 {delta}；碰到的 {n} 個區，比真實歷史多 {persons} 人超過界線或搬離。",
+        "en": "By {quarter}: {city}'s average {unit} differs from real history by {delta}; in the {n} districts it reached, {persons} more people than real history are above a line or moved out."
+      },
+      "noRecords": {
+        "zh-Hant": "還沒有政策紀錄。你和真實歷史做得一樣時，這裡是空的。",
+        "en": "No policy records yet. While your policies follow real history, this list is empty."
+      },
+      "noLine": {
+        "zh-Hant": "到 2025 年第 4 季，城市記憶裡沒有出現需要調查的線索。",
+        "en": "By 2025 Q4, no lead in the city's memory called for an investigation."
+      }
+    },
+    "steps": {
+      "report": {
+        "title": {
+          "zh-Hant": "CITY CORE 的報告和完整數字",
+          "en": "CITY CORE's report and the full numbers"
+        },
+        "text": {
+          "zh-Hant": "CITY CORE 說{city}的平均指標穩定。同一季，{district}比真實歷史多 {persons} 人超過界線或搬離。",
+          "en": "CITY CORE says {city}'s averages are stable. In the same quarter, {district} has {persons} more people than real history above a line or moved out."
+        }
+      },
+      "records": {
+        "title": {
+          "zh-Hant": "碰到這一區的政策紀錄",
+          "en": "The policy records that reached this district"
+        },
+        "text": {
+          "zh-Hant": "從 {from} 起，這些政策在{district}和真實歷史不同：{tools}。",
+          "en": "From {from} on, these policies differ from real history in {district}: {tools}."
+        }
+      },
+      "values": {
+        "title": {
+          "zh-Hant": "{district}這些年的數字",
+          "en": "{district}'s numbers over the years"
+        },
+        "text": {
+          "zh-Hant": "從 {from} 到 {quarter}，{city}的平均和真實歷史相差不到報告上的一格；{district}超過界線的人多了 {aboveLine} 人，搬離的人多了 {movedOut} 人。",
+          "en": "From {from} to {quarter}, {city}'s averages differ from real history by less than a step of the report; in {district}, {aboveLine} more people are above a line and {movedOut} more moved out."
+        }
+      },
+      "memo": {
+        "title": {
+          "zh-Hant": "CITY CORE 的內部備忘錄（虛構）",
+          "en": "A CITY CORE internal memo (invented)"
+        }
+      },
+      "letters": {
+        "title": {
+          "zh-Hant": "一位居民的兩封信（虛構）",
+          "en": "Two letters from a resident (invented)"
+        }
+      },
+      "people": {
+        "title": {
+          "zh-Hant": "被留下的人",
+          "en": "The people left behind"
+        },
+        "text": {
+          "zh-Hant": "{district}：比真實歷史多 {aboveLine} 人超過房租、通勤或生活開銷的界線，多 {movedOut} 人搬離。平均數裡看不見他們。",
+          "en": "{district}: {aboveLine} more people than real history above a rent, commute or cost-of-living line, and {movedOut} more who moved out. The averages do not show them."
+        }
+      }
+    },
+    "memo": {
+      "header": {
+        "zh-Hant": "CITY CORE 內部備忘錄（虛構）・{quarter}",
+        "en": "CITY CORE internal memo (invented) · {quarter}"
+      },
+      "subject": {
+        "zh-Hant": "主旨：{district}的資料處理",
+        "en": "Subject: data handling for {district}"
+      },
+      "body": {
+        "zh-Hant": "依照目前的目標「提升平均指標」，{district}有 {persons} 筆和平均不一致的樣本，不列入季度報告，以免影響整體判讀。",
+        "en": "Under the current goal, “raise the averages”, {persons} samples of {district} that do not match the average are kept out of the quarterly report so as not to distort the overall reading."
+      },
+      "advice": {
+        "zh-Hant": "建議：維持目前的處理方式。",
+        "en": "Recommendation: keep the current handling."
+      }
+    },
+    "letters": {
+      "above": [
+        {
+          "zh-Hant": "我住在{district}。這兩年房租和生活開銷一直往上，我把能省的都省了，還是不夠。新聞說城市的平均很好，我不知道我算在哪裡。——{name}",
+          "en": "I live in {district}. For two years the rent and the cost of living kept rising; I cut everything I could, and it is still not enough. The news says the city's averages are good. I don't know where I am counted. — {name}"
+        },
+        {
+          "zh-Hant": "又寫信了。我隔壁的鄰居，還有樓下的那一家，日子都和我差不多。如果這座城市在算平均的時候，也能算到我們就好了。——{name}",
+          "en": "Writing again. My neighbour next door and the family downstairs live much like me. I wish that when this city works out its averages, it would count us too. — {name}"
+        }
+      ],
+      "moved": [
+        {
+          "zh-Hant": "我以前住在{district}。房租漲到付不起，我們搬到更遠的地方，現在每天要多花一個小時通勤。——{name}",
+          "en": "I used to live in {district}. The rent rose beyond what we could pay, so we moved further out; now I spend an extra hour commuting every day. — {name}"
+        },
+        {
+          "zh-Hant": "我回去看過舊家那條街。熟悉的人少了很多。我想知道，城市的紀錄裡，還記不記得我們住過那裡。——{name}",
+          "en": "I went back to the street of our old home. Far fewer familiar faces. I'd like to know whether the city's records still remember that we lived there. — {name}"
+        }
+      ]
+    },
+    "choice": {
+      "title": {
+        "zh-Hant": "怎麼處理這些紀錄",
+        "en": "What to do with these records"
+      },
+      "intro": {
+        "zh-Hant": "調查完成了。{district}比真實歷史多 {persons} 人被留下，CITY CORE 的報告裡看不到他們。你可以選擇怎麼處理。",
+        "en": "The investigation is complete. {district} has {persons} more people than real history left behind, and CITY CORE's report does not show them. You can choose what to do."
+      },
+      "public": {
+        "zh-Hant": "公開紀錄",
+        "en": "Make the records public"
+      },
+      "publicDoes": {
+        "zh-Hant": "把{district}的完整數字列入 CITY CORE 的報告和城市檔案。",
+        "en": "Put the full numbers of {district} into CITY CORE's report and the City Archive."
+      },
+      "compensate": {
+        "zh-Hant": "補償",
+        "en": "Compensate"
+      },
+      "compensateDoes": {
+        "zh-Hant": "打開能支持這一區居民的政策：{tools}。調多少由你決定，結果由模擬算出。",
+        "en": "Open the policies that can support the people of this district: {tools}. How much is up to you; the simulation computes the result."
+      },
+      "replan": {
+        "zh-Hant": "重新規劃",
+        "en": "Replan"
+      },
+      "replanDoes": {
+        "zh-Hant": "打開能改變這一區住宅和交通的政策：{tools}。調多少由你決定，結果由模擬算出。",
+        "en": "Open the policies that can change housing and transport in this district: {tools}. How much is up to you; the simulation computes the result."
+      },
+      "internal": {
+        "zh-Hant": "紀錄留在內部",
+        "en": "Keep the records internal"
+      },
+      "internalDoes": {
+        "zh-Hant": "紀錄留在城市檔案裡，不列入 CITY CORE 的報告。CITY CORE 的語氣會更防衛。",
+        "en": "The records stay in the City Archive and out of CITY CORE's report. CITY CORE's tone becomes more defensive."
+      },
+      "core": {
+        "zh-Hant": "交給 CITY CORE",
+        "en": "Leave it to CITY CORE"
+      },
+      "coreDoes": {
+        "zh-Hant": "讓 CITY CORE 依它的目標處理這些紀錄。CITY CORE 的語氣會更防衛。",
+        "en": "Let CITY CORE handle the records by its goal. CITY CORE's tone becomes more defensive."
+      },
+      "noTools": {
+        "zh-Hant": "這一區沒有碰到這一類的政策。",
+        "en": "No policy of this kind reached this district."
+      },
+      "once": {
+        "zh-Hant": "這個選擇一局只能做一次。",
+        "en": "This choice can be made once per game."
+      },
+      "choose": {
+        "zh-Hant": "做出選擇",
+        "en": "Choose"
+      }
+    },
+    "outcome": {
+      "public": {
+        "zh-Hant": "{quarter}：{district}的完整數字已公開。",
+        "en": "{quarter}: the full numbers of {district} were made public."
+      },
+      "tools": {
+        "zh-Hant": "{quarter}：你選擇了「{option}」，打開了{tools}。",
+        "en": "{quarter}: you chose “{option}” and opened {tools}."
+      },
+      "internal": {
+        "zh-Hant": "{quarter}：{district}的紀錄留在城市檔案裡。",
+        "en": "{quarter}: the records of {district} stay in the City Archive."
+      },
+      "core": {
+        "zh-Hant": "{quarter}：{district}的紀錄交給了 CITY CORE。",
+        "en": "{quarter}: the records of {district} were left to CITY CORE."
+      }
+    },
+    "reaction": {
+      "tools": {
+        "zh-Hant": "收到。新的政策設定會反映在下一季的報告。",
+        "en": "Noted. The new policy settings will show in next quarter's report."
+      },
+      "internal": {
+        "zh-Hant": "收到。報告維持原本的格式。",
+        "en": "Noted. The report keeps its current format."
+      },
+      "core": {
+        "zh-Hant": "收到。我會依目標「提升平均指標」處理。",
+        "en": "Noted. I will handle it by the goal “raise the averages”."
+      }
+    },
+    "ending": {
+      "chosen": {
+        "zh-Hant": "城市記憶：{year} 年，你在調查{district}之後，選擇了「{option}」。",
+        "en": "City memory: in {year}, after investigating {district}, you chose “{option}”."
+      },
+      "open": {
+        "zh-Hant": "城市記憶：{district}的調查沒有做完。",
+        "en": "City memory: the investigation of {district} was not finished."
+      },
+      "none": {
+        "zh-Hant": "城市記憶：這一局沒有出現需要調查的線索。",
+        "en": "City memory: no lead called for an investigation in this game."
+      }
+    },
+    "ui": {
+      "openRecord": {
+        "zh-Hant": "查看紀錄",
+        "en": "Open the record"
+      },
+      "investigate": {
+        "zh-Hant": "調查{district}",
+        "en": "Investigate {district}"
+      },
+      "continueLine": {
+        "zh-Hant": "繼續調查",
+        "en": "Continue the investigation"
+      },
+      "letterFirst": {
+        "zh-Hant": "第一封信",
+        "en": "First letter"
+      },
+      "letterSecond": {
+        "zh-Hant": "第二封信",
+        "en": "Second letter"
+      },
+      "memoLabel": {
+        "zh-Hant": "內部備忘錄（虛構）",
+        "en": "Internal memo (invented)"
+      },
+      "residentLabel": {
+        "zh-Hant": "綜合多位居民的虛構人物",
+        "en": "An invented composite of many residents"
+      },
+      "stage": {
+        "normal": {
+          "zh-Hant": "正常",
+          "en": "Normal"
+        },
+        "dissonance": {
+          "zh-Hant": "不協調",
+          "en": "Dissonance"
+        },
+        "absence": {
+          "zh-Hant": "缺席",
+          "en": "Absence"
+        },
+        "echo": {
+          "zh-Hant": "回聲",
+          "en": "Echo"
+        },
+        "reveal": {
+          "zh-Hant": "揭露",
+          "en": "Reveal"
+        }
+      },
+      "stageNote": {
+        "zh-Hant": "異象依隱藏代價持續的時間推進，不會倒退。遊戲規則，不是政策目標。",
+        "en": "Anomalies advance with how long a hidden cost lasts and never go back. Game rule, not a policy target."
+      }
+    }
   }
 }

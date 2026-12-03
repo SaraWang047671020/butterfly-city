@@ -44,6 +44,8 @@ export interface CityNightPlace {
   readonly lat: number;
   readonly lon: number;
   readonly figure: FigureId | null;
+  /** The Walk_Mode prompt button of this place, when not the one of its kind (city-memory marker). */
+  readonly button?: string;
 }
 
 export type { QualityLevel } from './scene.ts';
@@ -609,7 +611,7 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
         placePrompt.hidden = place === null || o.placePrompt === undefined;
         if (place !== null && o.placePrompt !== undefined) {
           placeText.textContent = o.placePrompt.text.replace('{place}', place.name);
-          placeButton.textContent = o.placePrompt.button[place.kind];
+          placeButton.textContent = place.button ?? o.placePrompt.button[place.kind];
         }
       }
       const who = citizens.near(walker.position.x, walker.position.z);
@@ -872,7 +874,7 @@ export function mountCityView(host: HTMLElement, o: CityViewOptions): CityView {
       nightPlaces = list.map((p) => {
         // The real pin; only the Avatar is moved to free ground when it walks there.
         const [x, z] = project([p.lon, p.lat]);
-        return { id: p.id, kind: p.kind, name: p.name, figure: p.figure, x, z };
+        return { id: p.id, kind: p.kind, name: p.name, figure: p.figure, button: p.button, x, z };
       });
       night.setPlaces(nightPlaces);
     },

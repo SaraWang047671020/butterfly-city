@@ -22,7 +22,39 @@ export interface MemoryConfig {
   readonly rule: LocalText;
   /** Invented composite names; shown only when approved in both languages. */
   readonly names: { readonly approved: boolean; readonly list: readonly LocalText[] };
+  /** The approved texts (texts-batch1 to 4), a tree of LocalTexts; null when not approved in both languages. */
+  readonly texts: MemoryTexts | null;
 }
+
+/** A tree of texts: LocalText leaves, lists and groups (the keys of city-memory.json `texts`). */
+export type MemoryTexts = { readonly [key: string]: LocalText | readonly LocalText[] | MemoryTexts };
+
+/** The first text problem under a node (a missing language or different Placeholders), or null. */
+function treeProblem(node: unknown, path: string): string | null {
+  if (isObj(node) && 'en' in node && 'zh-Hant' in node) {
+    const p = localTextProblem(node);
+    return p === null ? null : `${path}: ${p}`;
+  }
+  if (Array.isArray(node)) {
+    for (const [i, v] of node.entries()) {
+      const p = treeProblem(v, `${path}[${i}]`);
+      if (p !== null) return p;
+    }
+    return null;
+  }
+  if (isObj(node)) {
+    for (const [k, v] of Object.entries(node)) {
+      if (k === 'status' || k === 'approval') continue;
+      const p = treeProblem(v, `${path}.${k}`);
+      if (p !== null) return p;
+    }
+    return null;
+  }
+  return `${path}: not a text`;
+}
+
+/** Text groups the screens read; a file without one of them is rejected. */
+const TEXT_GROUPS = ['core', 'anomalies', 'marker', 'records', 'steps', 'memo', 'letters', 'choice', 'outcome', 'reaction', 'ending', 'ui'] as const;
 
 type Obj = Record<string, unknown>;
 const isObj = (x: unknown): x is Obj => typeof x === 'object' && x !== null && !Array.isArray(x);
@@ -50,6 +82,16 @@ export function validateMemoryConfig(x: unknown): Result<MemoryConfig> {
   }
   const status = names['status'] as Obj;
   const approved = status['en'] === 'approved' && status['zh-Hant'] === 'approved';
+  let texts: MemoryTexts | null = null;
+  const t = x['texts'];
+  if (t !== undefined) {
+    if (!isObj(t) || !isObj(t['status'])) return fail('texts need a status');
+    for (const g of TEXT_GROUPS) if (!isObj(t[g])) return fail(`texts.${g} missing`);
+    const p = treeProblem(t, 'texts');
+    if (p !== null) return fail(p);
+    const st = t['status'] as Obj;
+    if (st['en'] === 'approved' && st['zh-Hant'] === 'approved') texts = t as unknown as MemoryTexts;
+  }
   return {
     ok: true,
     value: {
@@ -61,6 +103,7 @@ export function validateMemoryConfig(x: unknown): Result<MemoryConfig> {
       stages: MEMORY_STAGES,
       rule: x['rule'] as LocalText,
       names: { approved, list: names['list'] as LocalText[] },
+      texts,
     },
   };
 }

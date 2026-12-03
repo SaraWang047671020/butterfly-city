@@ -21,7 +21,9 @@ export type FigureId =
   | 'oldwoman'
   | 'wanderer'
   | 'hillman'
-  | 'neighbour';
+  | 'neighbour'
+  /** city-memory: a resident not in the database (the night marker of an Anomaly at absence or later). */
+  | 'record';
 
 /** The figure of each Kind A or B place of the Scene_Database (ids of scenes.json). */
 export const SCENE_FIGURE: Readonly<Record<string, FigureId>> = {
@@ -64,6 +66,7 @@ export const FIGURE_SIZE: Readonly<Record<FigureId, readonly [number, number]>> 
   wanderer: [70, 104],
   hillman: [64, 104],
   neighbour: [60, 104],
+  record: [40, 100],
 };
 
 const glow = (p: string, sd = 2.2) =>
@@ -103,6 +106,11 @@ ${dotEyes(23, 37, 30, '#1e2550', 3.2)}<circle cx="24" cy="28.6" r="1" fill="#fff
     case 'memory':
       return `<defs>${fade(p, 'm', '#f3e8cc', '#e8dcc0', 0.7, 0.35)}</defs>
 <circle cx="20" cy="15" r="8" fill="url(#${p}m)"/><path d="M20 25c-8 0-12 5-13 12L5 70q3 18 15 28 12-10 15-28l-2-33c-1-7-5-12-13-12Z" fill="url(#${p}m)"/>`;
+    case 'record':
+      return `<defs>${fade(p, 'r', '#c9b8ff', '#9c8bd6', 0.55, 0.25)}</defs>
+<circle cx="20" cy="15" r="8" fill="url(#${p}r)" stroke="#c9b8ff" stroke-width="1.2" stroke-dasharray="3 2"/>
+<path d="M20 25c-8 0-12 5-13 12L5 70q3 18 15 28 12-10 15-28l-2-33c-1-7-5-12-13-12Z" fill="url(#${p}r)" stroke="#c9b8ff" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity=".8"/>
+<text x="20" y="58" text-anchor="middle" font-size="9" fill="#e9e1ff" font-family="monospace">404</text>`;
     case 'passenger':
       return `<defs>${glow(p)}${fade(p, 't', '#d8fbf6', '#8fe3d8')}</defs>
 <g filter="url(#${p}g)"><path d="M23 12c-6 2-8 9-7 15l-2 16q5 2 8-2l2-14h12l2 14q3 4 8 2l-2-16c1-6-1-13-7-15-5-1.5-9-1.5-14 0Z" fill="#2c3b66" opacity=".85"/>

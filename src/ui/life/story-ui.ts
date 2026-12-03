@@ -28,6 +28,8 @@ const T = L.twoMe;
 
 export interface StoryUiDeps {
   readonly view: () => CharacterView | null;
+  /** city-memory: one sentence of the Ending about the Truth_Choice; null for none. */
+  readonly endingExtra?: () => string | null;
   /** The template of the Life_Story_File at a dotted key (`difference.rentLower`); null when missing. */
   readonly template: (key: string) => LocalText | null;
   readonly keepLabel: LocalText;
@@ -733,6 +735,8 @@ export function createEnding(doc: Document, d: StoryUiDeps, format: StoryFormat,
       newGame();
     });
     const title = g('ending.title');
+    const extra = d.endingExtra?.() ?? null;
+    if (extra !== null) el(doc, 'p', 'ls-legend ls-ending__memory', body, extra);
     dialog.open({ title: title === null ? name : fillTemplate(d.pick(title), { name }), body, actions: [read, again], opener, size: 'full' });
   };
   return {

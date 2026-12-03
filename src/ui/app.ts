@@ -83,12 +83,18 @@ export interface App {
   reportTab(name: string): HTMLElement | null;
   /** Closes the City_Report when it is open. */
   closeReport(): void;
+  /** Opens the City_Report at a tab (city-memory "Full numbers"). */
+  openReport(tab: string, opener: HTMLElement | null): void;
   /** Adds a City_Report tab whose content is built when it is shown (play-loop Requirement 7.2). */
   addReportTab(name: string, title: string, onShow: (host: HTMLElement) => void): HTMLElement;
   /** The Character's part of the Quarter_Brief (life-story Requirement 5.4). */
   setBriefStory(hook: BriefStoryHook | null): void;
   /** night-ghosts: the Mission results and the night title of the Quarter_Brief. */
   setBriefNight(hook: BriefNightHook | null): void;
+  /** city-memory: the CITY CORE line at the top of the Quarter_Brief. */
+  setBriefLead(build: ((quarter: import('../types/data-files.ts').QuarterKey) => HTMLElement | null) | null): void;
+  /** city-memory: opens a tool's Policy_Dialog (Truth_Choice "compensate" and "replan"). */
+  openPolicy(toolId: string, opener: HTMLElement | null): void;
   /** night-ghosts: a block inside the Turn_Bar block, after the quarter (Day_Timer, open Missions, Start the day). */
   addTurnBlock(block: HTMLElement): void;
   /** night-ghosts: the night places section of the District_Card; returns a refresh function. */
@@ -454,6 +460,8 @@ export function createApp(doc: Document, host: HTMLElement, options: AppOptions)
     menuSection: (name) => menu.section(name),
     setBriefStory: (hook) => quarterBrief.setStory(hook),
     setBriefNight: (hook) => quarterBrief.setNight(hook),
+    setBriefLead: (build) => quarterBrief.setLead(build),
+    openPolicy: (toolId, opener) => policyCards.openTool(toolId, opener),
     addTurnBlock(block) {
       // Inside the Turn_Bar panel, as a full row before the disclosure (which moves out on wide screens).
       const bar = headerHost.querySelector('.turn-bar');
@@ -473,6 +481,7 @@ export function createApp(doc: Document, host: HTMLElement, options: AppOptions)
       return b;
     },
     reportTab: (name) => report.host(name),
+    openReport: (tab, opener) => report.open(tab, opener),
     closeReport: () => {
       if (report.isOpen()) report.close();
     },

@@ -41,6 +41,7 @@ import { formatNumber } from './ui/format/number.ts';
 import { UI_STRINGS, fillTemplate, quarterLabel, unitLabel, LOCALE } from './ui/strings.ts';
 import type { MapDistrictView, MapViewModel } from './types/view.ts';
 import { mountNight, type NightMount } from './night-main.ts';
+import { mountMemory, type MemoryMount } from './memory-main.ts';
 
 const BASE_URL = import.meta.env.BASE_URL;
 /** The life-story screens are mounted (the Fast-forward stop is on only when the Life_Event dialog can ask). */
@@ -73,6 +74,8 @@ let controller: GameController | null = null;
 let life: LifeController | null = null;
 /** night-ghosts: the day and the night; null when the night files did not load. */
 let nightMount: NightMount | null = null;
+/** city-memory: the city's memory and the Mystery_Line; null when its file did not load. */
+let memoryMount: MemoryMount | null = null;
 /** Re-checks whether a Life_Event can open (set by the life story; called when the night ends). */
 let refreshStory: () => void = () => {};
 /** Labels of the Walk_Mode prompt next to a place (the C and memorial labels come from scenes.json). */
@@ -182,6 +185,7 @@ async function start(): Promise<void> {
     onNewGame: () => {
       life?.clearCharacter();
       nightMount?.reset();
+      memoryMount?.reset();
     },
     // Fast-forward stops before a quarter with a Life_Event (life-story Requirement 7.3); the Life_Event dialog then asks.
     lifeEventAhead: (s) => (storyUi && life !== null ? life.lifeEventAhead(s) : false),
@@ -513,6 +517,7 @@ async function start(): Promise<void> {
       const partner = (files.characters.decisions as Record<string, Record<string, { en: string; 'zh-Hant': string }> | undefined>)['partnerIn'];
       const deps: StoryUiDeps = {
         view: () => lifeCtl.view(),
+        endingExtra: () => memoryMount?.endingLine() ?? null,
         template: (key) => textAt(storyLoad.texts, key),
         keepLabel: storyLoad.events.keepLabel,
         supply: storyLoad.deps.supply,
@@ -610,6 +615,20 @@ async function start(): Promise<void> {
     placeButtons.C = nightMount.promptLabels.investigate;
     placeButtons.memorial = nightMount.promptLabels.memorial;
   }
+  // city-memory (task 7): CITY CORE, the city's memory, the Mystery_Line and the Truth_Choice.
+  memoryMount = await mountMemory({
+    doc: document,
+    host,
+    base: BASE_URL,
+    fetchText: (url) => fetch(url).then((r) => (r.ok ? r.text() : Promise.reject(new Error(`${url}: HTTP ${r.status}`)))),
+    lang: LOCALE,
+    data,
+    ctl,
+    app,
+    night: nightMount,
+    port: storagePort(),
+    districtName: (code) => districtNameOf.get(code) ?? code,
+  });
   app.attach(ctl);
 }
 

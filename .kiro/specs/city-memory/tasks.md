@@ -30,12 +30,12 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 5.4 The Truth_Choice options, outcome lines and the Ending sentence; interface strings
   - [x] 5.5 Neutrality review and Banned_Term_List of every draft before it is shown
 
-- [ ] 6. Design_Proposal (Requirement 1.1), 1280 and 360 px, both languages, for approval: the brief line, the CITY CORE tab, the City_Memory tab, a night marker, a Mystery_Line step, the Truth_Choice
+- [x] 6. Design_Proposal (Requirement 1.1), 1280 and 360 px, both languages, for approval: the brief line, the CITY CORE tab, the City_Memory tab, a night marker, a Mystery_Line step, the Truth_Choice
 
-- [ ] 7. Screens (after 6 is approved)
-  - [ ] 7.1 Hooks: extra tabs of the City_Archive, `openTool(toolId)` of the Policy_Cards through the App, a sentence of the Ending, the CITY CORE brief line
-  - [ ] 7.2 CITY CORE tab, City_Memory tab, Anomaly records
-  - [ ] 7.3 Night marker (drawn figure) and its District_Card entry; the Mystery_Line Investigation and the Truth_Choice dialog
-  - [ ] 7.4 Wiring (`src/memory-main.ts` or the night wiring), the approved texts in the Data_File
+- [x] 7. Screens (after 6 is approved)
+  - [x] 7.1 Hooks: extra tabs of the City_Archive, `openTool(toolId)` of the Policy_Cards through the App, a sentence of the Ending, the CITY CORE brief line
+  - [x] 7.2 CITY CORE tab, City_Memory tab, Anomaly records
+  - [x] 7.3 Night marker (drawn figure) and its District_Card entry; the Mystery_Line Investigation and the Truth_Choice dialog
+  - [x] 7.4 Wiring (`src/memory-main.ts` or the night wiring), the approved texts in the Data_File
 
 - [ ] 8. Finish: neutrality review of every shown text; browser checks (1280 and 360 px, keyboard, reduced motion, both languages, without WebGL, a game that reaches the Truth_Choice); docs (`product.md`, `structure.md`); KIRO-LOG
