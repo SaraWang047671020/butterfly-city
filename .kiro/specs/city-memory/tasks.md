@@ -17,11 +17,11 @@ Approved by the user on 2026-12-03 (「清單核准」). Follows `design.md` (ap
   - [x] 3.3 `core.ts`: the Core_Report of a quarter (averages, the districts left out, the wording level)
   - [x] 3.4 Tests: no Anomaly without a Hidden_Cost; stages monotonic; Defensiveness only from its two inputs; records deterministic; no Engine import beyond types
 
-- [ ] 4. Mystery_Line, Truth_Choice, controller
-  - [ ] 4.1 `mystery.ts`: the subject (absence or later, longest, ties by code, fixed once found) and the 6 steps in order
-  - [ ] 4.2 `choice.ts`: options and effects; the tools of "compensate" and "replan" limited to the tools reaching the district
-  - [ ] 4.3 `controller.ts` (`MemoryController`) and `src/save/memory-store.ts` (`butterflycity.memory.v1`); a new game resets it
-  - [ ] 4.4 Tests: never changes the session or an Engine result (deep-frozen); restore cleans a malformed record; subject stable; choices only change wording and opened tools
+- [x] 4. Mystery_Line, Truth_Choice, controller
+  - [x] 4.1 `mystery.ts`: the subject (absence or later, longest, ties by code, fixed once found) and the 6 steps in order
+  - [x] 4.2 the Truth_Choice in `mystery.ts` (one module with the line): options and effects; the tools of "compensate" and "replan" limited to the tools reaching the district
+  - [x] 4.3 `controller.ts` (`MemoryController`) and `src/save/memory-store.ts` (`butterflycity.memory.v1`); a new game resets it
+  - [x] 4.4 Tests: never changes the session or an Engine result (deep-frozen); restore cleans a malformed record; subject stable; choices only change wording and opened tools
 
 - [ ] 5. Texts (drafts for the user's approval, both languages, in batches)
   - [ ] 5.1 CITY CORE lines by report part and Defensiveness 0 to 3; the brief line
