@@ -1,6 +1,6 @@
-# city-memory texts, batch 2 (draft, 2026-12-03): Anomaly records, the night marker, Policy_Records
+# city-memory texts, batch 2 (2026-12-03): Anomaly records, the night marker, Policy_Records
 
-Drafted by Claude Code for task 5.2; awaiting the user's approval. Batch 1 (CITY CORE) was approved on 2026-12-03 (「第一批核准」), the level-3 tone included.
+Drafted by Claude Code for task 5.2; approved by the user on 2026-12-03 (「第二批核准」). Batch 1 (CITY CORE) was approved on 2026-12-03 (「第一批核准」), the level-3 tone included.
 
 **Rules kept**
 - The records are written in the game's own voice. They state what happened in the simulation, with its numbers, and never judge the player.
