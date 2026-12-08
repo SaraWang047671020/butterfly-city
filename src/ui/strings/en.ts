@@ -58,6 +58,9 @@ export const EN = {
     exportSaveCode: 'Export save code',
     importSaveCode: 'Import',
     realData2015Q1: 'Real data, 2015Q1',
+    // Turn_Bar fold: hides the Budget_Bar so the city shows; approved by the user on 2026-12-08.
+    fold: 'Minimize',
+    unfold: 'Expand',
   },
 
   range: {

@@ -57,6 +57,9 @@ export const ZH: UiStrings = {
     exportSaveCode: '匯出存檔代碼',
     importSaveCode: '匯入',
     realData2015Q1: '真實資料，2015 年第 1 季',
+    // Turn_Bar fold: hides the Budget_Bar so the city shows; approved by the user on 2026-12-08.
+    fold: '縮小',
+    unfold: '展開',
   },
 
   range: {

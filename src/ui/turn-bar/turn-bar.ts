@@ -34,6 +34,8 @@ function makeButton(doc: Document, className: string, label: string, onClick: ()
  * Turn_Bar: Disclosure_Text, quarter display, Next_Quarter_Action, Fast_Forward_Action and save controls.
  * It is an independent block. The outer container decides where it goes (see mountComponent).
  */
+let foldCounter = 0;
+
 export const createTurnBar: ComponentFactory<TurnBarView> = (doc: Document, actions: UiActions): Component<TurnBarView> => {
   const root = doc.createElement('section');
   root.className = 'turn-bar';
@@ -73,7 +75,22 @@ export const createTurnBar: ComponentFactory<TurnBarView> = (doc: Document, acti
 
   // Budget_Bar: the second row of the Turn_Bar (housing-tools design, approved 2026-11-25).
   const budget = createBudgetBar(doc);
-  root.append(disclosure, demo, planning, displayed, turn, complete, controls, budget.root, engineError, storage, version, save);
+  budget.root.id = `turn-bar-budget-${++foldCounter}`;
+  // Fold (2026-12-03): the player can hide the Budget_Bar so the bar covers less of the city. The quarter and the
+  // primary action always stay. Kept for this visit only.
+  let folded = false;
+  const fold = makeButton(doc, 'turn-bar__fold', T.fold, () => {
+    folded = !folded;
+    applyFold();
+  });
+  fold.setAttribute('aria-controls', budget.root.id);
+  function applyFold(): void {
+    root.classList.toggle('is-folded', folded);
+    fold.textContent = folded ? T.unfold : T.fold;
+    fold.setAttribute('aria-expanded', String(!folded));
+  }
+  applyFold();
+  root.append(disclosure, demo, planning, displayed, turn, fold, complete, controls, budget.root, engineError, storage, version, save);
 
   function update(view: TurnBarView): void {
     setOptional(demo, view.demo ? T.demoLabel : null);
@@ -86,6 +103,7 @@ export const createTurnBar: ComponentFactory<TurnBarView> = (doc: Document, acti
     setOptional(complete, view.complete ? T.complete : null);
 
     budget.update(view.budget);
+    fold.hidden = view.budget === null;
     next.disabled = !view.nextEnabled || view.busy || view.complete;
     fast.disabled = !view.fastForwardEnabled || view.busy || view.complete;
     setAttr(root, 'aria-busy', view.busy ? 'true' : null);
